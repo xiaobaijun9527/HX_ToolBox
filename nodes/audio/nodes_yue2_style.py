@@ -1,4 +1,4 @@
-"""XB-BOX - 🎵 YuE2 风格提示（官方 6 段式 style 前置节点）
+"""HX-BOX - 🎵 YuE2 风格提示（官方 6 段式 style 前置节点）
 
 官方 style 规范（Prompt Guide）：Language + Genre + Vocal Character + Tempo
 + Instruments + Musical Characteristics，输出为「扁平标签串 + 一句音乐特征」。

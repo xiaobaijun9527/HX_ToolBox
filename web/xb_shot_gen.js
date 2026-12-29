@@ -3056,7 +3056,7 @@ export function defaultSettings() {
                 transition_step: 6, lowres_scale: 0.5, rho: 0.6, w_min: 0.5, w_max: 1.0,
                 upscaler_model: "none", upscaler_unload: true, highres_tiling: false,
             },
-            decode_video: "XB-BOX - VAE解码（原版优化）", decode_cleanup: "卸载显存模型",
+            decode_video: "HX-BOX - VAE解码（原版优化）", decode_cleanup: "卸载显存模型",
             infinite: {
                 window: 22, audio_link: true, audio_no_trim: false, settle: 12,
                 trim_mode: "像素域裁切（推荐）", guide_source: "一采latent尾部（推荐）",
@@ -4481,8 +4481,8 @@ export function renderPrefPanel(c, s, d, node) {
 
     // ── 解码 ──
     c.append(makeSectionTitle("解码"));
-    // 视频解码固定 XB-BOX 优化版（=原版+显存清理，与 1146 一致）；清理选项完整保留
-    c.append(field("视频解码", el("div", "font-size:13px;color:var(--descrip-text,var(--jz-text-dim));padding:2px 0;border:none;background:transparent;", "XB-BOX - VAE解码（原版优化）")));
+    // 视频解码固定 HX-BOX 优化版（=原版+显存清理，与 1146 一致）；清理选项完整保留
+    c.append(field("视频解码", el("div", "font-size:13px;color:var(--descrip-text,var(--jz-text-dim));padding:2px 0;border:none;background:transparent;", "HX-BOX - VAE解码（原版优化）")));
     c.append(field("解码前清理", selectControl(OPTIONS.decodeCleanup, p.decode_cleanup || OPTIONS.decodeCleanup[0], v => { p.decode_cleanup = v; })));
     c.append(field("音频解码", el("div", "font-size:13px;color:var(--descrip-text,var(--jz-text-dim));padding:2px 0;border:none;background:transparent;", "VAE解码（音频）")));
 
@@ -4681,8 +4681,8 @@ const USAGE_FALLBACK_HTML = `
 <h4 style="margin:10px 0 4px;color:var(--fg-color,var(--jz-text-strong));">五、采样与解码</h4>
 <ul style="padding-left:20px;margin:4px 0;">
 <li>采样：res_multistep / euler 等 K 采样器，调度器 simple / karras 等，步数 / CFG / 降噪 / 种子可调</li>
-<li>解码：视频 XB-BOX - VAE解码（原版优化）；音频 VAE解码（音频）</li>
-<li><b>解码前清理</b> 卸载显存模型：每段解码前把采样模型退回内存、腾显存给 VAE 解码（对齐 XB-BOX；代价是下一段要重载模型，分段越多越慢）</li>
+<li>解码：视频 HX-BOX - VAE解码（原版优化）；音频 VAE解码（音频）</li>
+<li><b>解码前清理</b> 卸载显存模型：每段解码前把采样模型退回内存、腾显存给 VAE 解码（对齐 HX-BOX；代价是下一段要重载模型，分段越多越慢）</li>
 <li>逐段顺序生成：每段「采样 → 解码 → 写入总线 →（可选落盘）」完成后才进入下一段</li>
 </ul>
 <h4 style="margin:10px 0 4px;color:var(--fg-color,var(--jz-text-strong));">六、输出</h4>
@@ -4740,7 +4740,7 @@ function renderHelpPanel(c) {
     };
     repoRow.append(
         mkRepo("🧰 桓信工具箱（HX_ToolBox）", "https://github.com/xiaobaijun9527/HX_ToolBox"),
-        mkRepo("🎬 ComfyUI-HX-MiniMax-H3", "https://github.com/wjluoxiao/ComfyUI-HX-MiniMax-H3"),
+        mkRepo("🎬 ComfyUI-HX-MiniMax-H3", "https://github.com/xiaobaijun9527/ComfyUI-HX-MiniMax-H3"),
     );
     qrWrap.append(repoRow);
 

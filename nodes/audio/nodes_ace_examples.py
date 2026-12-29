@@ -1,4 +1,4 @@
-"""XB-BOX - 🎵 ACE 官方范例（200 条，离线）
+"""HX-BOX - 🎵 ACE 官方范例（200 条，离线）
 
 官方文档说得很直接：「200 条内置范例是最好的提示词参考，挑一条接近的改」。
 数据来自官方仓库 acemusic/data/examples.json（裁剪为 id / language / family / style /
@@ -91,4 +91,4 @@ class XB_AceExample:
 
 
 NODE_CLASS_MAPPINGS = {"XB_AceExample": XB_AceExample}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceExample": "XB-BOX - 🎵 ACE 官方范例"}
+NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceExample": "HX-BOX - 🎵 ACE 官方范例"}

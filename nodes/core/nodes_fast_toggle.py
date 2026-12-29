@@ -1,5 +1,5 @@
 """
-XB-BOX 快速开关（参考 rgthree-comfy 的 Fast Muter / Fast Groups Muter / Any Switch）
+HX-BOX 快速开关（参考 rgthree-comfy 的 Fast Muter / Fast Groups Muter / Any Switch）
 =================================================================================
 三个节点：
 
@@ -195,8 +195,8 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_DisableGroups": "XB-BOX - 🚫 禁用分组",
-    "XB_DisableNodes": "XB-BOX - 🚫 禁用节点",
-    "XB_AnySwitch": "XB-BOX - 🔀 切换任意",
-    "XB_AnyIndexSwitch": "XB-BOX - 🔢 切换编号",
+    "XB_DisableGroups": "HX-BOX - 🚫 禁用分组",
+    "XB_DisableNodes": "HX-BOX - 🚫 禁用节点",
+    "XB_AnySwitch": "HX-BOX - 🔀 切换任意",
+    "XB_AnyIndexSwitch": "HX-BOX - 🔢 切换编号",
 }

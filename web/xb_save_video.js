@@ -4,7 +4,7 @@ import { allNodes } from "./xb_compat.js";
 import { rememberOutput, restorePreview, installAutoRestore } from "./xb_preview_restore.js";
 
 // ============================================================
-// XB-BOX - 🎬 保存视频 —— 预览播放行为
+// HX-BOX - 🎬 保存视频 —— 预览播放行为
 //   自动播放 / 悬停出声 / 经典模式放开预览尺寸下限 由 xb_video_preview.js 统一处理；
 //   本文件额外把动态下拉子项的英文名补成中文（codec → 编解码器）。
 //   另外补上「文件名前缀」的标记展开（核心 SaveImage/SaveVideo 是在前端
@@ -108,7 +108,7 @@ app.registerExtension({
             try {
                 setupVideoPreview(this, { onApply: localizeWidgetLabels });
             } catch (e) {
-                console.warn("[XB-BOX 保存视频] 预览控制初始化失败", e);
+                console.warn("[HX-BOX 保存视频] 预览控制初始化失败", e);
             }
             installAutoRestore(this);   // 载入工作流 / 复制粘贴 / 撤销重做 都还原预览
             return r;

@@ -11,7 +11,7 @@ try:
     import torchaudio
 except ImportError:
     torchaudio = None
-    print("⚠️ [XB-BOX] torchaudio 未安装！音频重采样功能将不可用。请运行: pip install torchaudio")
+    print("⚠️ [HX-BOX] torchaudio 未安装！音频重采样功能将不可用。请运行: pip install torchaudio")
 from .nodes_wan_vae import XB_WanFirstLastFrameToVideo, XB_WanImageToVideo, XB_WanInfiniteTalkToVideo_Single
 
 
@@ -65,7 +65,7 @@ def _safe_video_accumulate(prev_video, new_segment, concat_dim, label="", concat
             prev_video = prev_video.cpu()
         result = torch.cat([prev_video, new_segment], dim=concat_dim)
         tag = f"[{label}] " if label else ""
-        print(f"💾 [XB-BOX] {tag}强制CPU拼接")
+        print(f"💾 [HX-BOX] {tag}强制CPU拼接")
         return result
 
     # 强制GPU
@@ -74,7 +74,7 @@ def _safe_video_accumulate(prev_video, new_segment, concat_dim, label="", concat
             prev_video = prev_video.to(target_device, non_blocking=True)
         result = torch.cat([prev_video, new_segment], dim=concat_dim)
         tag = f"[{label}] " if label else ""
-        print(f"🚀 [XB-BOX] {tag}强制GPU拼接: {result.numel()*result.element_size()/1024**3:.2f}GB")
+        print(f"🚀 [HX-BOX] {tag}强制GPU拼接: {result.numel()*result.element_size()/1024**3:.2f}GB")
         return result
 
     # 自动模式
@@ -91,7 +91,7 @@ def _safe_video_accumulate(prev_video, new_segment, concat_dim, label="", concat
             prev_video = prev_video.cpu()
         result = torch.cat([prev_video, new_segment], dim=concat_dim)
         tag = f"[{label}] " if label else ""
-        print(f"💾 [XB-BOX] {tag}VRAM保护: 累积视频 {combined_bytes/1024**3:.2f}GB ({ratio*100:.0f}% 总显存) → 已在 CPU 完成无损拼接")
+        print(f"💾 [HX-BOX] {tag}VRAM保护: 累积视频 {combined_bytes/1024**3:.2f}GB ({ratio*100:.0f}% 总显存) → 已在 CPU 完成无损拼接")
         return result
 
     if prev_video.device != target_device:
@@ -168,7 +168,7 @@ def _safe_segment_color_match(segment, ref_frame, is_4d, strength=1.0, label="")
         out = matched if is_4d else matched.unsqueeze(0)
         return out.to(device=segment.device, dtype=segment.dtype)
     except Exception as e:
-        print(f"⚠️ [XB-BOX] {label} 段间色彩匹配失败，已跳过: {e}")
+        print(f"⚠️ [HX-BOX] {label} 段间色彩匹配失败，已跳过: {e}")
         return segment
 
 
@@ -277,7 +277,7 @@ class XB_Wan_ParamBus:
             crop = kwargs.get("crop_mode", "center")
             scaled = comfy.utils.common_upscale(ref.movedim(-1, 1), w, h, method, crop).movedim(1, -1)
             kwargs["clip_vision_output"], = nodes.CLIPVisionEncode().encode(cv, scaled, "center")
-            print(f"👁️ [XB-BOX] CLIP视觉编码 ({ref.shape[1]}×{ref.shape[2]} → {w}×{h}, {method}/{crop})")
+            print(f"👁️ [HX-BOX] CLIP视觉编码 ({ref.shape[1]}×{ref.shape[2]} → {w}×{h}, {method}/{crop})")
         else:
             kwargs["clip_vision_output"] = None
         return (kwargs,)
@@ -319,7 +319,7 @@ class XB_Wan_RelayNode:
     CATEGORY = "HX_ToolBox/Pipeline"
 
     def execute_relay(self, wan_bus, start_image, positive_prompt, end_image_file, opt_end_image=None, prev_video=None):
-        print("\n🏃 [XB-BOX] Executing First/Last frame constraint relay task...")
+        print("\n🏃 [HX-BOX] Executing First/Last frame constraint relay task...")
         b = wan_bus
         seed = b["seed"]
         cut_first_frame = b.get("cut_first_frame", True)
@@ -333,15 +333,15 @@ class XB_Wan_RelayNode:
 
         if opt_end_image is not None:
             end_image = opt_end_image
-            print(f"🖼️ [XB-BOX] Endpoint connection detected, prioritizing opt_end_image payload.")
+            print(f"🖼️ [HX-BOX] Endpoint connection detected, prioritizing opt_end_image payload.")
         else:
             if end_image_file == "[Folder empty_Please connect or upload]":
-                print("⏭️  [XB-BOX] No end frame specified for this segment, skipping relay iteration.")
+                print("⏭️  [HX-BOX] No end frame specified for this segment, skipping relay iteration.")
                 return (wan_bus, start_image, prev_video)
                 
             image_path = folder_paths.get_annotated_filepath(end_image_file)
             if not os.path.exists(image_path):
-                print(f"⏭️  [XB-BOX] End frame file not found: {os.path.basename(image_path)}, skipping relay iteration.")
+                print(f"⏭️  [HX-BOX] End frame file not found: {os.path.basename(image_path)}, skipping relay iteration.")
                 return (wan_bus, start_image, prev_video)
             
             i = Image.open(image_path)
@@ -369,9 +369,9 @@ class XB_Wan_RelayNode:
         high_steps = b["high_noise_steps"]
         if high_steps >= total_steps:
             high_steps = total_steps - 1
-            print(f"⚠️ [XB-BOX] 拦截到致命参数：强制修正 high_noise_steps 为 {high_steps}")
+            print(f"⚠️ [HX-BOX] 拦截到致命参数：强制修正 high_noise_steps 为 {high_steps}")
 
-        print(f"🔥 [XB-BOX] Samping Layer 1 (0 -> {high_steps} steps)...")
+        print(f"🔥 [HX-BOX] Samping Layer 1 (0 -> {high_steps} steps)...")
         latent_high, = nodes.KSamplerAdvanced().sample(
             model=b["model_high"], add_noise="enable", noise_seed=seed,
             steps=total_steps, cfg=b["cfg"], sampler_name=b["sampler_name"], scheduler=b["scheduler"],
@@ -379,7 +379,7 @@ class XB_Wan_RelayNode:
             start_at_step=0, end_at_step=high_steps, return_with_leftover_noise="enable" 
         )
 
-        print(f"❄️ [XB-BOX] Samping Layer 2 ({high_steps} -> {total_steps})...")
+        print(f"❄️ [HX-BOX] Samping Layer 2 ({high_steps} -> {total_steps})...")
         latent_low, = nodes.KSamplerAdvanced().sample(
             model=b["model_low"], add_noise="disable", noise_seed=seed, 
             steps=total_steps, cfg=b["cfg"], sampler_name=b["sampler_name"], scheduler=b["scheduler"],
@@ -409,7 +409,7 @@ class XB_Wan_RelayNode:
         # 👑 全序列渐变补偿：start_image 做锚点（接力中=上一段修正尾帧，同色彩空间）
         decoded_image = _apply_progressive_color_correction(decoded_image, start_image, is_4d)
         last_frame = decoded_image[-1:, :, :, :] if is_4d else decoded_image[:, -1:, :, :, :]
-        print("✨ [XB-BOX] 触发抗衰减机制：已应用全序列 3D VAE 曝光漂移渐变补偿！")
+        print("✨ [HX-BOX] 触发抗衰减机制：已应用全序列 3D VAE 曝光漂移渐变补偿！")
 
         concat_dim = 0 if is_4d else 1
         
@@ -446,7 +446,7 @@ class XB_Wan_InfiniteRelayNode:
     CATEGORY = "HX_ToolBox/Pipeline"
 
     def execute_relay(self, wan_bus, start_image, positive_prompt, prev_video=None):
-        print("\n🏃‍♀️ [XB-BOX] Executing Image-to-Video Infinite pipeline generation task...")
+        print("\n🏃‍♀️ [HX-BOX] Executing Image-to-Video Infinite pipeline generation task...")
         b = wan_bus
         seed = b["seed"]
         cut_first_frame = b.get("cut_first_frame", True)
@@ -476,9 +476,9 @@ class XB_Wan_InfiniteRelayNode:
         high_steps = b["high_noise_steps"]
         if high_steps >= total_steps:
             high_steps = total_steps - 1
-            print(f"⚠️ [XB-BOX] 拦截到致命参数：强制修正 high_noise_steps 为 {high_steps}")
+            print(f"⚠️ [HX-BOX] 拦截到致命参数：强制修正 high_noise_steps 为 {high_steps}")
 
-        print(f"🔥 [XB-BOX] Samping Layer 1 (0 -> {high_steps} steps)...")
+        print(f"🔥 [HX-BOX] Samping Layer 1 (0 -> {high_steps} steps)...")
         latent_high, = nodes.KSamplerAdvanced().sample(
             model=b["model_high"], add_noise="enable", noise_seed=seed,
             steps=total_steps, cfg=b["cfg"], sampler_name=b["sampler_name"], scheduler=b["scheduler"],
@@ -486,7 +486,7 @@ class XB_Wan_InfiniteRelayNode:
             start_at_step=0, end_at_step=high_steps, return_with_leftover_noise="enable" 
         )
 
-        print(f"❄️ [XB-BOX] Samping Layer 2 ({high_steps} -> {total_steps})...")
+        print(f"❄️ [HX-BOX] Samping Layer 2 ({high_steps} -> {total_steps})...")
         latent_low, = nodes.KSamplerAdvanced().sample(
             model=b["model_low"], add_noise="disable", noise_seed=seed, 
             steps=total_steps, cfg=b["cfg"], sampler_name=b["sampler_name"], scheduler=b["scheduler"],
@@ -516,7 +516,7 @@ class XB_Wan_InfiniteRelayNode:
         # 👑 全序列渐变补偿：start_image 做锚点（接力中=上一段修正尾帧，同色彩空间）
         decoded_image = _apply_progressive_color_correction(decoded_image, start_image, is_4d)
         last_frame = decoded_image[-1:, :, :, :] if is_4d else decoded_image[:, -1:, :, :, :]
-        print("✨ [XB-BOX] 触发抗衰减机制：已应用全序列 3D VAE 曝光漂移渐变补偿！")
+        print("✨ [HX-BOX] 触发抗衰减机制：已应用全序列 3D VAE 曝光漂移渐变补偿！")
 
         concat_dim = 0 if is_4d else 1
         
@@ -545,7 +545,7 @@ class XB_Video_Merger:
     def merge_videos(self, **kwargs):
         videos = [kwargs.get(f"video_{i}") for i in range(1, 11) if kwargs.get(f"video_{i}") is not None]
         if not videos: 
-            raise ValueError("🚨 [XB-BOX] Merge failed: At least one video must be connected!")
+            raise ValueError("🚨 [HX-BOX] Merge failed: At least one video must be connected!")
         
         concat_dim = 0 if len(videos[0].shape) == 4 else 1
         ref_shape = list(videos[0].shape)
@@ -553,14 +553,14 @@ class XB_Video_Merger:
             for d in range(len(ref_shape)):
                 if d != concat_dim and vid.shape[d] != ref_shape[d]:
                     raise ValueError(
-                        f"🚨 [XB-BOX] Merge failed: Video segment {i+1} shape {list(vid.shape)} "
+                        f"🚨 [HX-BOX] Merge failed: Video segment {i+1} shape {list(vid.shape)} "
                         f"does not match first segment shape {ref_shape} on dimension {d} "
                         f"(expected {ref_shape[d]}, got {vid.shape[d]})"
                     )
         # 将全部视频段卸载到 CPU 再拼接，防止多段同时驻留 VRAM 导致 OOM
         videos_cpu = [v.cpu() for v in videos]
         merged = torch.cat(videos_cpu, dim=concat_dim)
-        print(f"💾 [XB-BOX] Merger: {len(videos)} 段视频已在 CPU 完成拼接 (shape={list(merged.shape)})")
+        print(f"💾 [HX-BOX] Merger: {len(videos)} 段视频已在 CPU 完成拼接 (shape={list(merged.shape)})")
         return (merged,)
 
 # ============================================================
@@ -671,7 +671,7 @@ class XB_WanAnimate_ParamBus:
             c = kwargs.get("crop_mode", "center")
             scaled = comfy.utils.common_upscale(ref.movedim(-1, 1), w, h, m, c).movedim(1, -1)
             kwargs["clip_vision_output"], = nodes.CLIPVisionEncode().encode(cv, scaled, "center")
-            print(f"👁️ [XB-BOX] Animate CLIP视觉编码 ({ref.shape[2]}×{ref.shape[1]} → {w}×{h}, {m}/{c})")
+            print(f"👁️ [HX-BOX] Animate CLIP视觉编码 ({ref.shape[2]}×{ref.shape[1]} → {w}×{h}, {m}/{c})")
         return (kwargs,)
 
 
@@ -729,7 +729,7 @@ class XB_WanAnimate_RelayNode:
         cont_max = b.get("continue_motion_max_frames", 5)
 
         if remaining_frames <= 0:
-            print(f"\n⏭️ [XB-BOX] 动作视频已耗尽 (已跑到 {current_offset} 帧 / 总 {total_source_frames} 帧)。当前接力点直接跳过！")
+            print(f"\n⏭️ [HX-BOX] 动作视频已耗尽 (已跑到 {current_offset} 帧 / 总 {total_source_frames} 帧)。当前接力点直接跳过！")
             fallback_video = prev_video if prev_video is not None else torch.zeros((1, b.get("height", 832), b.get("width", 480), 3))
             return (b, fallback_video)
 
@@ -741,24 +741,24 @@ class XB_WanAnimate_RelayNode:
                 need_raw = remaining_frames + cont_max
             actual_length = ((need_raw + 2) // 4) * 4 + 1
             if actual_length < 1:
-                print(f"⏭️ [XB-BOX] 剩余 {remaining_frames} 帧不足以生成最小段，跳过")
+                print(f"⏭️ [HX-BOX] 剩余 {remaining_frames} 帧不足以生成最小段，跳过")
                 fallback_video = prev_video if prev_video is not None else torch.zeros((1, b.get("height", 832), b.get("width", 480), 3))
                 return (b, fallback_video)
-            print(f"\n⚠️ [XB-BOX] 最后一段: 剩余 {remaining_frames} → need_raw={need_raw} → {actual_length} 帧 (4N+1)")
+            print(f"\n⚠️ [HX-BOX] 最后一段: 剩余 {remaining_frames} → need_raw={need_raw} → {actual_length} 帧 (4N+1)")
         else:
             actual_length = segment_length
-            print(f"\n🏃‍♀️ [XB-BOX] Executing Wan Animate Relay task... Target segment length: {actual_length}")
+            print(f"\n🏃‍♀️ [HX-BOX] Executing Wan Animate Relay task... Target segment length: {actual_length}")
 
         is_local = (use_local_ref_image == "独立参考图" or 
                     use_local_ref_image is True or 
                     use_local_ref_image == 1)
         if is_local:
             if not ref_image_file or ref_image_file == "[Folder empty_Please connect or upload]":
-                print("⏭️  [XB-BOX] 已开启独立参考图但未选择图片文件，跳过当前 Animate 接力点。")
+                print("⏭️  [HX-BOX] 已开启独立参考图但未选择图片文件，跳过当前 Animate 接力点。")
                 return (b, prev_video if prev_video is not None else torch.zeros((1, b.get("height", 832), b.get("width", 480), 3)))
             image_path = folder_paths.get_annotated_filepath(ref_image_file)
             if not os.path.exists(image_path):
-                print(f"⏭️  [XB-BOX] 独立参考图文件未找到: {os.path.basename(image_path)}，跳过当前 Animate 接力点。")
+                print(f"⏭️  [HX-BOX] 独立参考图文件未找到: {os.path.basename(image_path)}，跳过当前 Animate 接力点。")
                 return (b, prev_video if prev_video is not None else torch.zeros((1, b.get("height", 832), b.get("width", 480), 3)))
             i = Image.open(image_path)
             i = ImageOps.exif_transpose(i)
@@ -767,20 +767,20 @@ class XB_WanAnimate_RelayNode:
             ref_image = torch.from_numpy(image_data)[None,]
             cv_model = b.get("clip_vision")
             if cv_model is None:
-                raise ValueError("🚨 [XB-BOX] 使用独立参考图需要总线连接 clip_vision 模型！")
+                raise ValueError("🚨 [HX-BOX] 使用独立参考图需要总线连接 clip_vision 模型！")
             # CLIP 编码用总线缩放参数，不做预缩放（XB_WanAnimateToVideo 内部自己处理 VAE 编码）
             w, h = b.get("width", 480), b.get("height", 832)
             sm = b.get("scale_method", "lanczos")
             cm = b.get("crop_mode", "center")
             clip_img = comfy.utils.common_upscale(ref_image.movedim(-1, 1), w, h, sm, cm).movedim(1, -1)
             clip_vision_output, = nodes.CLIPVisionEncode().encode(cv_model, clip_img, "center")
-            print("🖼️ [XB-BOX] 使用独立参考图（含独立CLIP视觉编码）。")
+            print("🖼️ [HX-BOX] 使用独立参考图（含独立CLIP视觉编码）。")
         else:
             ref_image = b.get("global_ref_image")
             if ref_image is None:
-                raise ValueError("🚨 [XB-BOX] 缺少参考图！请开启独立参考图选择图片，或在总线上连接 global_ref_image。")
+                raise ValueError("🚨 [HX-BOX] 缺少参考图！请开启独立参考图选择图片，或在总线上连接 global_ref_image。")
             clip_vision_output = b.get("clip_vision_output")
-            print("🌐 [XB-BOX] 使用总线全局参考图。")
+            print("🌐 [HX-BOX] 使用总线全局参考图。")
 
         prompt_text = positive_prompt.strip() if positive_prompt.strip() else b.get("positive_prompt", "")
         pos_cond, = nodes.CLIPTextEncode().encode(b["clip"], prompt_text)
@@ -800,7 +800,7 @@ class XB_WanAnimate_RelayNode:
         try:
             from .nodes_wan import XB_WanAnimateToVideo
         except ImportError:
-            raise ImportError("🚨 [XB-BOX] 找不到 XB_WanAnimateToVideo 底座节点，请检查 nodes_wan.py 文件目录！")
+            raise ImportError("🚨 [HX-BOX] 找不到 XB_WanAnimateToVideo 底座节点，请检查 nodes_wan.py 文件目录！")
 
         animate_core = XB_WanAnimateToVideo()
         func_name = getattr(XB_WanAnimateToVideo, "FUNCTION", "process")
@@ -828,7 +828,7 @@ class XB_WanAnimate_RelayNode:
 
         pos, neg, latent, trim_latent, trim_image, new_offset = func(**kwargs)
 
-        print(f"🔥 [XB-BOX] Animate Single-Pass Sampling ({b['steps']} steps)...")
+        print(f"🔥 [HX-BOX] Animate Single-Pass Sampling ({b['steps']} steps)...")
         latent_sampled, = nodes.KSampler().sample(
             model=b["model"], 
             seed=seed,
@@ -849,7 +849,7 @@ class XB_WanAnimate_RelayNode:
         try:
             from ..core.nodes_vanilla_wrappers import _AliasVAEDecodeTemporal as XB_ROCmVAEDecodeTemporal
         except ImportError:
-            raise ImportError("🚨 [XB-BOX] 找不到 _AliasVAEDecodeTemporal，请确保 nodes_vanilla_wrappers.py 未被删除！")
+            raise ImportError("🚨 [HX-BOX] 找不到 _AliasVAEDecodeTemporal，请确保 nodes_vanilla_wrappers.py 未被删除！")
 
         cleanup_mode = b.get("cleanup", "不做任何清理")
         decoder = XB_ROCmVAEDecodeTemporal()
@@ -873,13 +873,13 @@ class XB_WanAnimate_RelayNode:
                 decoded_image = decoded_image[trim_px:, :, :, :]
             else:
                 decoded_image = decoded_image[:, trim_px:, :, :, :]
-            print(f"✂️ [XB-BOX] 像素裁切重叠: {trim_px} 帧")
+            print(f"✂️ [HX-BOX] 像素裁切重叠: {trim_px} 帧")
 
         final_video = _safe_video_accumulate(prev_video, decoded_image, concat_dim, label="AnimateRelay")
 
         actual_out = decoded_image.shape[concat_dim]
         b["current_offset"] = current_offset + actual_out
-        print(f"✅ [XB-BOX] Animate Relay Complete. trim_lat={trim_latent_val} trim_px={trim_px} out={actual_out}f total={final_video.shape[concat_dim]}f")
+        print(f"✅ [HX-BOX] Animate Relay Complete. trim_lat={trim_latent_val} trim_px={trim_px} out={actual_out}f total={final_video.shape[concat_dim]}f")
 
         return (b, final_video)
 
@@ -956,7 +956,7 @@ class XB_WanInfiniteTalk_ParamBus:
             crop = kwargs.get("crop_mode", "center")
             scaled = comfy.utils.common_upscale(ref.movedim(-1, 1), w, h, method, crop).movedim(1, -1)
             kwargs["clip_vision_output"], = nodes.CLIPVisionEncode().encode(cv, scaled, "center")
-            print(f"👁️ [XB-BOX] CLIP视觉编码: {ref.shape[1]}×{ref.shape[2]} → {w}×{h} ({method}/{crop})")
+            print(f"👁️ [HX-BOX] CLIP视觉编码: {ref.shape[1]}×{ref.shape[2]} → {w}×{h} ({method}/{crop})")
         else:
             kwargs["clip_vision_output"] = None
 
@@ -973,7 +973,7 @@ class XB_WanInfiniteTalk_ParamBus:
             kwargs["_total_frames"] = total_frames
             kwargs["_accumulated_frames"] = 0
             kwargs["_bus_audio_mode"] = True
-            print(f"🔊 [XB-BOX] 总线音频模式：已编码长音频，总目标 {total_frames} 帧 ({total_frames/kwargs['fps']:.1f}s)")
+            print(f"🔊 [HX-BOX] 总线音频模式：已编码长音频，总目标 {total_frames} 帧 ({total_frames/kwargs['fps']:.1f}s)")
         else:
             kwargs["_bus_audio_mode"] = False
 
@@ -1027,7 +1027,7 @@ class XB_WanInfiniteTalk_RelayNode:
             remaining = total_frames - accumulated
 
             if remaining <= 0:
-                print(f"\n⏭️ [XB-BOX] 总线帧数已耗尽 ({accumulated}/{total_frames})，跳过接力点")
+                print(f"\n⏭️ [HX-BOX] 总线帧数已耗尽 ({accumulated}/{total_frames})，跳过接力点")
                 fb_video = prev_video if prev_video is not None else torch.zeros((1, b["height"], b["width"], 3))
                 fb_audio = prev_audio if prev_audio is not None else {"waveform": torch.zeros((1, 1)), "sample_rate": 44100}
                 return (b, fb_video, fb_audio)
@@ -1040,22 +1040,22 @@ class XB_WanInfiniteTalk_RelayNode:
                     need_raw = remaining + motion
                 actual_length = ((need_raw + 2) // 4) * 4 + 1
                 if actual_length < 1:
-                    print(f"⏭️ [XB-BOX] 剩余 {remaining} 帧不足以生成最小段，跳过")
+                    print(f"⏭️ [HX-BOX] 剩余 {remaining} 帧不足以生成最小段，跳过")
                     fb_video = prev_video if prev_video is not None else torch.zeros((1, b["height"], b["width"], 3))
                     fb_audio = prev_audio if prev_audio is not None else {"waveform": torch.zeros((1, 1)), "sample_rate": 44100}
                     return (b, fb_video, fb_audio)
-                print(f"\n⚠️ [XB-BOX] 最后一段: 剩余 {remaining} → need_raw={need_raw} → {actual_length} 帧 (4N+1)")
+                print(f"\n⚠️ [HX-BOX] 最后一段: 剩余 {remaining} → need_raw={need_raw} → {actual_length} 帧 (4N+1)")
             else:
                 actual_length = segment_length
 
             encoded_audio = b["_encoded_audio"]
             raw_audio = b.get("_raw_audio")
             use_segment_audio = False  # 用 offset 方式裁剪长音频
-            print(f"\n🔊 [XB-BOX] 总线音频接力: 偏移 {accumulated} 帧, 生成长度 {actual_length} 帧 ({accumulated}/{total_frames})")
+            print(f"\n🔊 [HX-BOX] 总线音频接力: 偏移 {accumulated} 帧, 生成长度 {actual_length} 帧 ({accumulated}/{total_frames})")
         else:
             # --- 模式2：独立音频模式 ---
             if audio is None:
-                print("\n⏭️ [XB-BOX] 无音频输入，跳过接力点")
+                print("\n⏭️ [HX-BOX] 无音频输入，跳过接力点")
                 fb_video = prev_video if prev_video is not None else torch.zeros((1, b["height"], b["width"], 3))
                 fb_audio = prev_audio if prev_audio is not None else {"waveform": torch.zeros((1, 1)), "sample_rate": 44100}
                 return (b, fb_video, fb_audio)
@@ -1064,13 +1064,13 @@ class XB_WanInfiniteTalk_RelayNode:
             encoded_audio = None  # 下面编码
             raw_audio = audio
             use_segment_audio = True  # 每段独立音频从头开始
-            print(f"\n🎵 [XB-BOX] 独立音频接力: 生成长度 {actual_length} 帧")
+            print(f"\n🎵 [HX-BOX] 独立音频接力: 生成长度 {actual_length} 帧")
 
         # --- 🛡️ 帧数对齐：Wan 模型要求 length = 4n+1 ---
         raw_length = actual_length
         aligned_length = ((actual_length + 2) // 4) * 4 + 1
         if aligned_length != raw_length:
-            print(f"⚠️ [XB-BOX] 帧数对齐: {raw_length} → {aligned_length} (4n+1)")
+            print(f"⚠️ [HX-BOX] 帧数对齐: {raw_length} → {aligned_length} (4n+1)")
             # 总线模式下不补音频（已编码），独立模式下补静音
             if not bus_audio_mode and audio is not None:
                 pad_frames = aligned_length - raw_length
@@ -1173,7 +1173,7 @@ class XB_WanInfiniteTalk_RelayNode:
             pa, ca = prev_audio, cut_audio
             if pa["sample_rate"] != ca["sample_rate"]:
                 if torchaudio is None:
-                    raise ImportError("🚨 [XB-BOX] 音频采样率不一致需要 torchaudio 重采样，但 torchaudio 未安装！请运行: pip install torchaudio")
+                    raise ImportError("🚨 [HX-BOX] 音频采样率不一致需要 torchaudio 重采样，但 torchaudio 未安装！请运行: pip install torchaudio")
                 ca_wf = torchaudio.functional.resample(ca["waveform"], ca["sample_rate"], pa["sample_rate"])
                 ca = {"waveform": ca_wf, "sample_rate": pa["sample_rate"]}
 
@@ -1198,10 +1198,10 @@ class XB_WanInfiniteTalk_RelayNode:
         if bus_audio_mode:
             b["_accumulated_frames"] += cut.shape[cd]
             remaining_after = b["_total_frames"] - b["_accumulated_frames"]
-            print(f"🎵 [XB-BOX] Relay done: {total}→{cut.shape[cd]}f (trim {trim_val}), "
+            print(f"🎵 [HX-BOX] Relay done: {total}→{cut.shape[cd]}f (trim {trim_val}), "
                   f"acc={final_video.shape[cd]}f, 总线进度 {b['_accumulated_frames']}/{b['_total_frames']} (剩余 {remaining_after})")
         else:
-            print(f"🎵 [XB-BOX] Relay done: {total}→{cut.shape[cd]}f (trim {trim_val}), "
+            print(f"🎵 [HX-BOX] Relay done: {total}→{cut.shape[cd]}f (trim {trim_val}), "
                   f"acc={final_video.shape[cd]}f, video_dur={final_video.shape[cd]/fps:.1f}s")
 
         _refresh_models()
@@ -1238,21 +1238,21 @@ class XB_Wan_InfiniteRelayNode_New:
     CATEGORY = "HX_ToolBox/Pipeline"
 
     def execute_relay(self, wan_bus, start_image, positive_prompt, trim_head_frames=1, relay_count=1, total_frames_display="", prev_video=None):
-        print(f"\n🏃‍♀️ [XB-BOX] Executing Image-to-Video Infinite pipeline × {relay_count} relay(s)...")
+        print(f"\n🏃‍♀️ [HX-BOX] Executing Image-to-Video Infinite pipeline × {relay_count} relay(s)...")
         b = wan_bus
         segment_len = b["length"]
         cut_first_frame = b.get("cut_first_frame", True)
         # 估算总计帧数
         est_per_segment = segment_len - (trim_head_frames if cut_first_frame and segment_len > 1 else 0)
         est_total = est_per_segment * relay_count
-        print(f"📊 [XB-BOX] 每段约 {est_per_segment} 帧 (原始 {segment_len}), 总计约 {est_total} 帧")
+        print(f"📊 [HX-BOX] 每段约 {est_per_segment} 帧 (原始 {segment_len}), 总计约 {est_total} 帧")
 
         current_image = start_image
         accumulated_video = prev_video
 
         for r in range(relay_count):
             seed = b["seed"]
-            print(f"\n🔄 [XB-BOX] 接力 {r+1}/{relay_count}...")
+            print(f"\n🔄 [HX-BOX] 接力 {r+1}/{relay_count}...")
 
             encode_tile = b.get("vae_encode_tile_size", b.get("vae_tile_size", 64))
             decode_tile = b.get("vae_decode_tile_size", b.get("vae_tile_size", 64))
@@ -1313,7 +1313,7 @@ class XB_Wan_InfiniteRelayNode_New:
             current_image = last_frame
 
         _refresh_models()
-        print(f"✅ [XB-BOX] 接力完成: {relay_count} 段, 总计 {accumulated_video.shape[concat_dim]} 帧")
+        print(f"✅ [HX-BOX] 接力完成: {relay_count} 段, 总计 {accumulated_video.shape[concat_dim]} 帧")
         return (wan_bus, current_image, accumulated_video)
 
 
@@ -1336,7 +1336,7 @@ class XB_Video_Merger:
     def merge_videos(self, **kwargs):
         videos = [kwargs.get(f"video_{i}") for i in range(1, 11) if kwargs.get(f"video_{i}") is not None]
         if not videos: 
-            raise ValueError("🚨 [XB-BOX] Merge failed: At least one video must be connected!")
+            raise ValueError("🚨 [HX-BOX] Merge failed: At least one video must be connected!")
         
         concat_dim = 0 if len(videos[0].shape) == 4 else 1
         ref_shape = list(videos[0].shape)
@@ -1344,14 +1344,14 @@ class XB_Video_Merger:
             for d in range(len(ref_shape)):
                 if d != concat_dim and vid.shape[d] != ref_shape[d]:
                     raise ValueError(
-                        f"🚨 [XB-BOX] Merge failed: Video segment {i+1} shape {list(vid.shape)} "
+                        f"🚨 [HX-BOX] Merge failed: Video segment {i+1} shape {list(vid.shape)} "
                         f"does not match first segment shape {ref_shape} on dimension {d} "
                         f"(expected {ref_shape[d]}, got {vid.shape[d]})"
                     )
         # 将全部视频段卸载到 CPU 再拼接，防止多段同时驻留 VRAM 导致 OOM
         videos_cpu = [v.cpu() for v in videos]
         merged = torch.cat(videos_cpu, dim=concat_dim)
-        print(f"💾 [XB-BOX] Merger: {len(videos)} 段视频已在 CPU 完成拼接 (shape={list(merged.shape)})")
+        print(f"💾 [HX-BOX] Merger: {len(videos)} 段视频已在 CPU 完成拼接 (shape={list(merged.shape)})")
         return (merged,)
 
 # ============================================================
@@ -1441,14 +1441,14 @@ class XB_WanAnimate_RelayNode_New:
 
     def execute_relay(self, wan_animate_bus, segment_length, positive_prompt="", use_local_ref_image="继承总线全局图", ref_image_file="", continue_motion_max_frames=5, relay_count=1, total_frames_display="", prev_video=None, opt_ref_image=None):
         b = wan_animate_bus.copy()
-        print(f"\n🏃‍♀️ [XB-BOX] Executing Wan Animate Relay × {relay_count} relay(s)... 每段 {segment_length} 帧, 总计约 {segment_length * relay_count} 帧")
+        print(f"\n🏃‍♀️ [HX-BOX] Executing Wan Animate Relay × {relay_count} relay(s)... 每段 {segment_length} 帧, 总计约 {segment_length * relay_count} 帧")
         accumulated_video = prev_video
 
         completed = 0
         for r in range(relay_count):
             current_offset = b.get("current_offset", 0)
             seed = b.get("seed", 123456789)
-            print(f"\n🔄 [XB-BOX] Animate 接力 {r+1}/{relay_count} (offset={current_offset})...")
+            print(f"\n🔄 [HX-BOX] Animate 接力 {r+1}/{relay_count} (offset={current_offset})...")
 
             source_video = b.get("pose_video") if b.get("pose_video") is not None else b.get("face_video")
             total_source_frames = float('inf')
@@ -1471,18 +1471,18 @@ class XB_WanAnimate_RelayNode_New:
                 actual_length = ((need_raw + 2) // 4) * 4 + 1
                 if actual_length < 1:
                     break
-                print(f"⚠️ [XB-BOX] 最后一段: 剩余 {remaining_frames} → {actual_length} 帧 (4N+1)")
+                print(f"⚠️ [HX-BOX] 最后一段: 剩余 {remaining_frames} → {actual_length} 帧 (4N+1)")
             else:
                 actual_length = segment_length
 
             is_local = (use_local_ref_image in ("独立参考图", True, 1))
             if is_local:
                 if not ref_image_file or ref_image_file == "[Folder empty_Please connect or upload]":
-                    print("⏭️ [XB-BOX] 独立参考图未选择，跳过")
+                    print("⏭️ [HX-BOX] 独立参考图未选择，跳过")
                     break
                 image_path = folder_paths.get_annotated_filepath(ref_image_file)
                 if not os.path.exists(image_path):
-                    print(f"⏭️ [XB-BOX] 参考图文件未找到，跳过")
+                    print(f"⏭️ [HX-BOX] 参考图文件未找到，跳过")
                     break
                 i = Image.open(image_path)
                 i = ImageOps.exif_transpose(i)
@@ -1573,13 +1573,13 @@ class XB_WanAnimate_RelayNode_New:
             accumulated_video = _safe_video_accumulate(accumulated_video, decoded_image, concat_dim, label=f"AnimateRelay-{r+1}", concat_mode=b.get("concat_mode", "自动"))
             actual_out = decoded_image.shape[concat_dim]
             b["current_offset"] = current_offset + actual_out
-            print(f"✅ [XB-BOX] 接力 {r+1}/{relay_count} 完成. out={actual_out}f total={accumulated_video.shape[concat_dim]}f")
+            print(f"✅ [HX-BOX] 接力 {r+1}/{relay_count} 完成. out={actual_out}f total={accumulated_video.shape[concat_dim]}f")
             completed = r + 1
 
         if completed < relay_count:
-            print(f"✅ [XB-BOX] 生成任务由 {completed} 个接力点已经完成，跳过剩余接力点！")
+            print(f"✅ [HX-BOX] 生成任务由 {completed} 个接力点已经完成，跳过剩余接力点！")
         else:
-            print(f"🎉 [XB-BOX] Animate 接力全部完成: {relay_count} 段, 总计 {accumulated_video.shape[0 if len(accumulated_video.shape)==4 else 1]} 帧")
+            print(f"🎉 [HX-BOX] Animate 接力全部完成: {relay_count} 段, 总计 {accumulated_video.shape[0 if len(accumulated_video.shape)==4 else 1]} 帧")
         overlap = continue_motion_max_frames
         total = max(0, segment_length * relay_count - overlap * (relay_count - 1))
         return (b, accumulated_video)
@@ -1622,14 +1622,14 @@ class XB_WanInfiniteTalk_RelayNode_New:
         b = wan_infinitetalk_bus.copy()
         fps = b.get("fps", 25.0)
         bus_audio_mode = b.get("_bus_audio_mode", False)
-        print(f"\n🏃‍♀️ [XB-BOX] Executing InfiniteTalk Relay × {relay_count} relay(s)... 每段 {segment_length} 帧, 总计约 {segment_length * relay_count} 帧")
+        print(f"\n🏃‍♀️ [HX-BOX] Executing InfiniteTalk Relay × {relay_count} relay(s)... 每段 {segment_length} 帧, 总计约 {segment_length * relay_count} 帧")
 
         accumulated_video = prev_video
         accumulated_audio = prev_audio
 
         completed = 0
         for r in range(relay_count):
-            print(f"\n🔄 [XB-BOX] InfiniteTalk 接力 {r+1}/{relay_count}...")
+            print(f"\n🔄 [HX-BOX] InfiniteTalk 接力 {r+1}/{relay_count}...")
 
             # ================================================================
             # 🛡️ 模式判断 & 帧数计算
@@ -1651,31 +1651,31 @@ class XB_WanInfiniteTalk_RelayNode_New:
                     actual_length = ((need_raw + 2) // 4) * 4 + 1
                     if actual_length < 1:
                         break
-                    print(f"\n⚠️ [XB-BOX] 最后一段: 剩余 {remaining} → need_raw={need_raw} → {actual_length} 帧 (4N+1)")
+                    print(f"\n⚠️ [HX-BOX] 最后一段: 剩余 {remaining} → need_raw={need_raw} → {actual_length} 帧 (4N+1)")
                 else:
                     actual_length = segment_length
 
                 encoded_audio = b["_encoded_audio"]
                 raw_audio = b.get("_raw_audio")
                 use_segment_audio = False
-                print(f"\n🔊 [XB-BOX] 总线音频接力: 偏移 {accumulated} 帧 @ {fps:.0f}fps, 生成长度 {actual_length} 帧 ({accumulated}/{total_frames})")
+                print(f"\n🔊 [HX-BOX] 总线音频接力: 偏移 {accumulated} 帧 @ {fps:.0f}fps, 生成长度 {actual_length} 帧 ({accumulated}/{total_frames})")
             else:
                 # --- 模式2：独立音频模式 ---
                 if audio is None:
-                    print(f"⏭️ [XB-BOX] 无音频输入，跳过接力 {r+1}")
+                    print(f"⏭️ [HX-BOX] 无音频输入，跳过接力 {r+1}")
                     break
 
                 actual_length = segment_length
                 encoded_audio = None
                 raw_audio = audio
                 use_segment_audio = True
-                print(f"\n🎵 [XB-BOX] 独立音频接力: 生成长度 {actual_length} 帧")
+                print(f"\n🎵 [HX-BOX] 独立音频接力: 生成长度 {actual_length} 帧")
 
             # --- 🛡️ 帧数对齐：Wan 模型要求 length = 4n+1 ---
             raw_length = actual_length
             aligned_length = ((actual_length + 2) // 4) * 4 + 1
             if aligned_length != raw_length:
-                print(f"⚠️ [XB-BOX] 帧数对齐: {raw_length} → {aligned_length} (4n+1)")
+                print(f"⚠️ [HX-BOX] 帧数对齐: {raw_length} → {aligned_length} (4n+1)")
                 if not bus_audio_mode and audio is not None:
                     pad_frames = aligned_length - raw_length
                     pad_sec = pad_frames / fps
@@ -1769,7 +1769,7 @@ class XB_WanInfiniteTalk_RelayNode_New:
                 pa, ca = accumulated_audio, cut_audio
                 if pa["sample_rate"] != ca["sample_rate"]:
                     if torchaudio is None:
-                        raise ImportError("🚨 [XB-BOX] 音频采样率不一致需要 torchaudio 重采样，但 torchaudio 未安装！请运行: pip install torchaudio")
+                        raise ImportError("🚨 [HX-BOX] 音频采样率不一致需要 torchaudio 重采样，但 torchaudio 未安装！请运行: pip install torchaudio")
                     ca_wf = torchaudio.functional.resample(ca["waveform"], ca["sample_rate"], pa["sample_rate"])
                     ca = {"waveform": ca_wf, "sample_rate": pa["sample_rate"]}
                 pa_wf = pa["waveform"]
@@ -1790,13 +1790,13 @@ class XB_WanInfiniteTalk_RelayNode_New:
                 b["_accumulated_frames"] += cut.shape[cd]
             accumulated_video = final_video
             accumulated_audio = final_audio
-            print(f"✅ [XB-BOX] 接力 {r+1}/{relay_count} 完成. out={cut.shape[cd]}f total={final_video.shape[cd]}f")
+            print(f"✅ [HX-BOX] 接力 {r+1}/{relay_count} 完成. out={cut.shape[cd]}f total={final_video.shape[cd]}f")
             completed = r + 1
 
         if completed < relay_count:
-            print(f"✅ [XB-BOX] 生成任务由 {completed} 个接力点已经完成，跳过剩余接力点！")
+            print(f"✅ [HX-BOX] 生成任务由 {completed} 个接力点已经完成，跳过剩余接力点！")
         else:
-            print(f"🎉 [XB-BOX] InfiniteTalk 接力全部完成: {relay_count} 段, 总计 {accumulated_video.shape[0 if len(accumulated_video.shape)==4 else 1]} 帧")
+            print(f"🎉 [HX-BOX] InfiniteTalk 接力全部完成: {relay_count} 段, 总计 {accumulated_video.shape[0 if len(accumulated_video.shape)==4 else 1]} 帧")
         _refresh_models()
         overlap = motion_frame_count
         total = max(0, segment_length * relay_count - overlap * (relay_count - 1))
@@ -1879,7 +1879,7 @@ class XB_WanSCAIL_ParamBus_New:
                 base_pixels = max(1, w * h)
                 new_h = (base_pixels / aspect) ** 0.5
                 w, h = int(round(new_h * aspect)), int(round(new_h))
-                print(f"📐 [XB-BOX] SCAIL 跟随驱动视频比例 {pw}×{ph} → {w}×{h}")
+                print(f"📐 [HX-BOX] SCAIL 跟随驱动视频比例 {pw}×{ph} → {w}×{h}")
         w, h = max(32, (w // 32) * 32), max(32, (h // 32) * 32)
         kwargs["width"], kwargs["height"] = w, h
 
@@ -1892,15 +1892,15 @@ class XB_WanSCAIL_ParamBus_New:
                 crop = kwargs.get("crop_mode", "center")
                 scaled = comfy.utils.common_upscale(ref.movedim(-1, 1), w, h, method, crop).movedim(1, -1)
                 kwargs["clip_vision_output"], = nodes.CLIPVisionEncode().encode(cv, scaled, "center")
-                print(f"👁️ [XB-BOX] SCAIL CLIP视觉编码 (等比裁切 {method}/{crop})")
+                print(f"👁️ [HX-BOX] SCAIL CLIP视觉编码 (等比裁切 {method}/{crop})")
             else:
                 kwargs["clip_vision_output"], = nodes.CLIPVisionEncode().encode(cv, ref, "none")
-                print(f"👁️ [XB-BOX] SCAIL CLIP视觉编码 (官方拉伸, 原图 {ref.shape[1]}×{ref.shape[2]})")
+                print(f"👁️ [HX-BOX] SCAIL CLIP视觉编码 (官方拉伸, 原图 {ref.shape[1]}×{ref.shape[2]})")
         else:
             kwargs["clip_vision_output"] = None
 
         kwargs["current_offset"] = 0
-        print(f"📦 [XB-BOX] SCAIL 总线: {w}×{h}")
+        print(f"📦 [HX-BOX] SCAIL 总线: {w}×{h}")
         return (kwargs,)
 
 
@@ -1939,14 +1939,14 @@ class XB_WanSCAIL_RelayNode_New:
 
     def execute_relay(self, wan_scail_bus, segment_length, positive_prompt="", previous_frame_count=5, relay_count=1, total_frames_display="", color_match="开启 (官方 reinhard_lab)", color_match_strength=1.0, prev_video=None):
         b = wan_scail_bus.copy()
-        print(f"\n🏃‍♀️ [XB-BOX] Executing SCAIL Relay × {relay_count} relay(s)... 每段 {segment_length} 帧, 总计约 {segment_length * relay_count} 帧")
+        print(f"\n🏃‍♀️ [HX-BOX] Executing SCAIL Relay × {relay_count} relay(s)... 每段 {segment_length} 帧, 总计约 {segment_length * relay_count} 帧")
         accumulated_video = prev_video
 
         completed = 0
         for r in range(relay_count):
             current_offset = b.get("current_offset", 0)
             seed = b.get("seed", 123456789)
-            print(f"\n🔄 [XB-BOX] SCAIL 接力 {r+1}/{relay_count} (offset={current_offset})...")
+            print(f"\n🔄 [HX-BOX] SCAIL 接力 {r+1}/{relay_count} (offset={current_offset})...")
 
             pose_video = b.get("pose_video")
             total_source_frames = float('inf')
@@ -1969,7 +1969,7 @@ class XB_WanSCAIL_RelayNode_New:
                 actual_length = ((need_raw + 2) // 4) * 4 + 1
                 if actual_length < 1:
                     break
-                print(f"⚠️ [XB-BOX] SCAIL 最后一段: 剩余 {remaining_frames} → {actual_length} 帧 (4N+1)")
+                print(f"⚠️ [HX-BOX] SCAIL 最后一段: 剩余 {remaining_frames} → {actual_length} 帧 (4N+1)")
             else:
                 actual_length = segment_length
 
@@ -2052,13 +2052,13 @@ class XB_WanSCAIL_RelayNode_New:
             accumulated_video = _safe_video_accumulate(accumulated_video, decoded_image, concat_dim, label=f"SCAIL-{r+1}", concat_mode=b.get("concat_mode", "自动"))
             actual_out = decoded_image.shape[concat_dim]
             b["current_offset"] = new_offset
-            print(f"✅ [XB-BOX] SCAIL 接力 {r+1}/{relay_count} 完成. out={actual_out}f total={accumulated_video.shape[concat_dim]}f")
+            print(f"✅ [HX-BOX] SCAIL 接力 {r+1}/{relay_count} 完成. out={actual_out}f total={accumulated_video.shape[concat_dim]}f")
             completed = r + 1
 
         if completed < relay_count:
-            print(f"✅ [XB-BOX] 生成任务由 {completed} 个接力点已经完成，跳过剩余接力点！")
+            print(f"✅ [HX-BOX] 生成任务由 {completed} 个接力点已经完成，跳过剩余接力点！")
         else:
-            print(f"🎉 [XB-BOX] SCAIL 接力全部完成: {relay_count} 段, 总计 {accumulated_video.shape[0 if len(accumulated_video.shape)==4 else 1]} 帧")
+            print(f"🎉 [HX-BOX] SCAIL 接力全部完成: {relay_count} 段, 总计 {accumulated_video.shape[0 if len(accumulated_video.shape)==4 else 1]} 帧")
         _refresh_models()
         overlap = previous_frame_count
         total = max(0, segment_length * relay_count - overlap * (relay_count - 1))
@@ -2112,7 +2112,7 @@ class XB_WanInfiniteTalk_RelayNode_MultiRef:
         b = wan_infinitetalk_bus.copy()
         fps = b.get("fps", 25.0)
         bus_audio_mode = b.get("_bus_audio_mode", False)
-        print(f"\n🏃‍♀️ [XB-BOX] Executing InfiniteTalk MultiRef Relay × {relay_count} relay(s)... 每段 {segment_length} 帧")
+        print(f"\n🏃‍♀️ [HX-BOX] Executing InfiniteTalk MultiRef Relay × {relay_count} relay(s)... 每段 {segment_length} 帧")
 
         accumulated_video = prev_video
         accumulated_audio = prev_audio
@@ -2123,10 +2123,10 @@ class XB_WanInfiniteTalk_RelayNode_MultiRef:
         local_clip_vision_output = None
         if is_local:
             if not ref_image_file or ref_image_file == "[Folder empty_Please connect or upload]":
-                raise ValueError("🚨 [XB-BOX] 多图接力点已开启独立参考图，但未选择图片文件！")
+                raise ValueError("🚨 [HX-BOX] 多图接力点已开启独立参考图，但未选择图片文件！")
             image_path = folder_paths.get_annotated_filepath(ref_image_file)
             if not os.path.exists(image_path):
-                raise ValueError(f"🚨 [XB-BOX] 独立参考图文件未找到: {os.path.basename(image_path)}")
+                raise ValueError(f"🚨 [HX-BOX] 独立参考图文件未找到: {os.path.basename(image_path)}")
             i = Image.open(image_path)
             i = ImageOps.exif_transpose(i)
             image_data = i.convert("RGB")
@@ -2134,17 +2134,17 @@ class XB_WanInfiniteTalk_RelayNode_MultiRef:
             local_start_image = torch.from_numpy(image_data)[None,]
             cv_model = b.get("clip_vision")
             if cv_model is None:
-                raise ValueError("🚨 [XB-BOX] 独立参考图需要总线连接 clip_vision 模型！")
+                raise ValueError("🚨 [HX-BOX] 独立参考图需要总线连接 clip_vision 模型！")
             w, h = b["width"], b["height"]
             sm = b.get("scale_method", "lanczos")
             cm = b.get("crop_mode", "center")
             clip_img = comfy.utils.common_upscale(local_start_image.movedim(-1, 1), w, h, sm, cm).movedim(1, -1)
             local_clip_vision_output, = nodes.CLIPVisionEncode().encode(cv_model, clip_img, "center")
-            print(f"🖼️ [XB-BOX] 多图接力点使用独立参考图 ({image_data.shape[1]}×{image_data.shape[0]} → {w}×{h}, {sm}/{cm})")
+            print(f"🖼️ [HX-BOX] 多图接力点使用独立参考图 ({image_data.shape[1]}×{image_data.shape[0]} → {w}×{h}, {sm}/{cm})")
 
         completed = 0
         for r in range(relay_count):
-            print(f"\n🔄 [XB-BOX] InfiniteTalk 接力 {r+1}/{relay_count}...")
+            print(f"\n🔄 [HX-BOX] InfiniteTalk 接力 {r+1}/{relay_count}...")
 
             if bus_audio_mode:
                 total_frames = b["_total_frames"]
@@ -2162,30 +2162,30 @@ class XB_WanInfiniteTalk_RelayNode_MultiRef:
                     actual_length = ((need_raw + 2) // 4) * 4 + 1
                     if actual_length < 1:
                         break
-                    print(f"\n⚠️ [XB-BOX] 最后一段: 剩余 {remaining} → need_raw={need_raw} → {actual_length} 帧 (4N+1)")
+                    print(f"\n⚠️ [HX-BOX] 最后一段: 剩余 {remaining} → need_raw={need_raw} → {actual_length} 帧 (4N+1)")
                 else:
                     actual_length = segment_length
 
                 encoded_audio = b["_encoded_audio"]
                 raw_audio = b.get("_raw_audio")
                 use_segment_audio = False
-                print(f"\n🔊 [XB-BOX] 总线音频接力: 偏移 {accumulated} 帧 @ {fps:.0f}fps, 生成长度 {actual_length} 帧 ({accumulated}/{total_frames})")
+                print(f"\n🔊 [HX-BOX] 总线音频接力: 偏移 {accumulated} 帧 @ {fps:.0f}fps, 生成长度 {actual_length} 帧 ({accumulated}/{total_frames})")
             else:
                 if audio is None:
-                    print(f"⏭️ [XB-BOX] 无音频输入，跳过接力 {r+1}")
+                    print(f"⏭️ [HX-BOX] 无音频输入，跳过接力 {r+1}")
                     break
 
                 actual_length = segment_length
                 encoded_audio = None
                 raw_audio = audio
                 use_segment_audio = True
-                print(f"\n🎵 [XB-BOX] 独立音频接力: 生成长度 {actual_length} 帧")
+                print(f"\n🎵 [HX-BOX] 独立音频接力: 生成长度 {actual_length} 帧")
 
             # --- 帧数对齐 4N+1 ---
             raw_length = actual_length
             aligned_length = ((actual_length + 2) // 4) * 4 + 1
             if aligned_length != raw_length:
-                print(f"⚠️ [XB-BOX] 帧数对齐: {raw_length} → {aligned_length} (4n+1)")
+                print(f"⚠️ [HX-BOX] 帧数对齐: {raw_length} → {aligned_length} (4n+1)")
                 if not bus_audio_mode and audio is not None:
                     pad_frames = aligned_length - raw_length
                     pad_sec = pad_frames / fps
@@ -2288,7 +2288,7 @@ class XB_WanInfiniteTalk_RelayNode_MultiRef:
                 pa, ca = accumulated_audio, cut_audio
                 if pa["sample_rate"] != ca["sample_rate"]:
                     if torchaudio is None:
-                        raise ImportError("🚨 [XB-BOX] 音频采样率不一致需要 torchaudio 重采样，但 torchaudio 未安装！请运行: pip install torchaudio")
+                        raise ImportError("🚨 [HX-BOX] 音频采样率不一致需要 torchaudio 重采样，但 torchaudio 未安装！请运行: pip install torchaudio")
                     ca_wf = torchaudio.functional.resample(ca["waveform"], ca["sample_rate"], pa["sample_rate"])
                     ca = {"waveform": ca_wf, "sample_rate": pa["sample_rate"]}
                 pa_wf = pa["waveform"]
@@ -2305,18 +2305,18 @@ class XB_WanInfiniteTalk_RelayNode_MultiRef:
                 b["_accumulated_frames"] += cut.shape[cd]
             accumulated_video = final_video
             accumulated_audio = final_audio
-            print(f"✅ [XB-BOX] 接力 {r+1}/{relay_count} 完成. out={cut.shape[cd]}f total={final_video.shape[cd]}f")
+            print(f"✅ [HX-BOX] 接力 {r+1}/{relay_count} 完成. out={cut.shape[cd]}f total={final_video.shape[cd]}f")
             completed = r + 1
 
         if completed < relay_count:
-            print(f"✅ [XB-BOX] 生成任务由 {completed} 个接力点已经完成，跳过剩余接力点！")
+            print(f"✅ [HX-BOX] 生成任务由 {completed} 个接力点已经完成，跳过剩余接力点！")
         else:
-            print(f"🎉 [XB-BOX] InfiniteTalk 接力全部完成: {relay_count} 段, 总计 {accumulated_video.shape[0 if len(accumulated_video.shape)==4 else 1]} 帧")
+            print(f"🎉 [HX-BOX] InfiniteTalk 接力全部完成: {relay_count} 段, 总计 {accumulated_video.shape[0 if len(accumulated_video.shape)==4 else 1]} 帧")
         # 👑 刷新总线全局状态：如果引入了独立参考图，将其升级为下游节点的新基准
         if is_local_ref:
             b["start_image"] = local_start_image
             b["clip_vision_output"] = local_clip_vision_output
-            print("🌐 [XB-BOX] 总线状态已更新：独立参考图已成为下游节点的新全局空间基准。")
+            print("🌐 [HX-BOX] 总线状态已更新：独立参考图已成为下游节点的新全局空间基准。")
 
         _refresh_models()
         return (b, accumulated_video, accumulated_audio)
@@ -2368,7 +2368,7 @@ class XB_WanInfiniteTalk_RelayNode_AllInOne:
         b = wan_infinitetalk_bus.copy()
         fps = b.get("fps", 25.0)
         bus_audio_mode = b.get("_bus_audio_mode", False)
-        print(f"\n🏃‍♀️ [XB-BOX] Executing InfiniteTalk AllInOne Relay × {relay_count} relay(s)... 每段 {segment_length} 帧, 模式: {start_image_mode}")
+        print(f"\n🏃‍♀️ [HX-BOX] Executing InfiniteTalk AllInOne Relay × {relay_count} relay(s)... 每段 {segment_length} 帧, 模式: {start_image_mode}")
 
         accumulated_video = prev_video
         accumulated_audio = prev_audio
@@ -2380,10 +2380,10 @@ class XB_WanInfiniteTalk_RelayNode_AllInOne:
         local_clip_vision_output = None
         if is_local_ref:
             if not ref_image_file or ref_image_file == "[Folder empty_Please connect or upload]":
-                raise ValueError("🚨 [XB-BOX] 全能接力点已开启独立参考图，但未选择图片文件！")
+                raise ValueError("🚨 [HX-BOX] 全能接力点已开启独立参考图，但未选择图片文件！")
             image_path = folder_paths.get_annotated_filepath(ref_image_file)
             if not os.path.exists(image_path):
-                raise ValueError(f"🚨 [XB-BOX] 独立参考图文件未找到: {os.path.basename(image_path)}")
+                raise ValueError(f"🚨 [HX-BOX] 独立参考图文件未找到: {os.path.basename(image_path)}")
             i = Image.open(image_path)
             i = ImageOps.exif_transpose(i)
             image_data = i.convert("RGB")
@@ -2391,17 +2391,17 @@ class XB_WanInfiniteTalk_RelayNode_AllInOne:
             local_start_image = torch.from_numpy(image_data)[None,]
             cv_model = b.get("clip_vision")
             if cv_model is None:
-                raise ValueError("🚨 [XB-BOX] 独立参考图需要总线连接 clip_vision 模型！")
+                raise ValueError("🚨 [HX-BOX] 独立参考图需要总线连接 clip_vision 模型！")
             w, h = b["width"], b["height"]
             sm = b.get("scale_method", "lanczos")
             cm = b.get("crop_mode", "center")
             clip_img = comfy.utils.common_upscale(local_start_image.movedim(-1, 1), w, h, sm, cm).movedim(1, -1)
             local_clip_vision_output, = nodes.CLIPVisionEncode().encode(cv_model, clip_img, "center")
-            print(f"🖼️ [XB-BOX] 全能接力点使用独立参考图 ({image_data.shape[1]}×{image_data.shape[0]} → {w}×{h}, {sm}/{cm})")
+            print(f"🖼️ [HX-BOX] 全能接力点使用独立参考图 ({image_data.shape[1]}×{image_data.shape[0]} → {w}×{h}, {sm}/{cm})")
 
         completed = 0
         for r in range(relay_count):
-            print(f"\n🔄 [XB-BOX] InfiniteTalk 接力 {r+1}/{relay_count}...")
+            print(f"\n🔄 [HX-BOX] InfiniteTalk 接力 {r+1}/{relay_count}...")
 
             if bus_audio_mode:
                 total_frames = b["_total_frames"]
@@ -2419,30 +2419,30 @@ class XB_WanInfiniteTalk_RelayNode_AllInOne:
                     actual_length = ((need_raw + 2) // 4) * 4 + 1
                     if actual_length < 1:
                         break
-                    print(f"\n⚠️ [XB-BOX] 最后一段: 剩余 {remaining} → need_raw={need_raw} → {actual_length} 帧 (4N+1)")
+                    print(f"\n⚠️ [HX-BOX] 最后一段: 剩余 {remaining} → need_raw={need_raw} → {actual_length} 帧 (4N+1)")
                 else:
                     actual_length = segment_length
 
                 encoded_audio = b["_encoded_audio"]
                 raw_audio = b.get("_raw_audio")
                 use_segment_audio = False
-                print(f"\n🔊 [XB-BOX] 总线音频接力: 偏移 {accumulated} 帧 @ {fps:.0f}fps, 生成长度 {actual_length} 帧 ({accumulated}/{total_frames})")
+                print(f"\n🔊 [HX-BOX] 总线音频接力: 偏移 {accumulated} 帧 @ {fps:.0f}fps, 生成长度 {actual_length} 帧 ({accumulated}/{total_frames})")
             else:
                 if audio is None:
-                    print(f"⏭️ [XB-BOX] 无音频输入，跳过接力 {r+1}")
+                    print(f"⏭️ [HX-BOX] 无音频输入，跳过接力 {r+1}")
                     break
 
                 actual_length = segment_length
                 encoded_audio = None
                 raw_audio = audio
                 use_segment_audio = True
-                print(f"\n🎵 [XB-BOX] 独立音频接力: 生成长度 {actual_length} 帧")
+                print(f"\n🎵 [HX-BOX] 独立音频接力: 生成长度 {actual_length} 帧")
 
             # --- 帧数对齐 4N+1 ---
             raw_length = actual_length
             aligned_length = ((actual_length + 2) // 4) * 4 + 1
             if aligned_length != raw_length:
-                print(f"⚠️ [XB-BOX] 帧数对齐: {raw_length} → {aligned_length} (4n+1)")
+                print(f"⚠️ [HX-BOX] 帧数对齐: {raw_length} → {aligned_length} (4n+1)")
                 if not bus_audio_mode and audio is not None:
                     pad_frames = aligned_length - raw_length
                     pad_sec = pad_frames / fps
@@ -2475,7 +2475,7 @@ class XB_WanInfiniteTalk_RelayNode_AllInOne:
                 # 💥 Hard Cut: 换参考图=镜头切换，必须清空前置重叠帧
                 #    否则旧画面的运动残影会强行揉进新画面，导致 20~40 帧的"恐怖渐变"
                 prev = None
-                print("🎬 [XB-BOX] 触发镜头硬切 (Hard Cut): 已清空前置重叠帧，启用独立参考图")
+                print("🎬 [HX-BOX] 触发镜头硬切 (Hard Cut): 已清空前置重叠帧，启用独立参考图")
 
             elif current_step_mode == "继承前段尾帧":
                 if prev is not None:
@@ -2495,19 +2495,19 @@ class XB_WanInfiniteTalk_RelayNode_AllInOne:
                         clip_input = cur_start_image.clamp(0.0, 1.0).movedim(-1, 1)
                         clip_img = comfy.utils.common_upscale(clip_input, w, h, sm, cm).movedim(1, -1)
                         cur_clip_output, = nodes.CLIPVisionEncode().encode(cv_model, clip_img, "center")
-                        print(f"🔗 [XB-BOX] 尾帧推演: prev={prev.shape}→start={cur_start_image.shape}, clip_vision 已重新编码")
+                        print(f"🔗 [HX-BOX] 尾帧推演: prev={prev.shape}→start={cur_start_image.shape}, clip_vision 已重新编码")
                     else:
                         cur_clip_output = b.get("clip_vision_output")
-                        print(f"🔗 [XB-BOX] 尾帧推演: prev={prev.shape}→start={cur_start_image.shape}, 无 clip_vision")
+                        print(f"🔗 [HX-BOX] 尾帧推演: prev={prev.shape}→start={cur_start_image.shape}, 无 clip_vision")
                 else:
                     cur_start_image = b.get("start_image")
                     cur_clip_output = b.get("clip_vision_output")
-                    print("⚠️ [XB-BOX] 尾帧推演无前置帧，回退到总线全局图")
+                    print("⚠️ [HX-BOX] 尾帧推演无前置帧，回退到总线全局图")
 
             else:  # "继承总线全局图"
                 cur_start_image = b.get("start_image")
                 cur_clip_output = b.get("clip_vision_output")
-                print("🌐 [XB-BOX] 全局图模式: 继承总线原始设定")
+                print("🌐 [HX-BOX] 全局图模式: 继承总线原始设定")
             core = XB_WanInfiniteTalkToVideo_Single()
             model_out, pos, neg, latent, trim = core.process(
                 model=b["model"], model_patch=b["model_patch"],
@@ -2574,7 +2574,7 @@ class XB_WanInfiniteTalk_RelayNode_AllInOne:
                 pa, ca = accumulated_audio, cut_audio
                 if pa["sample_rate"] != ca["sample_rate"]:
                     if torchaudio is None:
-                        raise ImportError("🚨 [XB-BOX] 音频采样率不一致需要 torchaudio 重采样，但 torchaudio 未安装！请运行: pip install torchaudio")
+                        raise ImportError("🚨 [HX-BOX] 音频采样率不一致需要 torchaudio 重采样，但 torchaudio 未安装！请运行: pip install torchaudio")
                     ca_wf = torchaudio.functional.resample(ca["waveform"], ca["sample_rate"], pa["sample_rate"])
                     ca = {"waveform": ca_wf, "sample_rate": pa["sample_rate"]}
                 pa_wf = pa["waveform"]
@@ -2591,18 +2591,18 @@ class XB_WanInfiniteTalk_RelayNode_AllInOne:
                 b["_accumulated_frames"] += cut.shape[cd]
             accumulated_video = final_video
             accumulated_audio = final_audio
-            print(f"✅ [XB-BOX] 接力 {r+1}/{relay_count} 完成. out={cut.shape[cd]}f (trim={trim_val}f) total={final_video.shape[cd]}f")
+            print(f"✅ [HX-BOX] 接力 {r+1}/{relay_count} 完成. out={cut.shape[cd]}f (trim={trim_val}f) total={final_video.shape[cd]}f")
             completed = r + 1
 
         if completed < relay_count:
-            print(f"✅ [XB-BOX] 生成任务由 {completed} 个接力点已经完成，跳过剩余接力点！")
+            print(f"✅ [HX-BOX] 生成任务由 {completed} 个接力点已经完成，跳过剩余接力点！")
         else:
-            print(f"🎉 [XB-BOX] InfiniteTalk 接力全部完成: {relay_count} 段, 总计 {accumulated_video.shape[0 if len(accumulated_video.shape)==4 else 1]} 帧")
+            print(f"🎉 [HX-BOX] InfiniteTalk 接力全部完成: {relay_count} 段, 总计 {accumulated_video.shape[0 if len(accumulated_video.shape)==4 else 1]} 帧")
         # 👑 刷新总线全局状态：如果引入了独立参考图，将其升级为下游节点的新基准
         if is_local_ref:
             b["start_image"] = local_start_image
             b["clip_vision_output"] = local_clip_vision_output
-            print("🌐 [XB-BOX] 总线状态已更新：独立参考图已成为下游节点的新全局空间基准。")
+            print("🌐 [HX-BOX] 总线状态已更新：独立参考图已成为下游节点的新全局空间基准。")
 
         _refresh_models()
         return (b, accumulated_video, accumulated_audio)

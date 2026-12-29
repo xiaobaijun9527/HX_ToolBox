@@ -1,5 +1,5 @@
 """
-XB-BOX 视频批量拼接
+HX-BOX 视频批量拼接
 ====================
 配套「🎬 视频批量保存」使用：接收它输出的 **批量视频**（每段一个 VIDEO，指向已保存的文件），
 
@@ -60,7 +60,7 @@ class XB_BatchVideoMerge(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="XB_BatchVideoMerge",
-            display_name="XB-BOX - 🎬 视频批量拼接",
+            display_name="HX-BOX - 🎬 视频批量拼接",
             category="HX_ToolBox/Video",
             search_aliases=["batch video merge", "视频批量拼接", "拼接视频", "concat video"],
             description=(

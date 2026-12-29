@@ -487,7 +487,7 @@
         }
       ],
       "properties": {
-        "aux_id": "wjluoxiao/ComfyUI-HX-MiniMax-H3",
+        "aux_id": "xiaobaijun9527/ComfyUI-HX-MiniMax-H3",
         "ver": "7b58b32d8b6332247f1f886c316665c8f302c36f",
         "Node name for S&R": "HX_MiniMaxCharacterSwap",
         "cnr_id": "comfyui-hx-minimax-h3"

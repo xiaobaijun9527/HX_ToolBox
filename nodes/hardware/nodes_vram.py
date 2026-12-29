@@ -27,7 +27,7 @@ class XTX_Data_Radar:
 
     def scan_data(self, model, latent, positive_cond=None, negative_cond=None):
         print("\n" + "=" * 35)
-        print(f"🪞 [XB-BOX] Data Generation Radar Scan 🔍")
+        print(f"🪞 [HX-BOX] Data Generation Radar Scan 🔍")
         print("-" * 35)
         
         if "samples" in latent:

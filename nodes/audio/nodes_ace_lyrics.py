@@ -1,4 +1,4 @@
-"""XB-BOX - 🎵 ACE 歌词
+"""HX-BOX - 🎵 ACE 歌词
 
 官方歌词规范（docs/PROMPTING.md）：
   · 只放「要唱的词」+ [段落标签]，风格 / 乐器 / 语言一律写进 caption；
@@ -53,4 +53,4 @@ class XB_AceLyrics:
 
 
 NODE_CLASS_MAPPINGS = {"XB_AceLyrics": XB_AceLyrics}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceLyrics": "XB-BOX - 🎵 ACE 歌词"}
+NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceLyrics": "HX-BOX - 🎵 ACE 歌词"}

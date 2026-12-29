@@ -367,7 +367,7 @@ MANAGER_DEFAULTS = {
         "cfg": 1.0,
         "seed": 0,
         "seed_mode": "randomize",
-        "decode_video": "XB-BOX - VAE解码（原版优化）",
+        "decode_video": "HX-BOX - VAE解码（原版优化）",
         "decode_cleanup": "卸载显存模型",
         # 采样分类（常规采样 / SelfLift采样）；SelfLift 用内置副本 vendor_selflift
         "sample_mode": SAMPLE_MODE_NORMAL,
@@ -2243,7 +2243,7 @@ def _clean_cache():
 
 
 def _cleanup_vram(level="卸载显存模型", tag="管理器", label="显存清理完成（卸载显存模型）"):
-    """全量显存清理（对齐 XB-BOX「VAE解码（原版优化）」的 L2：unload_all_models 把模型退回内存）。
+    """全量显存清理（对齐 HX-BOX「VAE解码（原版优化）」的 L2：unload_all_models 把模型退回内存）。
 
     label：日志文案——解码前用「解码前卸载显存模型…」，生成结束用默认文案。
     """
@@ -2423,7 +2423,7 @@ def _seg_fail_context(idx, tb):
 def _decode_av(vae, audio_vae, samples, sample_decode=None, tag="管理器", skip_audio=False):
     """NestedTensor latent → (IMAGE [T,H,W,C], AUDIO dict|None)。
 
-    「解码前清理=卸载显存模型」时完全对齐 XB-BOX「VAE解码（原版优化）」：解码前先
+    「解码前清理=卸载显存模型」时完全对齐 HX-BOX「VAE解码（原版优化）」：解码前先
     unload_all_models 把采样模型退回内存（制造显存真空区），再解码，显存峰值最低；
     代价是下一段采样需要把模型搬回显存（分段越多越慢，日志会显示重载）。
     未开启时不做卸载（分段间另有 _clean_cache 轻量清理）。
@@ -4925,7 +4925,7 @@ class XB_ShotGen(io.ComfyNode):
         return io.Schema(
             node_id="XB_ShotGen",
             display_name="XB-🎞️ 分镜图生成",
-            category="XB-BOX",
+            category="HX-BOX",
             description=("分镜生成：全自动处理分镜（单提示词，LLM 判定段数与素材）/ 手写分镜提示词"
                          "（9 宫格卡片，逐卡按 skill 增强）。输出批量文本 + 批量图片（场景第一，"
                          "按提示词智能调度，一一对应）。"),

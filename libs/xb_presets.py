@@ -437,4 +437,4 @@ def _register_routes():
 try:
     _register_routes()
 except Exception as e:      # 路由重复注册 / 非 ComfyUI 环境 → 只影响前端读取，不影响节点
-    print(f"[XB-BOX] 预设文件端点未注册：{e}")
+    print(f"[HX-BOX] 预设文件端点未注册：{e}")

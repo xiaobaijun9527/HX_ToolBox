@@ -1,5 +1,5 @@
 """
-XB-BOX - 🖼️ 遮罩添加（Mask Add） / 🖼️ 遮罩融合（Mask Merge）
+HX-BOX - 🖼️ 遮罩添加（Mask Add） / 🖼️ 遮罩融合（Mask Merge）
 ================================================================================
 「局部重绘 / 移除」的完整链路收进两个节点：
   遮罩添加：手绘遮罩 → 自动裁剪到遮罩周围 → 缩放到采样尺寸 → 输出 图像 / 遮罩 / 参数
@@ -842,7 +842,7 @@ class XB_MaskMerge:
             int(gen.shape[2]), int(gen.shape[1]))
         resample = info.get("resample") or "bicubic"
         if (int(gen.shape[2]), int(gen.shape[1])) != (target_w, target_h):
-            print(f"[XB-BOX 遮罩融合] 生成图 {gen.shape[2]}×{gen.shape[1]} 与采样尺寸 "
+            print(f"[HX-BOX 遮罩融合] 生成图 {gen.shape[2]}×{gen.shape[1]} 与采样尺寸 "
                   f"{target_w}×{target_h} 不一致，已按采样尺寸重采样")
             gen = resize_image(gen, target_w, target_h, resample)
         batch = int(gen.shape[0])
@@ -987,6 +987,6 @@ NODE_CLASS_MAPPINGS = {
     "XB_MaskMerge": XB_MaskMerge,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_MaskAdd": "XB-BOX - 🖼️ 遮罩添加",
-    "XB_MaskMerge": "XB-BOX - 🖼️ 遮罩融合",
+    "XB_MaskAdd": "HX-BOX - 🖼️ 遮罩添加",
+    "XB_MaskMerge": "HX-BOX - 🖼️ 遮罩融合",
 }

@@ -1,5 +1,5 @@
 /**
- * XB-BOX - 🎵 ACE 风格描述 — 前端面板
+ * HX-BOX - 🎵 ACE 风格描述 — 前端面板
  * ============================================================
  * 节点：XB_AceCaption（后端 nodes_audio/nodes_ace_caption.py）
  * 职责：

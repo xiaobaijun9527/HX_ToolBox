@@ -9,6 +9,6 @@ dependencies = ["opencv-python", "easyocr"]
 Repository = "https://github.com/xiaobaijun9527/HX_ToolBox"
 
 [tool.comfy]
-PublisherId = "wjluoxiao"
+PublisherId = "xiaobaijun9527"
 DisplayName = "HX_ToolBox"
 Icon = "https://raw.githubusercontent.com/xiaobaijun9527/HX_ToolBox/main/icon.png"

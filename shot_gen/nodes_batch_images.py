@@ -23,7 +23,7 @@ class XB_BatchImagesUnpack:
     RETURN_TYPES = tuple("IMAGE" for _ in BATCH_IMAGE_KEYS)
     RETURN_NAMES = tuple(f"图片{i + 1}" for i in range(len(BATCH_IMAGE_KEYS)))
     FUNCTION = "unpack"
-    CATEGORY = "XB-BOX"
+    CATEGORY = "HX-BOX"
 
     def unpack(self, batch_images):
         bus = batch_images if isinstance(batch_images, dict) else {}

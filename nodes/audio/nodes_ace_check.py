@@ -1,4 +1,4 @@
-"""XB-BOX - 🎵 ACE 预检
+"""HX-BOX - 🎵 ACE 预检
 
 站在 caption / 歌词进入官方生成节点之前，做一次纯文本体检，并把两路文本**原样透传**：
 
@@ -54,4 +54,4 @@ class XB_AceCheck:
 
 
 NODE_CLASS_MAPPINGS = {"XB_AceCheck": XB_AceCheck}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceCheck": "XB-BOX - 🎵 ACE 预检"}
+NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceCheck": "HX-BOX - 🎵 ACE 预检"}

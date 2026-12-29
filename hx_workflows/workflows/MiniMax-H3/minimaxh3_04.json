@@ -747,7 +747,7 @@
         "cnr_id": "comfyui-hx-minimax-h3",
         "ver": "bf6ab0684ced1cacc68e5091d92969a521c7200b",
         "Node name for S&R": "HX_HailuoH3VideoParamsPro",
-        "aux_id": "wjluoxiao/ComfyUI-HX-MiniMax-H3"
+        "aux_id": "xiaobaijun9527/ComfyUI-HX-MiniMax-H3"
       },
       "inputs": [
         {
@@ -2221,7 +2221,7 @@
               "cnr_id": "comfyui-hx-minimax-h3",
               "ver": "ff39e2e3be241c6ead280ba9adddb6b3ee933c55",
               "Node name for S&R": "HX_MiniMaxH3ImageToVideoDual",
-              "aux_id": "wjluoxiao/ComfyUI-HX-MiniMax-H3"
+              "aux_id": "xiaobaijun9527/ComfyUI-HX-MiniMax-H3"
             },
             "inputs": [
               {

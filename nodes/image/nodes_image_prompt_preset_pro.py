@@ -1,7 +1,7 @@
 """
-XB-BOX - 🖼️ 生图提示词预设Pro
+HX-BOX - 🖼️ 生图提示词预设Pro
 =================================
-融合「XB-BOX - 🖼️ 生图提示词预设」与「XB-llama - ✨ 提示词增强反推」两个节点：
+融合「HX-BOX - 🖼️ 生图提示词预设」与「XB-llama - ✨ 提示词增强反推」两个节点：
 
 ① 生图预设（原节点全部能力）
    · latent类型（9 种主流模型，逐字段对齐官方 latent_format）
@@ -1071,7 +1071,7 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_ImagePromptPresetPro": "XB-BOX - 🖼️ 文生图提示词预设（LLM）",
+    "XB_ImagePromptPresetPro": "HX-BOX - 🖼️ 文生图提示词预设（LLM）",
 }
 
 

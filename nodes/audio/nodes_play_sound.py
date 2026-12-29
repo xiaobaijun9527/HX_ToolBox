@@ -88,5 +88,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_PlaySound": "XB-BOX - 🔊 播放声音",
+    "XB_PlaySound": "HX-BOX - 🔊 播放声音",
 }

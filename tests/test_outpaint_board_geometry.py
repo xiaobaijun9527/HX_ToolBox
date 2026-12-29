@@ -28,7 +28,7 @@ class BoardSizeTests(unittest.TestCase):
         self.assertEqual(BOARD.board_size('9:16 (Portrait Widescreen)', 1024, 1536, 16), (864, 1536))
 
     def test_bigger_side_drives_like_params_master(self):
-        # 与「XB-BOX - 🖼️ 图片参数大全」一致：w >= h 用宽推高，否则用高推宽
+        # 与「HX-BOX - 🖼️ 图片参数大全」一致：w >= h 用宽推高，否则用高推宽
         self.assertEqual(BOARD.board_size('1:1 (Square)', 1024, 768, 16), (1024, 1024))
         self.assertEqual(BOARD.board_size('1:1 (Square)', 768, 1024, 16), (1024, 1024))
         self.assertEqual(BOARD.board_size('16:9 (Widescreen)', 1024, 1024, 16), (1024, 576))

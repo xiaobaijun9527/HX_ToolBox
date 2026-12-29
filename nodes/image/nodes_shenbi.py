@@ -1,5 +1,5 @@
 """
-XB-BOX - 🖌️ 神笔（ShenBi）
+HX-BOX - 🖌️ 神笔（ShenBi）
 ================================================================================
 无输入端、只有一个 Image 输出的「画板」节点（以官方 Load Image 节点为基础改造）。
 
@@ -11,7 +11,7 @@ XB-BOX - 🖌️ 神笔（ShenBi）
     编辑 —— 载入本地图片（官方 Load Image 同款下拉 + 上传按钮），点「🖌️ 编辑图片」作画。
              两种模式的输出都**严格等于设定分辨率**：改完宽高/比例直接运行即可，
              输出会立刻按新分辨率等比覆盖 + 居中裁切，不必重新进画板画一遍。
-· 画幅比例 / 宽度 / 高度：与「XB-BOX - 🖼️ 图片参数大全mini」同一套比例联动，步长对齐 32。
+· 画幅比例 / 宽度 / 高度：与「HX-BOX - 🖼️ 图片参数大全mini」同一套比例联动，步长对齐 32。
 · 画笔（粗细 / 颜色 / 橡皮 / 翻转 / 旋转 / 上一步 / 下一步）在前端 js/xb_shenbi.js；
   两个模式的画板**各存各的**、互不串台。⚠️ 画板存成**图片文件**（前端 POST /upload/image 到
   input/xb_shenbi/），部件里只放文件名「xb_shenbi_<节点id>_<模式>.png」——绝不能内嵌 PNG
@@ -46,7 +46,7 @@ BG_BLACK = "黑色"
 CANVAS_COLORS = [BG_WHITE, BG_BLACK]
 _CANVAS_RGB = {BG_WHITE: (255, 255, 255), BG_BLACK: (0, 0, 0)}
 
-# ── 画幅比例（与「XB-BOX - 🖼️ 图片参数大全mini」完全一致的选项顺序）────────
+# ── 画幅比例（与「HX-BOX - 🖼️ 图片参数大全mini」完全一致的选项顺序）────────
 ASPECT_RATIOS = ["Free", "1:1", "16:9", "9:16", "4:3", "3:4", "21:9", "2:3", "3:2"]
 RATIO_MAP = {"1:1": 1.0, "16:9": 16 / 9, "9:16": 9 / 16, "4:3": 4 / 3, "3:4": 3 / 4, "21:9": 21 / 9, "2:3": 2 / 3, "3:2": 3 / 2}
 
@@ -201,7 +201,7 @@ class XB_ShenBi:
             files = [f for f in os.listdir(input_dir) if os.path.isfile(os.path.join(input_dir, f))]
             files = folder_paths.filter_files_content_types(files, ["image"])
         except Exception as exc:
-            print(f"[XB-BOX 神笔] 读取输入目录失败：{exc}")
+            print(f"[HX-BOX 神笔] 读取输入目录失败：{exc}")
 
         return {
             "required": {
@@ -257,7 +257,7 @@ class XB_ShenBi:
             with Image.open(path) as img:
                 return ImageOps.exif_transpose(img).convert("RGB")
         except Exception as exc:
-            print(f"[XB-BOX 神笔] 无法读取图片「{name}」：{exc}")
+            print(f"[HX-BOX 神笔] 无法读取图片「{name}」：{exc}")
             return None
 
     # ── 主流程 ──────────────────────────────────────────────────────────────
@@ -272,7 +272,7 @@ class XB_ShenBi:
             try:
                 painting = _load_painting(paint_raw)
             except Exception as exc:
-                print(f"[XB-BOX 神笔] 画板存档读取失败，已忽略：{exc}")
+                print(f"[HX-BOX 神笔] 画板存档读取失败，已忽略：{exc}")
 
         if painting is not None:
             # 有画板存档：严格对齐设定分辨率（改分辨率后无需重进画板，输出立即按新尺寸缩放裁切）

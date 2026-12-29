@@ -1,4 +1,4 @@
-"""XB-BOX - 🖼️ 图像编辑预设 —— 提示词拼装 + 姿态参考图 + 穿搭参考图
+"""HX-BOX - 🖼️ 图像编辑预设 —— 提示词拼装 + 姿态参考图 + 穿搭参考图
 =================================================================
 完全**继承** nodes_image_prompt_preset.XB_ImagePromptPreset 的参数与拼词逻辑：
 · 表面参数 / 8 大元素面板 / 预设文件 / 设定词，一行都不改；
@@ -80,4 +80,4 @@ class XB_ImagePreset(XB_ImagePromptPreset):
 
 
 NODE_CLASS_MAPPINGS = {"XB_ImagePreset": XB_ImagePreset}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_ImagePreset": "XB-BOX - 🖼️ 图像编辑预设"}
+NODE_DISPLAY_NAME_MAPPINGS = {"XB_ImagePreset": "HX-BOX - 🖼️ 图像编辑预设"}

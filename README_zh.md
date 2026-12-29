@@ -1,6 +1,6 @@
 🌐 [English](README.md) | [简体中文](README_zh.md)
 
-# 🧰 ComfyUI XB-BOX (桓信工具箱)
+# 🧰 ComfyUI HX-BOX (桓信工具箱)
 
 ---
 

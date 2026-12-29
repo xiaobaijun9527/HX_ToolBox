@@ -1,5 +1,5 @@
 /**
- * XB-BOX - 🖼️ 生图提示词预设Pro — 前端面板（**独立文件**）
+ * HX-BOX - 🖼️ 生图提示词预设Pro — 前端面板（**独立文件**）
  * ============================================================
  * ⚠️ 本文件是「XB_ImagePromptPresetPro」节点专用且**自带全部实现**：
  *    · 不依赖 js/xb_image_prompt_preset.js / xb_qwen_prompt_preset.js，也不由任何脚本生成；
@@ -12,7 +12,7 @@
  *    · SKILL = 单选下拉（不使用 skill ／ 选文档名）
  *
  * 原始说明（由基础面板演化而来）：
- * XB-BOX - 🖼️ 生图提示词预设 — 前端面板
+ * HX-BOX - 🖼️ 生图提示词预设 — 前端面板
  * ============================================================
  * 节点：XB_ImagePromptPreset（后端 nodes_image_prompt_preset.py，V1 经典 API）
  * 表面：latent类型 / 输出语言 / 预设模式 / （三视图/四视图/五视图预设句）/ 画幅比例 / 宽度 / 高度 / 生成数量
@@ -4489,7 +4489,7 @@ function xbrRenderPreset(body, node, draft, ctx) {
 function xbrRenderHelp(body) {
   const lines = [
     "【一句话】",
-    "  XB-BOX 生图提示词预设Pro = 「🖼️ 生图提示词预设」+「✨ 提示词增强反推」融合成 1 个节点",
+    "  HX-BOX 生图提示词预设Pro = 「🖼️ 生图提示词预设」+「✨ 提示词增强反推」融合成 1 个节点",
     "  左边拼提示词，右边配画布，中间还能让 AI 帮你写、帮你看图改图",
     "",
     "【三步上手】",

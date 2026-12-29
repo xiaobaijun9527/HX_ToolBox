@@ -1,5 +1,5 @@
 """
-XB-BOX 视频批量切片
+HX-BOX 视频批量切片
 ====================
 参考官方「Trim Video」节点新写的批量版：
 
@@ -180,7 +180,7 @@ class XB_BatchVideoSlice(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="XB_BatchVideoSlice",
-            display_name="XB-BOX - 🎬 视频批量切片",
+            display_name="HX-BOX - 🎬 视频批量切片",
             category="HX_ToolBox/Video",
             search_aliases=["split video", "视频切片", "批量切片", "trim video", "视频分段"],
             description=(

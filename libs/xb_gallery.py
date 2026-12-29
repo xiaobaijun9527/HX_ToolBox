@@ -1,4 +1,4 @@
-"""XB-BOX 参考图库内核（姿态 / 穿搭）—— 绑定目录、素材清单读取、图片端点、节点取图
+"""HX-BOX 参考图库内核（姿态 / 穿搭）—— 绑定目录、素材清单读取、图片端点、节点取图
 ==============================================================================
 · 「姿态图库」「穿搭图库」两套库**分开绑定**：各一个目录，各自带「使用确认」标记；
 · 支持两种目录形态（同一套代码自动识别，用户绑什么就用什么）：
@@ -478,10 +478,10 @@ def _register_routes():
         except GalleryError as exc:
             return web.json_response({"error": str(exc)}, status=404)
 
-    print("[XB-BOX] 参考图库端点已注册：/xb_toolbox/gallery/{settings,catalogue,image}")
+    print("[HX-BOX] 参考图库端点已注册：/xb_toolbox/gallery/{settings,catalogue,image}")
 
 
 try:
     _register_routes()
 except Exception as _exc:      # 路由重复注册 / 非 ComfyUI 环境 → 只影响前端读取
-    print(f"[XB-BOX] 参考图库端点未注册：{_exc}")
+    print(f"[HX-BOX] 参考图库端点未注册：{_exc}")

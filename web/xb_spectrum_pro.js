@@ -1,5 +1,5 @@
 /**
- * XB-BOX - 🎵 音频频谱（多模式）— 前端联动
+ * HX-BOX - 🎵 音频频谱（多模式）— 前端联动
  * ============================================================
  * 节点：XB_AudioSpectrumPro（后端 nodes/audio/nodes_audio_spectrum.py）
  * 职责：

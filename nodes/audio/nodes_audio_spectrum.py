@@ -781,5 +781,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_AudioSpectrumPro": "XB-BOX - 🎵 音频频谱（多模式）",
+    "XB_AudioSpectrumPro": "HX-BOX - 🎵 音频频谱（多模式）",
 }

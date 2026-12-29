@@ -1,4 +1,4 @@
-"""XB-BOX - 🎵 ACE 风格描述（caption）
+"""HX-BOX - 🎵 ACE 风格描述（caption）
 
 官方规范（docs/PROMPTING.md）：caption 是「听者能听到什么」的一段英文描述 —— 曲风、
 人声、乐器、情绪、制作、速度提示。它**不负责**钉住 BPM / 调性 / 拍号（那是「ACE 计划」
@@ -115,4 +115,4 @@ class XB_AceCaption:
 
 
 NODE_CLASS_MAPPINGS = {"XB_AceCaption": XB_AceCaption}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceCaption": "XB-BOX - 🎵 ACE 风格描述"}
+NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceCaption": "HX-BOX - 🎵 ACE 风格描述"}

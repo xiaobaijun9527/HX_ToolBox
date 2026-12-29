@@ -187,7 +187,7 @@ try:
         from .nodes.image.nodes_image_prompt_preset_pro import XB_ImagePromptPresetPro
         _PRO_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] 生图提示词预设Pro 未加载：{e}")
+        print_warning(f"[HX-BOX] 生图提示词预设Pro 未加载：{e}")
         _PRO_AVAILABLE = False
 
     # ── 🖼️ Qwen2.1提示词预设（生图提示词预设 + 官方 Load CLIP + 官方 Generate Text）──
@@ -195,7 +195,7 @@ try:
         from .nodes.image.nodes_qwen_prompt_preset import XB_QwenPromptPreset
         _QWEN_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] Qwen2.1提示词预设 未加载：{e}")
+        print_warning(f"[HX-BOX] Qwen2.1提示词预设 未加载：{e}")
         _QWEN_AVAILABLE = False
 
     # ── 🎵 YuE2 音乐节点（风格提示 / 歌词 / 乐谱工作台 / 翻唱准备 / 转谱导入）──
@@ -206,7 +206,7 @@ try:
         from .nodes.audio.nodes_yue2_transcription import XB_YuE2Transcription
         _YUE2_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] YuE2 音乐节点 未加载：{e}")
+        print_warning(f"[HX-BOX] YuE2 音乐节点 未加载：{e}")
         _YUE2_AVAILABLE = False
 
     # ── 🎵 ACE Music Flash 节点（风格描述 / 歌词 / 计划 / 范例 / 预检）──
@@ -218,7 +218,7 @@ try:
         from .nodes.audio.nodes_ace_examples import XB_AceExample
         _ACE_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] ACE Music Flash 节点 未加载：{e}")
+        print_warning(f"[HX-BOX] ACE Music Flash 节点 未加载：{e}")
         _ACE_AVAILABLE = False
 
     # ── CosyVoice3 音频节点 ──
@@ -238,7 +238,7 @@ try:
         from .nodes.video.nodes_save_video import XB_SaveVideo
         _SAVE_VIDEO_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] 保存视频节点 未加载：{e}")
+        print_warning(f"[HX-BOX] 保存视频节点 未加载：{e}")
         _SAVE_VIDEO_AVAILABLE = False
 
     # ── 🎬 加载视频（Load Video + Get Video Components 二合一，依赖新版 V3 API）──
@@ -246,7 +246,7 @@ try:
         from .nodes.video.nodes_load_video import XB_LoadVideo
         _LOAD_VIDEO_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] 加载视频节点 未加载：{e}")
+        print_warning(f"[HX-BOX] 加载视频节点 未加载：{e}")
         _LOAD_VIDEO_AVAILABLE = False
 
     # ── 🎬 视频批量切片（Trim Video 的批量版，依赖新版 V3 API）──
@@ -254,7 +254,7 @@ try:
         from .nodes.video.nodes_batch_video_slicer import XB_BatchVideoSlice
         _BATCH_VIDEO_SLICE_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] 视频批量切片节点 未加载：{e}")
+        print_warning(f"[HX-BOX] 视频批量切片节点 未加载：{e}")
         _BATCH_VIDEO_SLICE_AVAILABLE = False
 
     # ── 🎬 视频批量保存（逐段解码 + 编码 + 存盘，防 OOM，依赖新版 V3 API）──
@@ -262,7 +262,7 @@ try:
         from .nodes.video.nodes_batch_save_video import XB_BatchSaveVideo
         _BATCH_SAVE_VIDEO_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] 视频批量保存节点 未加载：{e}")
+        print_warning(f"[HX-BOX] 视频批量保存节点 未加载：{e}")
         _BATCH_SAVE_VIDEO_AVAILABLE = False
 
     # ── 🎬 视频批量拼接（无损拼接分段视频，依赖新版 V3 API）──
@@ -270,7 +270,7 @@ try:
         from .nodes.video.nodes_batch_video_merge import XB_BatchVideoMerge
         _BATCH_VIDEO_MERGE_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] 视频批量拼接节点 未加载：{e}")
+        print_warning(f"[HX-BOX] 视频批量拼接节点 未加载：{e}")
         _BATCH_VIDEO_MERGE_AVAILABLE = False
 
     # ── 🎬 长视频逐段放大保存（单节点内循环，内存只占 1 段）──
@@ -278,7 +278,7 @@ try:
         from .nodes.video.nodes_long_video_vsr import XB_LongVideoVSRUpscale
         _LONG_VIDEO_VSR_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] 长视频逐段放大保存节点 未加载：{e}")
+        print_warning(f"[HX-BOX] 长视频逐段放大保存节点 未加载：{e}")
         _LONG_VIDEO_VSR_AVAILABLE = False
 
     # ── 生图提示词预设（提示词 + 空latent 一体化）──
@@ -294,7 +294,7 @@ try:
         from .nodes.image.nodes_image_preset import XB_ImagePreset
         _IMAGE_PRESET_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] 生图预设节点 未加载：{e}")
+        print_warning(f"[HX-BOX] 生图预设节点 未加载：{e}")
         _IMAGE_PRESET_AVAILABLE = False
 
     # ── 播放声音（复刻 pysssss PlaySound，自带音频资源）──
@@ -308,7 +308,7 @@ try:
         _xb_shot_routes.register_routes()
         _SHOT_GEN_AVAILABLE = True
     except Exception as e:
-        print_warning(f"[XB-BOX] 分镜生成节点 未加载：{e}")
+        print_warning(f"[HX-BOX] 分镜生成节点 未加载：{e}")
         _SHOT_GEN_AVAILABLE = False
 
     NODE_CLASS_MAPPINGS = { 
@@ -549,160 +549,160 @@ try:
         })
 
     NODE_DISPLAY_NAME_MAPPINGS = { 
-        "XB_VRAM_Calculator": "XB-BOX - VRAM Calculator",
-        "XB_ChunkVisualization": "XB-BOX - Chunk Visualization",
-        "XTX_Data_Radar": "XB-BOX - Data Radar",
-        "XB_VRAM_Cleanup": "XB-BOX - 🧹 占用清理",
-        "XB_VideoParamsMaster": "XB-BOX - Video Params Master", 
-        "XB_ImageParamsMaster": "XB-BOX - Image Params Master",
-        "XB_ImageParamsMasterMini": "XB-BOX - Image Params Master Mini",
-        "XB_ShenBi": "XB-BOX - 🖌️ ShenBi Brush",
-        "XB_OutpaintBoard": "XB-BOX - 🖼️ 外补画板",
-        "XB_OutpaintMerge": "XB-BOX - 🖼️ 外补融合",
-        "XB_MaskAdd": "XB-BOX - 🖼️ 遮罩添加",
-        "XB_MaskMerge": "XB-BOX - 🖼️ 遮罩融合",
-        "XB_ImagePromptPreset": "XB-BOX - 🖼️ 文生图提示词预设 Pro",
-        "XB_Text2ImagePromptPreset": "XB-BOX - 🖼️ 文生图提示词预设",
-        "XB_ImagePreset": "XB-BOX - 🖼️ 图像编辑预设",
-        "XB_PlaySound": "XB-BOX - 🔊 播放声音",
-        "XB_MasterParameter": "XB-BOX - Master Parameter",
-        "XB_VideoLoader": "XB-BOX - 🎬 视频加载器（修复预览BUG）",
-        "XB_VideoCombine": "XB-BOX - 🎬 视频拼接输出",
-        "XB_UNetBlockSwap": "XB-BOX - UNet Block Swap",
-        "XB_CheckpointBlockSwap": "XB-BOX - Checkpoint Block Swap",
-        "XB_Sage_BlockSwap": "XB-BOX - Acceleration + BlockSwap Duo",
-        "XB_UNetNameBroadcaster": "XB-BOX - UNet Name Broadcaster",
-        "XB_CLIPNameBroadcaster": "XB-BOX - CLIP Name Broadcaster",
+        "XB_VRAM_Calculator": "HX-BOX - VRAM Calculator",
+        "XB_ChunkVisualization": "HX-BOX - Chunk Visualization",
+        "XTX_Data_Radar": "HX-BOX - Data Radar",
+        "XB_VRAM_Cleanup": "HX-BOX - 🧹 占用清理",
+        "XB_VideoParamsMaster": "HX-BOX - Video Params Master", 
+        "XB_ImageParamsMaster": "HX-BOX - Image Params Master",
+        "XB_ImageParamsMasterMini": "HX-BOX - Image Params Master Mini",
+        "XB_ShenBi": "HX-BOX - 🖌️ ShenBi Brush",
+        "XB_OutpaintBoard": "HX-BOX - 🖼️ 外补画板",
+        "XB_OutpaintMerge": "HX-BOX - 🖼️ 外补融合",
+        "XB_MaskAdd": "HX-BOX - 🖼️ 遮罩添加",
+        "XB_MaskMerge": "HX-BOX - 🖼️ 遮罩融合",
+        "XB_ImagePromptPreset": "HX-BOX - 🖼️ 文生图提示词预设 Pro",
+        "XB_Text2ImagePromptPreset": "HX-BOX - 🖼️ 文生图提示词预设",
+        "XB_ImagePreset": "HX-BOX - 🖼️ 图像编辑预设",
+        "XB_PlaySound": "HX-BOX - 🔊 播放声音",
+        "XB_MasterParameter": "HX-BOX - Master Parameter",
+        "XB_VideoLoader": "HX-BOX - 🎬 视频加载器（修复预览BUG）",
+        "XB_VideoCombine": "HX-BOX - 🎬 视频拼接输出",
+        "XB_UNetBlockSwap": "HX-BOX - UNet Block Swap",
+        "XB_CheckpointBlockSwap": "HX-BOX - Checkpoint Block Swap",
+        "XB_Sage_BlockSwap": "HX-BOX - Acceleration + BlockSwap Duo",
+        "XB_UNetNameBroadcaster": "HX-BOX - UNet Name Broadcaster",
+        "XB_CLIPNameBroadcaster": "HX-BOX - CLIP Name Broadcaster",
         "XB_MemoryVisualization": "XB 📊 硬件监控面板 (Memory Visualization)",
-        "XB_WanImageToVideo": "XB-BOX - Wan Image2Video",
-        "XB_WanFirstLastFrameToVideo": "XB-BOX - Wan First/Last Frame2Video",
-        "XB_BatchFolderLoader": "XB-BOX - 📂 图片序列加载",
-        "XB_BatchFolderBatchLoader": "XB-BOX - 📂 图片批量加载",
-        "XB_Wan_ParamBus": "XB-BOX - Wan Param Bus",
-        "XB_Wan_RelayNode": "XB-BOX - Wan Relay Node",
-        "XB_Wan_InfiniteRelayNode": "XB-BOX - Wan Infinite Relay Node",
-        "XB_Video_Merger": "XB-BOX - Video Merger",
-        "XB_StoryboardSlicer": "XB-BOX - Storyboard Slicer",
-        "XB_SageAttentionAccelerator": "XB-BOX - Acceleration Mode Selector",
+        "XB_WanImageToVideo": "HX-BOX - Wan Image2Video",
+        "XB_WanFirstLastFrameToVideo": "HX-BOX - Wan First/Last Frame2Video",
+        "XB_BatchFolderLoader": "HX-BOX - 📂 图片序列加载",
+        "XB_BatchFolderBatchLoader": "HX-BOX - 📂 图片批量加载",
+        "XB_Wan_ParamBus": "HX-BOX - Wan Param Bus",
+        "XB_Wan_RelayNode": "HX-BOX - Wan Relay Node",
+        "XB_Wan_InfiniteRelayNode": "HX-BOX - Wan Infinite Relay Node",
+        "XB_Video_Merger": "HX-BOX - Video Merger",
+        "XB_StoryboardSlicer": "HX-BOX - Storyboard Slicer",
+        "XB_SageAttentionAccelerator": "HX-BOX - Acceleration Mode Selector",
         # ── 借尸还魂：旧节点名 + 新的优化版显示名 ──
         # ── 新优化版节点 ──
-        "XB_KSampler": "XB-BOX - 采样器（原版优化）",
-        "XB_KSamplerAdvanced": "XB-BOX - 高级采样器（原版优化）",
-        "XB_SamplerCustom": "XB-BOX - 自定义采样器（原版优化）",
-        "XB_SamplerCustomAdvanced": "XB-BOX - 自定义高级采样器（原版优化）",
-        "XB_VAEDecode": "XB-BOX - VAE解码（原版优化）",
-        "XB_VAEDecodeTiled": "XB-BOX - VAE分块解码（原版优化）",
-        "XB_VAEDecodeTiledImage": "XB-BOX - VAE分块解码·图片（原版优化）",
-        "XB_VAEEncode": "XB-BOX - VAE编码（原版优化）",
-        "XB_VAEEncodeTiled": "XB-BOX - VAE分块编码（原版优化）",
-        "XB_VAEEncodeTiledImage": "XB-BOX - VAE分块编码·图片（原版优化）",
-        "XB_VAEEncodeForInpaint": "XB-BOX - VAE修补编码（原版优化）",
-        "XB_WanCompileSettings": "XB-BOX - ⚡ Wan 编译设置",
-        "XB_WanAnimateToVideo": "XB-BOX - 🎬 Wan 动画转视频",
-        "XB_WanAnimate_ParamBus": "XB-BOX - 🎬 Animate 动作迁移总线",
-        "XB_WanAnimate_RelayNode": "XB-BOX - 🏃‍♀️ Animate 无限接力点",
-        "XB_WanInfiniteTalk_ParamBus": "XB-BOX - 🎵 InfiniteTalk 无限对口型总线",
-        "XB_WanInfiniteTalk_RelayNode": "XB-BOX - 🏃 InfiniteTalk 无限对口型接力点",
-        "XB_Wan_InfiniteRelayNode_New": "XB-BOX - 🆕 Wan 无限接力点 (New)",
-        "XB_WanAnimate_RelayNode_New": "XB-BOX - 🆕 Animate 无限接力点 (New)",
-        "XB_WanInfiniteTalk_RelayNode_New": "XB-BOX - 🆕 InfiniteTalk 无限接力点 (New)",
-        "XB_WanSCAIL_ParamBus_New": "XB-BOX - 🆕 SCAIL 总线 (New)",
-        "XB_WanSCAIL_RelayNode_New": "XB-BOX - 🆕 SCAIL 无限接力点 (New)",
-        "XB_WanInfiniteTalk_RelayNode_MultiRef": "XB-BOX - 🆕 InfiniteTalk 无限接力点 (多图)",
-        "XB_WanInfiniteTalk_RelayNode_AllInOne": "XB-BOX - 🆕 InfiniteTalk 无限接力点 (全能)",
-        "XB_LTX23_InfiniteStreamer": "XB-BOX - 🔄 LTX2.3 数字人无限时长对口型",
-        "XB_NodeStatusSwitch": "XB-BOX - ⚡ 节点状态开关",
-        "XB_DisableGroups": "XB-BOX - 🚫 禁用分组",
-        "XB_DisableNodes": "XB-BOX - 🚫 禁用节点",
-        "XB_AnySwitch": "XB-BOX - 🔀 切换任意",
-        "XB_AnyIndexSwitch": "XB-BOX - 🔢 切换编号",
-        "XB_FluxMultiImageEncode": "XB-BOX - 🖼️ FLUX多图编码",
-        "XB_TextEncodeQwenImageEdit": "XB-BOX - 📝 Qwen图像编辑编码",
-        "XB_TextEncodeQwenImageEditPlus": "XB-BOX - 📝 Qwen图像编辑编码Plus",
-        "XB_MiniMaxH3ImageConditioningTiled": "XB-BOX - 🖼️ MiniMax H3 图像条件化（分块）",
-        "XB_TextEncodeQwenImage21Tiled": "XB-BOX - 📝 文本编码 Qwen Image 2.1（分块）",
-        "XB_ImageScale": "XB-BOX - 📐 批量缩放图像",
-        "XB_ImageScalePixels": "XB-BOX - 📐 批量缩放图像（像素）",
-        "XB_HailuoH3VideoParams": "XB-BOX - 🌊 海螺H3视频参数",
-        "XB_ListDispatcher": "XB-BOX - 📋 列表分发",
-        "XB_BatchImages": "XB-BOX - 🖼️ 批量图像",
+        "XB_KSampler": "HX-BOX - 采样器（原版优化）",
+        "XB_KSamplerAdvanced": "HX-BOX - 高级采样器（原版优化）",
+        "XB_SamplerCustom": "HX-BOX - 自定义采样器（原版优化）",
+        "XB_SamplerCustomAdvanced": "HX-BOX - 自定义高级采样器（原版优化）",
+        "XB_VAEDecode": "HX-BOX - VAE解码（原版优化）",
+        "XB_VAEDecodeTiled": "HX-BOX - VAE分块解码（原版优化）",
+        "XB_VAEDecodeTiledImage": "HX-BOX - VAE分块解码·图片（原版优化）",
+        "XB_VAEEncode": "HX-BOX - VAE编码（原版优化）",
+        "XB_VAEEncodeTiled": "HX-BOX - VAE分块编码（原版优化）",
+        "XB_VAEEncodeTiledImage": "HX-BOX - VAE分块编码·图片（原版优化）",
+        "XB_VAEEncodeForInpaint": "HX-BOX - VAE修补编码（原版优化）",
+        "XB_WanCompileSettings": "HX-BOX - ⚡ Wan 编译设置",
+        "XB_WanAnimateToVideo": "HX-BOX - 🎬 Wan 动画转视频",
+        "XB_WanAnimate_ParamBus": "HX-BOX - 🎬 Animate 动作迁移总线",
+        "XB_WanAnimate_RelayNode": "HX-BOX - 🏃‍♀️ Animate 无限接力点",
+        "XB_WanInfiniteTalk_ParamBus": "HX-BOX - 🎵 InfiniteTalk 无限对口型总线",
+        "XB_WanInfiniteTalk_RelayNode": "HX-BOX - 🏃 InfiniteTalk 无限对口型接力点",
+        "XB_Wan_InfiniteRelayNode_New": "HX-BOX - 🆕 Wan 无限接力点 (New)",
+        "XB_WanAnimate_RelayNode_New": "HX-BOX - 🆕 Animate 无限接力点 (New)",
+        "XB_WanInfiniteTalk_RelayNode_New": "HX-BOX - 🆕 InfiniteTalk 无限接力点 (New)",
+        "XB_WanSCAIL_ParamBus_New": "HX-BOX - 🆕 SCAIL 总线 (New)",
+        "XB_WanSCAIL_RelayNode_New": "HX-BOX - 🆕 SCAIL 无限接力点 (New)",
+        "XB_WanInfiniteTalk_RelayNode_MultiRef": "HX-BOX - 🆕 InfiniteTalk 无限接力点 (多图)",
+        "XB_WanInfiniteTalk_RelayNode_AllInOne": "HX-BOX - 🆕 InfiniteTalk 无限接力点 (全能)",
+        "XB_LTX23_InfiniteStreamer": "HX-BOX - 🔄 LTX2.3 数字人无限时长对口型",
+        "XB_NodeStatusSwitch": "HX-BOX - ⚡ 节点状态开关",
+        "XB_DisableGroups": "HX-BOX - 🚫 禁用分组",
+        "XB_DisableNodes": "HX-BOX - 🚫 禁用节点",
+        "XB_AnySwitch": "HX-BOX - 🔀 切换任意",
+        "XB_AnyIndexSwitch": "HX-BOX - 🔢 切换编号",
+        "XB_FluxMultiImageEncode": "HX-BOX - 🖼️ FLUX多图编码",
+        "XB_TextEncodeQwenImageEdit": "HX-BOX - 📝 Qwen图像编辑编码",
+        "XB_TextEncodeQwenImageEditPlus": "HX-BOX - 📝 Qwen图像编辑编码Plus",
+        "XB_MiniMaxH3ImageConditioningTiled": "HX-BOX - 🖼️ MiniMax H3 图像条件化（分块）",
+        "XB_TextEncodeQwenImage21Tiled": "HX-BOX - 📝 文本编码 Qwen Image 2.1（分块）",
+        "XB_ImageScale": "HX-BOX - 📐 批量缩放图像",
+        "XB_ImageScalePixels": "HX-BOX - 📐 批量缩放图像（像素）",
+        "XB_HailuoH3VideoParams": "HX-BOX - 🌊 海螺H3视频参数",
+        "XB_ListDispatcher": "HX-BOX - 📋 列表分发",
+        "XB_BatchImages": "HX-BOX - 🖼️ 批量图像",
 
-        "XB_ReferenceAny": "XB-BOX - 🔗 引用任意",
-        "XB_HumanSegmentation": "XB-BOX - ✂️ 人物分割 (DirectML/ROCm)",
-        "XB_HumanSegModelLoader": "XB-BOX - 📥 人物分割模型加载",
-        "XB_CanvasLabel": "XB-BOX - 🏷️ Canvas Label (文字标签)",
-        "XB_AudioSlicer": "XB-BOX - 🎵 音频切片（基础）",
-        "XB_AudioSlicerV1": "XB-BOX - 🎵 音频切片V1（单人）",
-        "XB_AudioSlicerV2": "XB-BOX - 🎵 音频切片V2（双人）",
-        "XB_AudioSlicerV3": "XB-BOX - 🎵 音频切片V3（高级）",
-        "XB_AudioSpectrumPro": "XB-BOX - 🎵 音频频谱（多模式）",
-        "XB_DigitalHumanParams_Single": "XB-BOX - 🤖 数字人参数调节（单人）",
-        "XB_DigitalHumanParams_Dual": "XB-BOX - 🤖 数字人参数调节（双人）",
-        "XB_ModelLoaderV1_GGUF": "XB-BOX - 📦 模型加载大全V1 (GGUF)",
-        "XB_ModelLoaderV2_GGUF": "XB-BOX - 📦 模型加载大全V2 (GGUF)",
-        "XB_ModelLoaderV3_GGUF": "XB-BOX - 📦 模型加载大全V3 (GGUF)",
-        "XB_WanInfiniteTalkToVideo": "XB-BOX - 🎵 语音转视频分块",
-        "XB_WanInfiniteTalkToVideo_Single": "XB-BOX - 🎵 语音转视频分块（单人）",
-        "XB_WanInfiniteTalkToVideo_Dual": "XB-BOX - 🎵 语音转视频分块（双人）",
-        "XB_StringMerge": "XB-BOX - 📝 字符串合并",
-        "XB_PromptLine": "XB-BOX - 📝 提示词多行",
-        "XB_CLIPTextEdit": "XB-BOX - 📝 CLIP 文本编辑",
-        "XB_TripleLoraLoader": "XB-BOX - 🔗 三连 LoRA 加载",
-        "XB_TripleLoraLoaderModelOnly": "XB-BOX - 🔗 三连 LoRA 加载（仅模型）",
-        "XB_MSR": "XB-BOX - 🎞️ MSR 多图合成帧序列",
-        "XB_ComicPromptParser": "XB-BOX - 📝 漫画提示词智能解析",
-        "XB_ComicTextRenderer": "XB-BOX - 💬 漫画文字渲染 (精确坐标)",
-        "XB_AutoBubbleTextRenderer": "XB-BOX - 🤖 漫画文字渲染 (全自动带涂改液)",
-        "XB_BerniniConditioning": "XB-BOX - 🎨 Bernini 条件注入（VAE分块）",
-        "XB_BerniniPromptRouter": "XB-BOX - 🧠 Bernini 提示词路由（超级节点）",
-        "XB_K2StyleRouter": "XB-BOX - 🎨 K2 风格切换路由（超级节点）",
+        "XB_ReferenceAny": "HX-BOX - 🔗 引用任意",
+        "XB_HumanSegmentation": "HX-BOX - ✂️ 人物分割 (DirectML/ROCm)",
+        "XB_HumanSegModelLoader": "HX-BOX - 📥 人物分割模型加载",
+        "XB_CanvasLabel": "HX-BOX - 🏷️ Canvas Label (文字标签)",
+        "XB_AudioSlicer": "HX-BOX - 🎵 音频切片（基础）",
+        "XB_AudioSlicerV1": "HX-BOX - 🎵 音频切片V1（单人）",
+        "XB_AudioSlicerV2": "HX-BOX - 🎵 音频切片V2（双人）",
+        "XB_AudioSlicerV3": "HX-BOX - 🎵 音频切片V3（高级）",
+        "XB_AudioSpectrumPro": "HX-BOX - 🎵 音频频谱（多模式）",
+        "XB_DigitalHumanParams_Single": "HX-BOX - 🤖 数字人参数调节（单人）",
+        "XB_DigitalHumanParams_Dual": "HX-BOX - 🤖 数字人参数调节（双人）",
+        "XB_ModelLoaderV1_GGUF": "HX-BOX - 📦 模型加载大全V1 (GGUF)",
+        "XB_ModelLoaderV2_GGUF": "HX-BOX - 📦 模型加载大全V2 (GGUF)",
+        "XB_ModelLoaderV3_GGUF": "HX-BOX - 📦 模型加载大全V3 (GGUF)",
+        "XB_WanInfiniteTalkToVideo": "HX-BOX - 🎵 语音转视频分块",
+        "XB_WanInfiniteTalkToVideo_Single": "HX-BOX - 🎵 语音转视频分块（单人）",
+        "XB_WanInfiniteTalkToVideo_Dual": "HX-BOX - 🎵 语音转视频分块（双人）",
+        "XB_StringMerge": "HX-BOX - 📝 字符串合并",
+        "XB_PromptLine": "HX-BOX - 📝 提示词多行",
+        "XB_CLIPTextEdit": "HX-BOX - 📝 CLIP 文本编辑",
+        "XB_TripleLoraLoader": "HX-BOX - 🔗 三连 LoRA 加载",
+        "XB_TripleLoraLoaderModelOnly": "HX-BOX - 🔗 三连 LoRA 加载（仅模型）",
+        "XB_MSR": "HX-BOX - 🎞️ MSR 多图合成帧序列",
+        "XB_ComicPromptParser": "HX-BOX - 📝 漫画提示词智能解析",
+        "XB_ComicTextRenderer": "HX-BOX - 💬 漫画文字渲染 (精确坐标)",
+        "XB_AutoBubbleTextRenderer": "HX-BOX - 🤖 漫画文字渲染 (全自动带涂改液)",
+        "XB_BerniniConditioning": "HX-BOX - 🎨 Bernini 条件注入（VAE分块）",
+        "XB_BerniniPromptRouter": "HX-BOX - 🧠 Bernini 提示词路由（超级节点）",
+        "XB_K2StyleRouter": "HX-BOX - 🎨 K2 风格切换路由（超级节点）",
         # ── CosyVoice3 音频节点 ──
-        "XB_CosyVoice3_ModelLoader": "XB-BOX - 🔊 CosyVoice3 模型加载",
-        "XB_CosyVoice3_ZeroShot": "XB-BOX - 🎤 CosyVoice3 零样本克隆",
-        "XB_CosyVoice3_CrossLingual": "XB-BOX - 🌐 CosyVoice3 跨语言合成",
-        "XB_CosyVoice3_VoiceConversion": "XB-BOX - 🔄 CosyVoice3 语音转换",
-        "XB_CosyVoice3_AudioCrop": "XB-BOX - ✂️ CosyVoice3 音频裁剪",
-        "XB_CosyVoice3_Dialog": "XB-BOX - 💬 CosyVoice3 多人对话",
-        "XB_CosyVoice3_Instruct2": "XB-BOX - 🎭 CosyVoice3 指令控制",
-        "XB_CosyVoice3_SaveSpeaker": "XB-BOX - 💾 CosyVoice3 保存说话人",
-        "XB_CosyVoice3_SpeakerClone": "XB-BOX - 🗣️ CosyVoice3 说话人克隆",
-        "XB_CosyVoice3_SpeakerInstruct2": "XB-BOX - 🎭 CosyVoice3 说话人指令",
+        "XB_CosyVoice3_ModelLoader": "HX-BOX - 🔊 CosyVoice3 模型加载",
+        "XB_CosyVoice3_ZeroShot": "HX-BOX - 🎤 CosyVoice3 零样本克隆",
+        "XB_CosyVoice3_CrossLingual": "HX-BOX - 🌐 CosyVoice3 跨语言合成",
+        "XB_CosyVoice3_VoiceConversion": "HX-BOX - 🔄 CosyVoice3 语音转换",
+        "XB_CosyVoice3_AudioCrop": "HX-BOX - ✂️ CosyVoice3 音频裁剪",
+        "XB_CosyVoice3_Dialog": "HX-BOX - 💬 CosyVoice3 多人对话",
+        "XB_CosyVoice3_Instruct2": "HX-BOX - 🎭 CosyVoice3 指令控制",
+        "XB_CosyVoice3_SaveSpeaker": "HX-BOX - 💾 CosyVoice3 保存说话人",
+        "XB_CosyVoice3_SpeakerClone": "HX-BOX - 🗣️ CosyVoice3 说话人克隆",
+        "XB_CosyVoice3_SpeakerInstruct2": "HX-BOX - 🎭 CosyVoice3 说话人指令",
     }
 
     # ── 🎬 保存视频 显示名 ──
     if _SAVE_VIDEO_AVAILABLE:
         NODE_DISPLAY_NAME_MAPPINGS.update({
-            "XB_SaveVideo": "XB-BOX - 🎬 保存视频",
+            "XB_SaveVideo": "HX-BOX - 🎬 保存视频",
         })
 
     # ── 🎬 加载视频 显示名 ──
     if _LOAD_VIDEO_AVAILABLE:
         NODE_DISPLAY_NAME_MAPPINGS.update({
-            "XB_LoadVideo": "XB-BOX - 🎬 加载视频",
+            "XB_LoadVideo": "HX-BOX - 🎬 加载视频",
         })
 
     # ── 🎬 视频批量切片 显示名 ──
     if _BATCH_VIDEO_SLICE_AVAILABLE:
         NODE_DISPLAY_NAME_MAPPINGS.update({
-            "XB_BatchVideoSlice": "XB-BOX - 🎬 视频批量切片",
+            "XB_BatchVideoSlice": "HX-BOX - 🎬 视频批量切片",
         })
 
     # ── 🎬 视频批量保存 显示名 ──
     if _BATCH_SAVE_VIDEO_AVAILABLE:
         NODE_DISPLAY_NAME_MAPPINGS.update({
-            "XB_BatchSaveVideo": "XB-BOX - 🎬 视频批量保存",
+            "XB_BatchSaveVideo": "HX-BOX - 🎬 视频批量保存",
         })
 
     # ── 🎬 视频批量拼接 显示名 ──
     if _BATCH_VIDEO_MERGE_AVAILABLE:
         NODE_DISPLAY_NAME_MAPPINGS.update({
-            "XB_BatchVideoMerge": "XB-BOX - 🎬 视频批量拼接",
+            "XB_BatchVideoMerge": "HX-BOX - 🎬 视频批量拼接",
         })
 
     # ── 🎬 长视频逐段放大保存 显示名 ──
     if _LONG_VIDEO_VSR_AVAILABLE:
         NODE_DISPLAY_NAME_MAPPINGS.update({
-            "XB_LongVideoVSRUpscale": "XB-BOX - 🎬 长视频逐段放大保存（RelayVSR）",
+            "XB_LongVideoVSRUpscale": "HX-BOX - 🎬 长视频逐段放大保存（RelayVSR）",
         })
 
     # ── 条件注册 Llama 显示名 ──
@@ -730,33 +730,33 @@ try:
     # ── 文生图提示词预设（LLM） 显示名 ──
     if _PRO_AVAILABLE:
         NODE_DISPLAY_NAME_MAPPINGS.update({
-            "XB_ImagePromptPresetPro": "XB-BOX - 🖼️ 文生图提示词预设（LLM）",
+            "XB_ImagePromptPresetPro": "HX-BOX - 🖼️ 文生图提示词预设（LLM）",
         })
 
     # ── 文生图提示词预设（CLIP） 显示名 ──
     if _QWEN_AVAILABLE:
         NODE_DISPLAY_NAME_MAPPINGS.update({
-            "XB_QwenPromptPreset": "XB-BOX - 🖼️ 文生图提示词预设（CLIP）",
+            "XB_QwenPromptPreset": "HX-BOX - 🖼️ 文生图提示词预设（CLIP）",
         })
 
     # ── 🎵 YuE2 音乐节点 显示名 ──
     if _YUE2_AVAILABLE:
         NODE_DISPLAY_NAME_MAPPINGS.update({
-            "XB_YuE2StylePrompt": "XB-BOX - 🎵 YuE2 风格提示",
-            "XB_YuE2Lyrics": "XB-BOX - 🎵 YuE2 歌词",
-            "XB_YuE2ScoreWorkbench": "XB-BOX - 🎵 YuE2 乐谱工作台",
-            "XB_YuE2CoverPrep": "XB-BOX - 🎵 YuE2 翻唱准备",
-            "XB_YuE2Transcription": "XB-BOX - 🎵 YuE2 转谱导入",
+            "XB_YuE2StylePrompt": "HX-BOX - 🎵 YuE2 风格提示",
+            "XB_YuE2Lyrics": "HX-BOX - 🎵 YuE2 歌词",
+            "XB_YuE2ScoreWorkbench": "HX-BOX - 🎵 YuE2 乐谱工作台",
+            "XB_YuE2CoverPrep": "HX-BOX - 🎵 YuE2 翻唱准备",
+            "XB_YuE2Transcription": "HX-BOX - 🎵 YuE2 转谱导入",
         })
 
     # ── 🎵 ACE Music Flash 节点 显示名 ──
     if _ACE_AVAILABLE:
         NODE_DISPLAY_NAME_MAPPINGS.update({
-            "XB_AceCaption": "XB-BOX - 🎵 ACE 风格描述",
-            "XB_AceLyrics": "XB-BOX - 🎵 ACE 歌词",
-            "XB_AcePlan": "XB-BOX - 🎵 ACE 计划",
-            "XB_AceCheck": "XB-BOX - 🎵 ACE 预检",
-            "XB_AceExample": "XB-BOX - 🎵 ACE 官方范例",
+            "XB_AceCaption": "HX-BOX - 🎵 ACE 风格描述",
+            "XB_AceLyrics": "HX-BOX - 🎵 ACE 歌词",
+            "XB_AcePlan": "HX-BOX - 🎵 ACE 计划",
+            "XB_AceCheck": "HX-BOX - 🎵 ACE 预检",
+            "XB_AceExample": "HX-BOX - 🎵 ACE 官方范例",
         })
 
     # ── 🎞️ MiniMax 分镜生成 显示名 ──
@@ -768,12 +768,12 @@ try:
 
     print_success("\n" + XB_LOGO)
     print_success("="*50)
-    print_success("🚀 [XB-BOX] HX_ToolBox Core Modules Loaded Successfully!")
+    print_success("🚀 [HX-BOX] HX_ToolBox Core Modules Loaded Successfully!")
     print_success("="*50 + "\n")
 
 except Exception as e:
     print_error("\n" + "="*50)
-    print_error("🚨 [XB-BOX] FATAL ERROR: HX_ToolBox Loading Failed!")
+    print_error("🚨 [HX-BOX] FATAL ERROR: HX_ToolBox Loading Failed!")
     print_error(f"❌ Error Detail: {str(e)}")
     traceback.print_exc()  
     print_error("="*50 + "\n")

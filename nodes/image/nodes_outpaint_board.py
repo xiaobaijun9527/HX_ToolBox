@@ -1,5 +1,5 @@
 """
-XB-BOX - 🖼️ 外补画板（Outpaint Board）
+HX-BOX - 🖼️ 外补画板（Outpaint Board）
 ================================================================================
 把**画布尺寸**和**图片摆放**拆成两件事：
 
@@ -572,7 +572,7 @@ class XB_OutpaintMerge:
         canvas_w, canvas_h = info.get("canvas") or (int(gen.shape[2]), int(gen.shape[1]))
         resample = info.get("resample") or "bicubic"
         if (int(gen.shape[2]), int(gen.shape[1])) != (canvas_w, canvas_h):
-            print(f"[XB-BOX 外补融合] 生成图 {gen.shape[2]}×{gen.shape[1]} 与画布 "
+            print(f"[HX-BOX 外补融合] 生成图 {gen.shape[2]}×{gen.shape[1]} 与画布 "
                   f"{canvas_w}×{canvas_h} 不一致，已按画布尺寸重采样")
             gen = _resize_image(gen, canvas_w, canvas_h, resample)
         batch = int(gen.shape[0])
@@ -620,6 +620,6 @@ NODE_CLASS_MAPPINGS = {
     "XB_OutpaintMerge": XB_OutpaintMerge,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_OutpaintBoard": "XB-BOX - 🖼️ 外补画板",
-    "XB_OutpaintMerge": "XB-BOX - 🖼️ 外补融合",
+    "XB_OutpaintBoard": "HX-BOX - 🖼️ 外补画板",
+    "XB_OutpaintMerge": "HX-BOX - 🖼️ 外补融合",
 }

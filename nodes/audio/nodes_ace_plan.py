@@ -1,4 +1,4 @@
-"""XB-BOX - 🎵 ACE 计划（plan）
+"""HX-BOX - 🎵 ACE 计划（plan）
 
 官方 plan 只认这些字段（acemusic/lm/stages.py::PLAN_FIELDS）：
     bpm / caption / duration / keyscale / language / timesignature
@@ -98,4 +98,4 @@ class XB_AcePlan:
 
 
 NODE_CLASS_MAPPINGS = {"XB_AcePlan": XB_AcePlan}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_AcePlan": "XB-BOX - 🎵 ACE 计划"}
+NODE_DISPLAY_NAME_MAPPINGS = {"XB_AcePlan": "HX-BOX - 🎵 ACE 计划"}

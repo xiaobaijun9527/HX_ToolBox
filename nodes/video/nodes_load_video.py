@@ -1,10 +1,10 @@
 """
-XB-BOX 加载视频
+HX-BOX 加载视频
 ===============
 套皮官方「Load Video」+「Get Video Components」二合一：
 选择 / 上传视频 → 解码 → 输出 图像 / 音频 / 帧率 / 位深 / 色彩空间。
 
-同时融合 XB-BOX 视频加载器的抽帧与缩放选项：
+同时融合 HX-BOX 视频加载器的抽帧与缩放选项：
 强制帧率 → 输出宽度 → 输出高度 → 帧数上限 → 跳过帧数 → 间隔取帧。
 
 预览行为与「保存视频」一致：自动播放开关 + 鼠标悬停在画面上才出声
@@ -119,7 +119,7 @@ class XB_LoadVideo(io.ComfyNode):
         return io.Schema(
             node_id="XB_LoadVideo",
             search_aliases=["load video", "加载视频", "读取视频", "get video components", "视频抽帧"],
-            display_name="XB-BOX - 🎬 加载视频",
+            display_name="HX-BOX - 🎬 加载视频",
             category="HX_ToolBox/Video",
             has_intermediate_output=True,
             description=(

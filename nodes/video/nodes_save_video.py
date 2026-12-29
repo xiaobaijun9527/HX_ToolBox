@@ -1,5 +1,5 @@
 """
-XB-BOX 保存视频
+HX-BOX 保存视频
 ===============
 套皮官方「Create Video」+「Save Video」二合一：
 图片（+可选音频）→ 组帧 → 编码 → 保存到 output 目录，同时输出 VIDEO。
@@ -76,7 +76,7 @@ class XB_SaveVideo(io.ComfyNode):
         return io.Schema(
             node_id="XB_SaveVideo",
             search_aliases=["save video", "保存视频", "导出视频", "create video"],
-            display_name="XB-BOX - 🎬 保存视频",
+            display_name="HX-BOX - 🎬 保存视频",
             category="HX_ToolBox/Video",
             description=(
                 "官方 Create Video + Save Video 二合一：图片（+可选音频）→ 组帧 → 编码 → 保存到 output 目录，"

@@ -1,8 +1,8 @@
 /**
- * XB-BOX - 🖌️ 神笔（ShenBi）— 画板节点前端
+ * HX-BOX - 🖌️ 神笔（ShenBi）— 画板节点前端
  * ============================================================================
  * · 无输入端，只有一个 Image 输出；两个模式：创作 / 编辑
- * · 画幅比例 + 宽高：32 步长对齐 + 比例联动（与「XB-BOX - 🖼️ 图片参数大全mini」同一套算法）
+ * · 画幅比例 + 宽高：32 步长对齐 + 比例联动（与「HX-BOX - 🖼️ 图片参数大全mini」同一套算法）
  * · 节点布局（自上而下）：模式 / 画幅比例 / 宽度 / 高度 / 画布底色 或 图片+上传
  *   → 「🎨 创作画布」/「🔄 重置画布」（仅创作模式出现）→ 显示窗。
  *   显示窗**两个模式都有**，且高度吸附节点：
@@ -107,7 +107,7 @@ function notify(message, type) {
             return;
         }
     } catch (_) { /* ignore */ }
-    console.log(`[XB-BOX 神笔] ${message}`);
+    console.log(`[HX-BOX 神笔] ${message}`);
 }
 
 function viewUrl(name) {
@@ -819,7 +819,7 @@ function setupNode(node) {
         try {
             result = await openBrushEditor(cfg);
         } catch (err) {
-            console.error("[XB-BOX 神笔] 打开画板失败：", err);
+            console.error("[HX-BOX 神笔] 打开画板失败：", err);
             notify("打开画板失败：" + ((err && err.message) || err), "error");
             return;
         }
@@ -932,7 +932,7 @@ function setupNode(node) {
             try { domActionWidget.computeSize = () => [Math.max(1, (node.size?.[0] || 400) - 16), 36]; } catch (_) { /* ignore */ }
         }
     } catch (err) {
-        console.warn("[XB-BOX 神笔] 按钮排成一行失败（前端不支持 DOM 部件），回退为上下两个按钮", err);
+        console.warn("[HX-BOX 神笔] 按钮排成一行失败（前端不支持 DOM 部件），回退为上下两个按钮", err);
         domActionWidget = null;
     }
 
@@ -1020,7 +1020,7 @@ function setupNode(node) {
         // 显示窗是 DOM 部件（addDOMWidget）。老版 ComfyUI 前端没有这个 API → 整个窗口都不会出现，
         // 节点上只剩几个按钮。这是「云机上完全看不到画布窗口」的第一嫌疑人，必须说出来。
         // 必需要求：ComfyUI 前端 ≥ 1.3（或任何带 addDOMWidget 的版本）。
-        console.error("[XB-BOX 神笔] 显示窗不可用：当前 ComfyUI 前端不支持 DOM 部件（LGraphNode.addDOMWidget）。"
+        console.error("[HX-BOX 神笔] 显示窗不可用：当前 ComfyUI 前端不支持 DOM 部件（LGraphNode.addDOMWidget）。"
             + "请把 ComfyUI / ComfyUI_frontend 升级到较新版本后刷新页面。", err);
         notify("显示窗不可用：当前 ComfyUI 前端太旧（缺 addDOMWidget），升级前端后刷新页面即可", "error");
     }
@@ -1075,7 +1075,7 @@ function setupNode(node) {
             const sub = u.searchParams.get("subfolder") || "";
             file = `input/${sub ? sub + "/" : ""}${u.searchParams.get("filename") || ""}`;
         } catch (_) { /* ignore */ }
-        console.warn("[XB-BOX 神笔] ❌ 显示窗图片加载失败 → 已回落显示\n"
+        console.warn("[HX-BOX 神笔] ❌ 显示窗图片加载失败 → 已回落显示\n"
             + `  · 类型：${label}\n`
             + `  · URL：${src}\n`
             + `  · 服务端文件：${file}\n`
@@ -1083,7 +1083,7 @@ function setupNode(node) {
             + "          ② 到该机器 ComfyUI 的 input 目录看这个文件在不在\n"
             + "          ③ 工作流是从别的机器（本地 ↔ 云机）拷来的？画板只记文件名，文件不会跟着走\n"
             + "  · 处理：在本机重新点「🎨 创作画布」/「🖌️ 编辑图片」作画并保存，即可重建存档");
-        notify(`显示窗读不到${label}：该文件不在本机 input 目录，已回落显示（详情见浏览器控制台 [XB-BOX 神笔]）`, "warn");
+        notify(`显示窗读不到${label}：该文件不在本机 input 目录，已回落显示（详情见浏览器控制台 [HX-BOX 神笔]）`, "warn");
     };
 
     // 下游预览触发器的状态（在 refreshPanel 里会用到 → 必须声明在它前面）
@@ -1231,7 +1231,7 @@ function setupNode(node) {
                 },
             }));
         } catch (err) {
-            console.warn("[XB-BOX 神笔] 生成下游预览图失败（不影响节点输出）：", err);
+            console.warn("[HX-BOX 神笔] 生成下游预览图失败（不影响节点输出）：", err);
         }
     };
 
@@ -1379,7 +1379,7 @@ function setupNode(node) {
                 setWidgetValue(widget, key);
                 changed = true;
             } catch (err) {
-                console.warn("[XB-BOX 神笔] 画板搬迁失败（保留内嵌存档）：", err);
+                console.warn("[HX-BOX 神笔] 画板搬迁失败（保留内嵌存档）：", err);
             }
         }
         if (changed) {
@@ -1441,7 +1441,7 @@ app.registerExtension({
         const onNodeCreated = nodeType.prototype.onNodeCreated;
         nodeType.prototype.onNodeCreated = function () {
             const result = onNodeCreated?.apply(this, arguments);
-            try { setupNode(this); } catch (err) { console.error("[XB-BOX 神笔] 初始化失败：", err); }
+            try { setupNode(this); } catch (err) { console.error("[HX-BOX 神笔] 初始化失败：", err); }
             return result;
         };
 

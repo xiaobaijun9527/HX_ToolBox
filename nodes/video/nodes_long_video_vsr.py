@@ -1,5 +1,5 @@
 """
-XB-BOX 长视频逐段放大保存（RelayVSR）
+HX-BOX 长视频逐段放大保存（RelayVSR）
 =====================================
 真正"切一节、跑一节、存一节、丢一节"的单节点流水线 —— 内存占用**与视频总长无关**。
 
@@ -58,7 +58,7 @@ class XB_LongVideoVSRUpscale(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="XB_LongVideoVSRUpscale",
-            display_name="XB-BOX - 🎬 长视频逐段放大保存（RelayVSR）",
+            display_name="HX-BOX - 🎬 长视频逐段放大保存（RelayVSR）",
             category="HX_ToolBox/Video",
             search_aliases=["long video vsr", "长视频放大", "逐段放大", "relayvsr batch", "long video upscale"],
             description=(

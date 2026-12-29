@@ -3,7 +3,7 @@ import { api } from "../../scripts/api.js";
 import { setupVideoPreview, collectVideos } from "./xb_video_preview.js";
 
 // ============================================================
-// XB-BOX - 🎬 加载视频 —— 预览/上传
+// HX-BOX - 🎬 加载视频 —— 预览/上传
 //   预览行为与官方 Load Video 对齐：
 //     · 参数全默认 → 后端 /xb/videopreview 直接返回原片，和官方一模一样
 //       （尺寸、时长、进度条都由原片决定）；
@@ -170,7 +170,7 @@ app.registerExtension({
                     },
                 });
             } catch (e) {
-                console.warn("[XB-BOX 加载视频] 预览初始化失败", e);
+                console.warn("[HX-BOX 加载视频] 预览初始化失败", e);
             }
             return r;
         };

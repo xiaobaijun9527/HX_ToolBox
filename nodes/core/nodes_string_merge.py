@@ -1,5 +1,5 @@
 """
-XB-BOX 字符串合并节点
+HX-BOX 字符串合并节点
 ====================
 基于 ComfyUI-KJNodes 的 JoinStringMulti 节点进行重构，
 增加「每段换行」选项。

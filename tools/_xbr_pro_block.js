@@ -571,7 +571,7 @@ function xbrRenderPreset(body, node, draft, ctx) {
 function xbrRenderHelp(body) {
   const lines = [
     "【一句话】",
-    "  XB-BOX 生图提示词预设Pro = 「🖼️ 生图提示词预设」+「✨ 提示词增强反推」融合成 1 个节点",
+    "  HX-BOX 生图提示词预设Pro = 「🖼️ 生图提示词预设」+「✨ 提示词增强反推」融合成 1 个节点",
     "  左边拼提示词，右边配画布，中间还能让 AI 帮你写、帮你看图改图",
     "",
     "【三步上手】",

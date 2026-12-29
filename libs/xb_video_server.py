@@ -25,9 +25,9 @@ def _find_ffmpeg():
 
 _ffmpeg_path = _find_ffmpeg()
 if _ffmpeg_path:
-    print(f"✅ [XB-BOX] ffmpeg: {_ffmpeg_path}")
+    print(f"✅ [HX-BOX] ffmpeg: {_ffmpeg_path}")
 else:
-    print("⚠️ [XB-BOX] ffmpeg 未找到，视频预览转码不可用")
+    print("⚠️ [HX-BOX] ffmpeg 未找到，视频预览转码不可用")
 
 ENCODE_ARGS = ("utf-8", "backslashreplace")
 MIN_DIM = 16               # 宽高低于它就当「没填」（拦截小数/脏值被当成分辨率）
@@ -82,7 +82,7 @@ async def _transcode_to_file(args, target):
         raise
     if proc.returncode != 0 or not os.path.isfile(part) or os.path.getsize(part) == 0:
         err = (stderr or b"").decode(*ENCODE_ARGS).strip()
-        print(f"[XB-BOX] 预览转码失败（{os.path.basename(target)}）：{err[:600] or 'ffmpeg 无输出'}")
+        print(f"[HX-BOX] 预览转码失败（{os.path.basename(target)}）：{err[:600] or 'ffmpeg 无输出'}")
         try:
             os.remove(part)
         except OSError:

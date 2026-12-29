@@ -3,7 +3,7 @@
 </div>
 <br>
 
-# 🧰 ComfyUI XB-BOX (HX_ToolBox)
+# 🧰 ComfyUI HX-BOX (HX_ToolBox)
 
 ---
 

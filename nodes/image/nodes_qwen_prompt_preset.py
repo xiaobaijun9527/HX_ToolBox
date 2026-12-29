@@ -1,7 +1,7 @@
 """
-XB-BOX - 🖼️ Qwen2.1提示词预设
+HX-BOX - 🖼️ Qwen2.1提示词预设
 ==============================
-「XB-BOX - 🖼️ 生图提示词预设Pro」的兄弟节点：保留生图预设与元素面板，
+「HX-BOX - 🖼️ 生图提示词预设Pro」的兄弟节点：保留生图预设与元素面板，
 把「LLM 反推」换成 **官方 Load CLIP + 官方 Generate Text** 这套纯本地文本生成链路。
 
 ① 生图预设
@@ -1249,5 +1249,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_QwenPromptPreset": "XB-BOX - 🖼️ 文生图提示词预设（CLIP）",
+    "XB_QwenPromptPreset": "HX-BOX - 🖼️ 文生图提示词预设（CLIP）",
 }

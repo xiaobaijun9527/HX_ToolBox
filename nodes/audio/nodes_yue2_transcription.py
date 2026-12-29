@@ -1,4 +1,4 @@
-"""XB-BOX - 🎵 YuE2 转谱导入（SheetSage2 输出 → 可用谱面）
+"""HX-BOX - 🎵 YuE2 转谱导入（SheetSage2 输出 → 可用谱面）
 
 官方转谱链路（SheetSage2，音频 → ABC/MIDI/events）需要**独立的 Python 环境**
 （Python 3.10/3.11 + torch 2.8/cu126，与 YuE2 依赖冲突），所以本节点不做转谱本身，

@@ -1,5 +1,5 @@
 /**
- * XB-BOX 快速开关三件套（参考 rgthree-comfy 的 Fast Muter / Fast Groups Muter / Any Switch）
+ * HX-BOX 快速开关三件套（参考 rgthree-comfy 的 Fast Muter / Fast Groups Muter / Any Switch）
  * =====================================================================================
  *   XB_DisableGroups（禁用分组）· XB_DisableNodes（禁用节点）
  *     —— 不接线：面板/右键菜单里勾选目标，点一行就能「静音 / 绕过 / 恢复」。

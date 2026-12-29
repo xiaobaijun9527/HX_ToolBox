@@ -184,7 +184,7 @@
         }
       ],
       "properties": {
-        "aux_id": "wjluoxiao/ComfyUI-HX-MiniMax-H3",
+        "aux_id": "xiaobaijun9527/ComfyUI-HX-MiniMax-H3",
         "ver": "3770e409e68aebe7e08b6707417fa1c735fed0b7",
         "Node name for S&R": "HX_MiniMaxMusicLyricsEditor",
         "cnr_id": "comfyui-hx-minimax-h3"
@@ -737,7 +737,7 @@
         }
       ],
       "properties": {
-        "aux_id": "wjluoxiao/ComfyUI-HX-MiniMax-H3",
+        "aux_id": "xiaobaijun9527/ComfyUI-HX-MiniMax-H3",
         "ver": "121c70a4d4514408399a1802fead439cd3cc7495",
         "Node name for S&R": "HX_MiniMaxMusicCaptionDuet",
         "cnr_id": "comfyui-hx-minimax-h3"

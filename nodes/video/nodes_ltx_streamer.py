@@ -63,7 +63,7 @@ class XB_LTX23_InfiniteStreamer:
         audio_sr, audio_wf = audio["sample_rate"], audio["waveform"]
         relay_count = math.ceil(total_frames / segment_frames)
 
-        print(f"\n{'='*60}\n[XB-BOX] LTX-2.3 (003单次采样) | {total_frames}f | seg {segment_frames}f | x{relay_count}\n{'='*60}")
+        print(f"\n{'='*60}\n[HX-BOX] LTX-2.3 (003单次采样) | {total_frames}f | seg {segment_frames}f | x{relay_count}\n{'='*60}")
 
         accumulated_video = prev_video
         current_image = start_image.clone()
@@ -99,7 +99,7 @@ class XB_LTX23_InfiniteStreamer:
                 audio_s_per = actual_frames * audio_sr // fps
                 seg_end_s = min(seg_start_s + audio_s_per, audio_wf.shape[-1])
                 if seg_start_s >= audio_wf.shape[-1]:
-                    print("[XB-BOX] Audio exhausted"); break
+                    print("[HX-BOX] Audio exhausted"); break
                 seg_wf = audio_wf[..., seg_start_s:seg_end_s]
                 if seg_wf.shape[-1] < audio_s_per:
                     ps = seg_wf.shape[:-1] + (audio_s_per - seg_wf.shape[-1],)
@@ -162,7 +162,7 @@ class XB_LTX23_InfiniteStreamer:
                     else:
                         accumulated_video = accumulated_video[:, :-excess]
                     total_written = total_frames
-                    print(f"[XB-BOX] ⚠️ 裁剪多余帧: {excess}f")
+                    print(f"[HX-BOX] ⚠️ 裁剪多余帧: {excess}f")
 
                 gc.collect()
                 mm.soft_empty_cache()

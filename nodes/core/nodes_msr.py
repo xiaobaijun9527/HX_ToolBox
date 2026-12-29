@@ -76,5 +76,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_MSR": "XB-BOX - 🎞️ MSR 多图合成帧序列",
+    "XB_MSR": "HX-BOX - 🎞️ MSR 多图合成帧序列",
 }

@@ -1,5 +1,5 @@
 /**
- * XB-BOX - 🖼️ 遮罩添加（Mask Add）— 前端可视化窗口
+ * HX-BOX - 🖼️ 遮罩添加（Mask Add）— 前端可视化窗口
  * ============================================================================
  * 参数由后端负责，这里只管「图怎么画遮罩」：
  *   · 预览窗把图片按「像素数量 + 分辨率步数」算出的采样尺寸等比放进面板（长边贴边）；
@@ -484,7 +484,7 @@ function setup(node) {
         st.colorInput = colorCell.input;
         st.syncColor = colorCell.syncLook;
     } catch (err) {
-        console.warn("[XB-BOX 遮罩添加] 控制行不可用（前端不支持 DOM 部件）", err);
+        console.warn("[HX-BOX 遮罩添加] 控制行不可用（前端不支持 DOM 部件）", err);
     }
 
     /* ── 预览窗 ─────────────────────────────────────────────────── */
@@ -507,7 +507,7 @@ function setup(node) {
         try { if (widget.options) delete widget.options.getMinHeight; } catch (_) { /* ignore */ }
         try { widget.computeLayoutSize = () => ({ minHeight: PREVIEW_MIN, maxHeight: undefined, minWidth: 0 }); } catch (_) { /* ignore */ }
     } catch (err) {
-        console.error("[XB-BOX 遮罩添加] 显示窗不可用：当前前端不支持 DOM 部件（addDOMWidget）", err);
+        console.error("[HX-BOX 遮罩添加] 显示窗不可用：当前前端不支持 DOM 部件（addDOMWidget）", err);
     }
     if (widget) {
         try { bindNodes2BoxFill(node, wrap, { min: PREVIEW_MIN }); } catch (_) { /* ignore */ }
@@ -712,7 +712,7 @@ function setup(node) {
         st.raf = requestAnimationFrame(() => {
             st.raf = 0;
             if (!st.alive) return;
-            try { paint(); } catch (err) { console.warn("[XB-BOX 遮罩添加] 绘制失败", err); }
+            try { paint(); } catch (err) { console.warn("[HX-BOX 遮罩添加] 绘制失败", err); }
         });
     };
 
@@ -1246,7 +1246,7 @@ function setup(node) {
             mi.onerror = () => { st.resultMask = null; };
             mi.src = fileUrl(maskFile, ++st.loadSeq);
         } catch (err) {
-            console.warn("[XB-BOX 遮罩添加] 处理运行结果预览失败", err);
+            console.warn("[HX-BOX 遮罩添加] 处理运行结果预览失败", err);
         }
     };
 }
@@ -1265,7 +1265,7 @@ app.registerExtension({
             try {
                 setup(this);
             } catch (err) {
-                console.error("[XB-BOX 遮罩添加] 初始化失败", err);
+                console.error("[HX-BOX 遮罩添加] 初始化失败", err);
             }
         };
 
@@ -1299,7 +1299,7 @@ app.registerExtension({
                         try { st.repaint?.(); } catch (_) { /* ignore */ }
                     }
                 } catch (err) {
-                    console.warn("[XB-BOX 遮罩添加] 载入后刷新失败", err);
+                    console.warn("[HX-BOX 遮罩添加] 载入后刷新失败", err);
                 }
             }, 0);
             return r;

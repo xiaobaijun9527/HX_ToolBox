@@ -160,7 +160,7 @@ class XB_UNetBlockSwap:
 
             unsupported_name = is_unsupported_model(diffusion_model)
             if unsupported_name:
-                print(f"\033[93m[XB-BOX 拦截盾]\033[0m: 模型 ({unsupported_name}) 属于高耦合架构，不支持物理分块。已自动跳过！")
+                print(f"\033[93m[HX-BOX 拦截盾]\033[0m: 模型 ({unsupported_name}) 属于高耦合架构，不支持物理分块。已自动跳过！")
                 return
 
             all_blocks = _collect_blocks(diffusion_model)
@@ -235,7 +235,7 @@ class XB_CheckpointBlockSwap:
 
             unsupported_name = is_unsupported_model(diffusion_model)
             if unsupported_name:
-                print(f"\033[93m[XB-BOX 拦截盾]\033[0m: 模型 ({unsupported_name}) 属于高耦合架构，不支持物理分块。已自动跳过！")
+                print(f"\033[93m[HX-BOX 拦截盾]\033[0m: 模型 ({unsupported_name}) 属于高耦合架构，不支持物理分块。已自动跳过！")
                 return
 
             all_blocks = _collect_blocks(diffusion_model)

@@ -1,4 +1,4 @@
-"""XB-BOX - 🖼️ 文生图提示词预设 —— 纯提示词版（不带空 latent）。
+"""HX-BOX - 🖼️ 文生图提示词预设 —— 纯提示词版（不带空 latent）。
 
 与「🖼️ 文生图提示词预设 Pro」（nodes_image_prompt_preset.py）同源：
 输出语言 / 预设句 / 8 大类元素面板 / 预设文件 / 拼词规则一行不改，
@@ -71,4 +71,4 @@ class XB_Text2ImagePromptPreset(XB_ImagePromptPreset):
 
 
 NODE_CLASS_MAPPINGS = {"XB_Text2ImagePromptPreset": XB_Text2ImagePromptPreset}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_Text2ImagePromptPreset": "XB-BOX - 🖼️ 文生图提示词预设"}
+NODE_DISPLAY_NAME_MAPPINGS = {"XB_Text2ImagePromptPreset": "HX-BOX - 🖼️ 文生图提示词预设"}

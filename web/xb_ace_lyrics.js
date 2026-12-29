@@ -1,5 +1,5 @@
 /**
- * XB-BOX - 🎵 ACE 歌词 — 前端面板
+ * HX-BOX - 🎵 ACE 歌词 — 前端面板
  * ============================================================
  * 节点：XB_AceLyrics（后端 nodes_audio/nodes_ace_lyrics.py）
  *

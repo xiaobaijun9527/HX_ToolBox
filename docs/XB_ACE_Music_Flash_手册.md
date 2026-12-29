@@ -1,7 +1,7 @@
-# XB-BOX · ACE Music Flash 使用手册（v5）
+# HX-BOX · ACE Music Flash 使用手册（v5）
 
 > 分工：**生成用官方两个节点**（`ACE Music Flash Generate ABC` / `Generate Music`），
-> XB-BOX 只负责**写提示词**和**出歌前体检**。官方资料：`skills/acemusic/SKILL.md`、
+> HX-BOX 只负责**写提示词**和**出歌前体检**。官方资料：`skills/acemusic/SKILL.md`、
 > `docs/PROMPTING.md`、`docs/HOW_IT_WORKS.md`。
 
 ---

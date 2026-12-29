@@ -1,5 +1,5 @@
 """
-XB-BOX 视频批量保存
+HX-BOX 视频批量保存
 ====================
 参考官方「Create Video」/「Save Video」，但把「解码 → 组帧 → 编码 → 存盘 → 释放」
 全部放进同一个节点内部的逐段循环：
@@ -151,7 +151,7 @@ class XB_BatchSaveVideo(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="XB_BatchSaveVideo",
-            display_name="XB-BOX - 🎬 视频批量保存",
+            display_name="HX-BOX - 🎬 视频批量保存",
             category="HX_ToolBox/Video",
             search_aliases=["batch save video", "视频批量保存", "分段保存", "save video list"],
             description=(
