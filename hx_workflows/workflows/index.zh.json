@@ -1,0 +1,1538 @@
+[
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Ace-Music",
+    "icon": "icon-[lucide--image]",
+    "type": "music",
+    "templates": [
+      {
+        "name": "acemusic_01",
+        "date": "2026-12-16",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "acemusic_01-1.webp"
+        ],
+        "tags": [
+          "Ace-Music"
+        ],
+        "title": "Ace-Music-Flash 歌曲创作",
+        "description": "Ace-Music-Flash 歌曲创作",
+        "username": "桓信"
+      },
+      {
+        "name": "acemusic_02",
+        "date": "2026-12-16",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "acemusic_02-1.webp"
+        ],
+        "tags": [
+          "Ace-Music"
+        ],
+        "title": "Ace-Music-Flash 官方示例",
+        "description": "Ace-Music-Flash 官方示例",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Anima",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "anima_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "anima_01-1.webp"
+        ],
+        "tags": [
+          "Anima"
+        ],
+        "title": "01-Anima-文生图基础工作流",
+        "description": "01-Anima-文生图基础工作流",
+        "username": "桓信"
+      },
+      {
+        "name": "anima_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "anima_02-1.webp"
+        ],
+        "tags": [
+          "Anima"
+        ],
+        "title": "02-Anima-文生图基础工作流（带放大）",
+        "description": "02-Anima-文生图基础工作流（带放大）",
+        "username": "桓信"
+      },
+      {
+        "name": "anima_03",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "anima_03-1.webp"
+        ],
+        "tags": [
+          "Anima"
+        ],
+        "title": "03-Anima-局部重绘基础工作流",
+        "description": "03-Anima-局部重绘基础工作流",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Boogu-image",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "boogu_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "boogu_01-1.webp"
+        ],
+        "tags": [
+          "Boogu-image"
+        ],
+        "title": "01-Boogu-image 文生图",
+        "description": "01-Boogu-image 文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "boogu_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "boogu_02-1.webp"
+        ],
+        "tags": [
+          "Boogu-image"
+        ],
+        "title": "02-Boogu-image 图片编辑",
+        "description": "02-Boogu-image 图片编辑",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Flux-2",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "flux2_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux2_01-1.webp"
+        ],
+        "tags": [
+          "Flux-2"
+        ],
+        "title": "01-Flux2-klein 文生图",
+        "description": "01-Flux2-klein 文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "flux2_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux2_02-1.webp"
+        ],
+        "tags": [
+          "Flux-2"
+        ],
+        "title": "02-Flux2-base 文生图",
+        "description": "02-Flux2-base 文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "flux2_03",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux2_03-1.webp"
+        ],
+        "tags": [
+          "Flux-2"
+        ],
+        "title": "03-Flux2-klein 单图编辑",
+        "description": "03-Flux2-klein 单图编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "flux2_04",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux2_04-1.webp"
+        ],
+        "tags": [
+          "Flux-2"
+        ],
+        "title": "04-Flux2-klein 双图编辑",
+        "description": "04-Flux2-klein 双图编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "flux2_05",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux2_05-1.webp"
+        ],
+        "tags": [
+          "Flux-2"
+        ],
+        "title": "05-Flux2-klein 三图编辑",
+        "description": "05-Flux2-klein 三图编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "flux2_06",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux2_06-1.webp"
+        ],
+        "tags": [
+          "Flux-2"
+        ],
+        "title": "06-Flux2-klein 局部重绘",
+        "description": "06-Flux2-klein 局部重绘",
+        "username": "桓信"
+      },
+      {
+        "name": "flux2_07",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux2_07-1.webp"
+        ],
+        "tags": [
+          "Flux-2"
+        ],
+        "title": "07-Flux2-klein 图片扩展",
+        "description": "07-Flux2-klein 图片扩展",
+        "username": "桓信"
+      },
+      {
+        "name": "flux2_08",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux2_08-1.webp"
+        ],
+        "tags": [
+          "Flux-2"
+        ],
+        "title": "08-Flux 2 Klein 换脸工作流",
+        "description": "08-Flux 2 Klein 换脸工作流",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Flux-3",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "flux3_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux3_01-1.webp"
+        ],
+        "tags": [
+          "Flux-3"
+        ],
+        "title": "01-Flux-3 文生图工作流",
+        "description": "01-Flux-3 文生图工作流",
+        "username": "桓信"
+      },
+      {
+        "name": "flux3_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux3_02-1.webp"
+        ],
+        "tags": [
+          "Flux-3"
+        ],
+        "title": "02-Flux-3 单图编辑工作流",
+        "description": "02-Flux-3 单图编辑工作流",
+        "username": "桓信"
+      },
+      {
+        "name": "flux3_03",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux3_03-1.webp"
+        ],
+        "tags": [
+          "Flux-3"
+        ],
+        "title": "03-Flux-3-klein 96视角切换工作流",
+        "description": "03-Flux-3-klein 96视角切换工作流",
+        "username": "桓信"
+      },
+      {
+        "name": "flux3_04",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "flux3_04-1.webp"
+        ],
+        "tags": [
+          "Flux-3"
+        ],
+        "title": "04-Flux-3-klein 控制生图",
+        "description": "04-Flux-3-klein 控制生图",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Krea-2",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "krea2_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "krea2_01-1.webp"
+        ],
+        "tags": [
+          "Krea-2"
+        ],
+        "title": "01-Krea-2 文生图",
+        "description": "01-Krea-2 文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "krea2_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "krea2_02-1.webp"
+        ],
+        "tags": [
+          "Krea-2"
+        ],
+        "title": "02-Krea-2 文生图 进阶",
+        "description": "02-Krea-2 文生图 进阶",
+        "username": "桓信"
+      },
+      {
+        "name": "krea2_03",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "krea2_03-1.webp"
+        ],
+        "tags": [
+          "Krea-2"
+        ],
+        "title": "03-Krea-2 十种风格 Lora 切换",
+        "description": "03-Krea-2 十种风格 Lora 切换",
+        "username": "桓信"
+      },
+      {
+        "name": "krea2_04",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "krea2_04-1.webp"
+        ],
+        "tags": [
+          "Krea-2"
+        ],
+        "title": "04-Krea-2 风格复刻文生图",
+        "description": "04-Krea-2 风格复刻文生图",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "LLM提示词增强",
+    "icon": "icon-[lucide--image]",
+    "type": "text",
+    "templates": [
+      {
+        "name": "llm_01",
+        "date": "2026-12-22",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "llm_01-1.webp"
+        ],
+        "tags": [
+          "LLM提示词增强"
+        ],
+        "title": "01-LLAMA 风格可控 提示词增强",
+        "description": "01-LLAMA 风格可控 提示词增强",
+        "username": "桓信"
+      },
+      {
+        "name": "llm_02",
+        "date": "2026-12-22",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "llm_02-1.webp"
+        ],
+        "tags": [
+          "LLM提示词增强"
+        ],
+        "title": "02-LLAMA 风格可控 图片反推",
+        "description": "02-LLAMA 风格可控 图片反推",
+        "username": "桓信"
+      },
+      {
+        "name": "llm_03",
+        "date": "2026-12-22",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "llm_03-1.webp"
+        ],
+        "tags": [
+          "LLM提示词增强"
+        ],
+        "title": "03-LLAMA 风格可控 视频反推",
+        "description": "03-LLAMA 风格可控 视频反推",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "MiniMax-H3",
+    "icon": "icon-[lucide--image]",
+    "type": "video",
+    "templates": [
+      {
+        "name": "minimaxh3_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_01-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "01-MiniMax-H3 fl2va 文生视频",
+        "description": "01-MiniMax-H3 fl2va 文生视频",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxh3_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_02-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "02-MiniMax-H3 fl2va 文图生视频",
+        "description": "02-MiniMax-H3 fl2va 文图生视频",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxh3_03",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_03-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "03-MiniMax-H3 fl2va 文图生视频 常规二次采样",
+        "description": "03-MiniMax-H3 fl2va 文图生视频 常规二次采样",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxh3_04",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_04-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "04-MiniMax-H3 fl2va 文图生视频 SelfLift 二次采样",
+        "description": "04-MiniMax-H3 fl2va 文图生视频 SelfLift 二次采样",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxh3_05",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_05-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "05-MiniMax-H3 ref2va 多参考生视频",
+        "description": "05-MiniMax-H3 ref2va 多参考生视频",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxh3_06",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_06-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "06-MiniMax-H3 ref2va 多参考生视频 常规二次采样",
+        "description": "06-MiniMax-H3 ref2va 多参考生视频 常规二次采样",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxh3_07",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_07-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "07-MiniMax-H3 ref2va 多参考生视频 SelfLift 二次采样",
+        "description": "07-MiniMax-H3 ref2va 多参考生视频 SelfLift 二次采样",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxh3_08",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_08-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "08-MiniMax-H3 人物替换",
+        "description": "08-MiniMax-H3 人物替换",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxh3_09",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_09-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "09-MiniMax-H3 视频全能编辑",
+        "description": "09-MiniMax-H3 视频全能编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxh3_10",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_10-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "10-MiniMax-H3 短剧导演台V9",
+        "description": "10-MiniMax-H3 短剧导演台V9",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxh3_11",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxh3_11-1.webp"
+        ],
+        "tags": [
+          "MiniMax-H3"
+        ],
+        "title": "11-MiniMax-H3 短剧创作 V10",
+        "description": "11-MiniMax-H3 短剧创作 V10",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "MiniMax-Music",
+    "icon": "icon-[lucide--image]",
+    "type": "music",
+    "templates": [
+      {
+        "name": "minimaxmusic_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxmusic_01-1.webp"
+        ],
+        "tags": [
+          "MiniMax-Music"
+        ],
+        "title": "01-MiniMax-Music 歌曲创作（单人）",
+        "description": "01-MiniMax-Music 歌曲创作（单人）",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaxmusic_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaxmusic_02-1.webp"
+        ],
+        "tags": [
+          "MiniMax-Music"
+        ],
+        "title": "02-MiniMax-Music 歌曲创作（双人）",
+        "description": "02-MiniMax-Music 歌曲创作（双人）",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "MiniMax-image",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "minimaximage_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaximage_01-1.webp"
+        ],
+        "tags": [
+          "MiniMax-image"
+        ],
+        "title": "01-MiniMax-H3-image 文生图",
+        "description": "01-MiniMax-H3-image 文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaximage_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaximage_02-1.webp"
+        ],
+        "tags": [
+          "MiniMax-image"
+        ],
+        "title": "02-MiniMax-H3-image 单图编辑",
+        "description": "02-MiniMax-H3-image 单图编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaximage_03",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaximage_03-1.webp"
+        ],
+        "tags": [
+          "MiniMax-image"
+        ],
+        "title": "03-MiniMax-H3-image 图像多角度编辑",
+        "description": "03-MiniMax-H3-image 图像多角度编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "minimaximage_04",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "minimaximage_04-1.webp"
+        ],
+        "tags": [
+          "MiniMax-image"
+        ],
+        "title": "04-MiniMax-H3-image 多图编辑",
+        "description": "04-MiniMax-H3-image 多图编辑",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Moss-image",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "mossimage_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "mossimage_01-1.webp"
+        ],
+        "tags": [
+          "Moss-image"
+        ],
+        "title": "01-Moss-Image-sft 文生图",
+        "description": "01-Moss-Image-sft 文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "mossimage_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "mossimage_02-1.webp"
+        ],
+        "tags": [
+          "Moss-image"
+        ],
+        "title": "02-Moss-Image-sft 控制生图",
+        "description": "02-Moss-Image-sft 控制生图",
+        "username": "桓信"
+      },
+      {
+        "name": "mossimage_03",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "mossimage_03-1.webp"
+        ],
+        "tags": [
+          "Moss-image"
+        ],
+        "title": "03-Moss-Image-base 文生图",
+        "description": "03-Moss-Image-base 文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "mossimage_04",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "mossimage_04-1.webp"
+        ],
+        "tags": [
+          "Moss-image"
+        ],
+        "title": "04-Moss-Image-base 控制生图",
+        "description": "04-Moss-Image-base 控制生图",
+        "username": "桓信"
+      },
+      {
+        "name": "mossimage_05",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "mossimage_05-1.webp"
+        ],
+        "tags": [
+          "Moss-image"
+        ],
+        "title": "05-Moss-Image-sft 文生图 4步加速",
+        "description": "05-Moss-Image-sft 文生图 4步加速",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Qwen-image-2.1",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "qwen21_01",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen21_01-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2.1"
+        ],
+        "title": "01-Qwen-image-2.1-turbo 文生图",
+        "description": "01-Qwen-image-2.1-turbo 文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen21_02",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen21_02-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2.1"
+        ],
+        "title": "02-Qwen-image-2.1 文生图",
+        "description": "02-Qwen-image-2.1 文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen21_03",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen21_03-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2.1"
+        ],
+        "title": "03-Qwen-image-2.1 文生图 进阶",
+        "description": "03-Qwen-image-2.1 文生图 进阶",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen21_04",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen21_04-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2.1"
+        ],
+        "title": "04-Qwen-image-2.1 单图编辑",
+        "description": "04-Qwen-image-2.1 单图编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen21_05",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen21_05-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2.1"
+        ],
+        "title": "05-Qwen-image-2.1 多图编辑",
+        "description": "05-Qwen-image-2.1 多图编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen21_06",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen21_06-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2.1"
+        ],
+        "title": "06-Qwen-image-2.1 多图编辑 进阶",
+        "description": "06-Qwen-image-2.1 多图编辑 进阶",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen21_07",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen21_07-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2.1"
+        ],
+        "title": "07-Qwen-image-2.1 手绘生图",
+        "description": "07-Qwen-image-2.1 手绘生图",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen21_08",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen21_08-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2.1"
+        ],
+        "title": "08-Qwen-image-2.1 控制生图",
+        "description": "08-Qwen-image-2.1 控制生图",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen21_09",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen21_09-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2.1"
+        ],
+        "title": "09-Qwen-image-2.1-turbo 图像扩展",
+        "description": "09-Qwen-image-2.1-turbo 图像扩展",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen21_10",
+        "date": "2026-12-06",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen21_10-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2.1"
+        ],
+        "title": "10-Qwen-image-2.1 图像扩展",
+        "description": "10-Qwen-image-2.1 图像扩展",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Qwen-image-2511",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "qwen2511_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_01-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "01-Qwen-Image-2511 图片编辑",
+        "description": "01-Qwen-Image-2511 图片编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_02-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "02-Qwen-Image-2511 图片编辑 - GGUF",
+        "description": "02-Qwen-Image-2511 图片编辑 - GGUF",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_03",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_03-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "03-Qwen-Image-2511 多图编辑",
+        "description": "03-Qwen-Image-2511 多图编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_04",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_04-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "04-Qwen-Image-2511 多图编辑 - GGUF",
+        "description": "04-Qwen-Image-2511 多图编辑 - GGUF",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_05",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_05-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "05-Qwen-Image-2511 多Lora切换",
+        "description": "05-Qwen-Image-2511 多Lora切换",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_06",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_06-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "06-Qwen-Image-2511 多Lora切换 - GGUF",
+        "description": "06-Qwen-Image-2511 多Lora切换 - GGUF",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_07",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_07-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "07-Qwen-Image-2511 单视角切换",
+        "description": "07-Qwen-Image-2511 单视角切换",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_08",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_08-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "08-Qwen-Image-2511 单视角切换 - GGUF",
+        "description": "08-Qwen-Image-2511 单视角切换 - GGUF",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_09",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_09-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "09-Qwen-Image-2511 96视角生成",
+        "description": "09-Qwen-Image-2511 96视角生成",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_10",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_10-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "10-Qwen-Image-2511 96视角生成 - GGUF",
+        "description": "10-Qwen-Image-2511 96视角生成 - GGUF",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_11",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_11-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "11-Qwen-Image-2511 控制生图",
+        "description": "11-Qwen-Image-2511 控制生图",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2511_12",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2511_12-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2511"
+        ],
+        "title": "12-Qwen-Image-2511 图片扩展",
+        "description": "12-Qwen-Image-2511 图片扩展",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Qwen-image-2512",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "qwen2512_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2512_01-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2512"
+        ],
+        "title": "01-Qwen-Image-2512 文生图工作流",
+        "description": "01-Qwen-Image-2512 文生图工作流",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2512_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2512_02-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2512"
+        ],
+        "title": "02-Qwen-Image-2512 文生图工作流 - GGUF",
+        "description": "02-Qwen-Image-2512 文生图工作流 - GGUF",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2512_03",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2512_03-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2512"
+        ],
+        "title": "03-Qwen-Image-2512 控制文生图",
+        "description": "03-Qwen-Image-2512 控制文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2512_04",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2512_04-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2512"
+        ],
+        "title": "04-Qwen-Image-2512 控制文生图 - GGUF",
+        "description": "04-Qwen-Image-2512 控制文生图 - GGUF",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2512_05",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2512_05-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2512"
+        ],
+        "title": "05-Qwen-Image-2512 全景文生图",
+        "description": "05-Qwen-Image-2512 全景文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "qwen2512_06",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "qwen2512_06-1.webp"
+        ],
+        "tags": [
+          "Qwen-image-2512"
+        ],
+        "title": "06-Qwen-Image-2512 全景文生图 - GGUF",
+        "description": "06-Qwen-Image-2512 全景文生图 - GGUF",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "RelayVSR",
+    "icon": "icon-[lucide--image]",
+    "type": "video",
+    "templates": [
+      {
+        "name": "relayvsr_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "relayvsr_01-1.webp"
+        ],
+        "tags": [
+          "RelayVSR"
+        ],
+        "title": "01-RelayVSR 视频放大",
+        "description": "01-RelayVSR 视频放大",
+        "username": "桓信"
+      },
+      {
+        "name": "relayvsr_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "relayvsr_02-1.webp"
+        ],
+        "tags": [
+          "RelayVSR"
+        ],
+        "title": "02-RelayVSR 无限时长视频放大",
+        "description": "02-RelayVSR 无限时长视频放大",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "SeeThrough",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "seethrough_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "seethrough_01-1.webp"
+        ],
+        "tags": [
+          "SeeThrough"
+        ],
+        "title": "01-SeeThrough 图层拆解",
+        "description": "01-SeeThrough 图层拆解",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "SenseNova U1.6",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "sensenova_01",
+        "date": "2026-12-22",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "sensenova_01-1.webp"
+        ],
+        "tags": [
+          "SenseNova U1.6"
+        ],
+        "title": "01-SenseNova_U1.6_文生图",
+        "description": "01-SenseNova_U1.6_文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "sensenova_02",
+        "date": "2026-12-22",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "sensenova_02-1.webp"
+        ],
+        "tags": [
+          "SenseNova U1.6"
+        ],
+        "title": "02-SenseNova U1.6 单图编辑",
+        "description": "02-SenseNova U1.6 单图编辑",
+        "username": "桓信"
+      },
+      {
+        "name": "sensenova_03",
+        "date": "2026-12-22",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "sensenova_03-1.webp"
+        ],
+        "tags": [
+          "SenseNova U1.6"
+        ],
+        "title": "03-SenseNova U1.6 多图编辑",
+        "description": "03-SenseNova U1.6 多图编辑",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "YuE2",
+    "icon": "icon-[lucide--image]",
+    "type": "music",
+    "templates": [
+      {
+        "name": "yue2_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "yue2_01-1.webp"
+        ],
+        "tags": [
+          "YuE2"
+        ],
+        "title": "01-YuE2 歌曲创作",
+        "description": "01-YuE2 歌曲创作",
+        "username": "桓信"
+      },
+      {
+        "name": "yue2_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "yue2_02-1.webp"
+        ],
+        "tags": [
+          "YuE2"
+        ],
+        "title": "02-YuE2 歌曲翻唱",
+        "description": "02-YuE2 歌曲翻唱",
+        "username": "桓信"
+      }
+    ]
+  },
+  {
+    "moduleName": "hx",
+    "category": "桓信的工作流",
+    "title": "Z-image",
+    "icon": "icon-[lucide--image]",
+    "type": "image",
+    "templates": [
+      {
+        "name": "zimage_01",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "zimage_01-1.webp"
+        ],
+        "tags": [
+          "Z-image"
+        ],
+        "title": "01-Z_image_Turbo-文生图",
+        "description": "01-Z_image_Turbo-文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "zimage_02",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "zimage_02-1.webp"
+        ],
+        "tags": [
+          "Z-image"
+        ],
+        "title": "02-Z_image_Turbo-文生图",
+        "description": "02-Z_image_Turbo-文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "zimage_03",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "zimage_03-1.webp"
+        ],
+        "tags": [
+          "Z-image"
+        ],
+        "title": "03-Z_image_Base-文生图",
+        "description": "03-Z_image_Base-文生图",
+        "username": "桓信"
+      },
+      {
+        "name": "zimage_04",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "zimage_04-1.webp"
+        ],
+        "tags": [
+          "Z-image"
+        ],
+        "title": "04-Z_image_Turbo-图生图",
+        "description": "04-Z_image_Turbo-图生图",
+        "username": "桓信"
+      },
+      {
+        "name": "zimage_05",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "zimage_05-1.webp"
+        ],
+        "tags": [
+          "Z-image"
+        ],
+        "title": "05-Z-Image-Base 姿态控制工作流",
+        "description": "05-Z-Image-Base 姿态控制工作流",
+        "username": "桓信"
+      },
+      {
+        "name": "zimage_06",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "zimage_06-1.webp"
+        ],
+        "tags": [
+          "Z-image"
+        ],
+        "title": "06-Z-Image-Turbo-多模态控制生图",
+        "description": "06-Z-Image-Turbo-多模态控制生图",
+        "username": "桓信"
+      },
+      {
+        "name": "zimage_07",
+        "date": "2026-11-29",
+        "openSource": true,
+        "minComfyUIVersion": "0.0.0",
+        "thumbnail": [
+          "zimage_07-1.webp"
+        ],
+        "tags": [
+          "Z-image"
+        ],
+        "title": "10-Z-image-Turbo-18风格切换文生图",
+        "description": "10-Z-image-Turbo-18风格切换文生图",
+        "username": "桓信"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+[project]
+name = "HX_ToolBox"
+description = "HX_ToolBox: An easy-to-use ComfyUI custom node suite that streamlines workflow generation. Featuring exclusive data-flow logic and pioneering experimental kernel optimizations dedicated to the native AMD GPU ecosystem."
+version = "0.11.27"
+license = { file = "LICENSE" }
+dependencies = ["opencv-python", "easyocr"]
+
+[project.urls]
+Repository = "https://github.com/xiaobaijun9527/HX_ToolBox"
+
+[tool.comfy]
+PublisherId = "wjluoxiao"
+DisplayName = "HX_ToolBox"
+Icon = "https://raw.githubusercontent.com/xiaobaijun9527/HX_ToolBox/main/icon.png"

@@ -1,0 +1,6211 @@
+{
+  "XB_OutpaintBoard": {
+    "display_name": "XB-BOX - 🖼️ 外补画板",
+    "inputs": {
+      "aspect_ratio": { "name": "画幅比例" },
+      "width": { "name": "宽度" },
+      "height": { "name": "高度" },
+      "multiple": { "name": "对齐倍数" },
+      "feathering": { "name": "羽化" },
+      "fill_color": { "name": "外补颜色" },
+      "resample": { "name": "缩放算法" },
+      "layout": { "name": "布局数据" },
+      "image": { "name": "图像" },
+      "mask": { "name": "遮罩" }
+    },
+    "outputs": {
+      "0": { "name": "图像" },
+      "1": { "name": "遮罩" },
+      "2": { "name": "参数" }
+    }
+  },
+  "XB_OutpaintMerge": {
+    "display_name": "XB-BOX - 🖼️ 外补融合",
+    "inputs": {
+      "image": { "name": "图像" },
+      "seam": { "name": "参数" },
+      "sync_feather": { "name": "跟随画板羽化" },
+      "feather": { "name": "自定义羽化" },
+      "color_match": { "name": "颜色还原强度" }
+    },
+    "outputs": {
+      "0": { "name": "图像" },
+      "1": { "name": "遮罩" }
+    }
+  },
+  "XB_MaskAdd": {
+    "display_name": "XB-BOX - 🖼️ 遮罩添加",
+    "inputs": {
+      "upscale_method": { "name": "缩放算法" },
+      "megapixels": { "name": "像素数量" },
+      "resolution_steps": { "name": "分辨率步数" },
+      "fill_color": { "name": "遮罩颜色" },
+      "paint": { "name": "遮罩数据" },
+      "crop_to_mask": { "name": "裁剪到遮罩" },
+      "removal_tint": { "name": "移除着色" },
+      "image": { "name": "图像" },
+      "mask": { "name": "遮罩" }
+    },
+    "outputs": {
+      "0": { "name": "图像" },
+      "1": { "name": "遮罩" },
+      "2": { "name": "参数" },
+      "3": { "name": "宽" },
+      "4": { "name": "高" },
+      "5": { "name": "遮罩为空" }
+    }
+  },
+  "XB_MaskMerge": {
+    "display_name": "XB-BOX - 🖼️ 遮罩融合",
+    "inputs": {
+      "image": { "name": "图像" },
+      "seam": { "name": "参数" },
+      "color_match": { "name": "颜色还原强度" },
+      "feather": { "name": "接缝羽化" }
+    },
+    "outputs": {
+      "0": { "name": "图像" },
+      "1": { "name": "遮罩" }
+    }
+  },
+  "XB_VideoLoader": {
+    "display_name": "XB-BOX - 🎬 视频加载器",
+    "inputs": {
+      "video": {
+        "name": "视频文件"
+      },
+      "force_rate": {
+        "name": "强制帧率"
+      },
+      "custom_width": {
+        "name": "输出宽度"
+      },
+      "custom_height": {
+        "name": "输出高度"
+      },
+      "frame_load_cap": {
+        "name": "帧数上限"
+      },
+      "skip_first_frames": {
+        "name": "跳过前 N 帧"
+      },
+      "select_every_nth": {
+        "name": "每 N 帧取一帧"
+      },
+      "format": {
+        "name": "格式"
+      },
+      "meta_batch": {
+        "name": "批量大小"
+      },
+      "vae": {
+        "name": "VAE"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      },
+      "1": {
+        "name": "帧数"
+      },
+      "2": {
+        "name": "音频"
+      },
+      "3": {
+        "name": "视频信息"
+      }
+    }
+  },
+  "XB_VideoCombine": {
+    "display_name": "XB-BOX - 🎬 视频拼接输出",
+    "inputs": {
+      "images": {
+        "name": "图像序列"
+      },
+      "frame_rate": {
+        "name": "帧率"
+      },
+      "loop_count": {
+        "name": "循环次数"
+      },
+      "filename_prefix": {
+        "name": "文件名前缀"
+      },
+      "format": {
+        "name": "格式"
+      },
+      "pingpong": {
+        "name": "乒乓循环"
+      },
+      "save_output": {
+        "name": "保存输出"
+      },
+      "audio": {
+        "name": "音频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文件路径"
+      }
+    }
+  },
+  "XB_VRAM_Calculator": {
+    "display_name": "XB-BOX - 📟 可用显存计算",
+    "inputs": {
+      "Total_VRAM_GB": {
+        "name": "显卡总显存",
+        "tooltip": "单位 GB"
+      },
+      "System_Overhead_GB": {
+        "name": "系统开销",
+        "tooltip": "单位 GB"
+      },
+      "Main_Video_Model": {
+        "name": "视频主模型"
+      },
+      "Model_Quantization": {
+        "name": "模型量化"
+      },
+      "Total_Model_Layers": {
+        "name": "主模型总层数"
+      },
+      "Layers_to_Swap": {
+        "name": "下放层数"
+      },
+      "LoRA_Plugin_VRAM_GB": {
+        "name": "LoRA 及插件占用",
+        "tooltip": "单位 GB"
+      },
+      "Context_Length_Frames": {
+        "name": "上下文总帧数"
+      },
+      "Spatial_Resolution": {
+        "name": "空间分辨率"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "可用显存输出"
+      }
+    }
+  },
+  "XB_ChunkVisualization": {
+    "display_name": "XB-BOX - 🧊 时空分块预览",
+    "inputs": {
+      "Stat_Mode": {
+        "name": "统计模式"
+      },
+      "Available_VRAM_GB": {
+        "name": "可用显存",
+        "tooltip": "单位 GB"
+      },
+      "Image_Width": {
+        "name": "图片宽度"
+      },
+      "Image_Height": {
+        "name": "图片高度"
+      },
+      "Image_Frames": {
+        "name": "图像帧数"
+      },
+      "Current_Stage": {
+        "name": "当前阶段"
+      },
+      "Spatial_Tile_Size": {
+        "name": "分块大小"
+      },
+      "Spatial_Tile_Overlap": {
+        "name": "分块重叠"
+      },
+      "Temporal_Chunk_Size": {
+        "name": "切片大小"
+      },
+      "Temporal_Chunk_Overlap": {
+        "name": "切片重叠"
+      },
+      "Spatial_Tiling": {
+        "name": "空间分块"
+      },
+      "Temporal_Chunking": {
+        "name": "时间切片"
+      },
+      "Image_Input": {
+        "name": "图像输入"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "预览图"
+      },
+      "1": {
+        "name": "管道数量"
+      },
+      "2": {
+        "name": "单管像素量"
+      },
+      "3": {
+        "name": "上下文峰值"
+      }
+    }
+  },
+  "XTX_Data_Radar": {
+    "display_name": "XB-BOX - 🪞 生成数据预览",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "latent": {
+        "name": "潜变量"
+      },
+      "positive_cond": {
+        "name": "正面条件"
+      },
+      "negative_cond": {
+        "name": "负面条件"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型"
+      },
+      "1": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_VRAM_Cleanup": {
+    "display_name": "XB-BOX - 🧹 占用清理",
+    "inputs": {
+      "clean_ram": {
+        "name": "内存清理"
+      },
+      "clean_vram": {
+        "name": "显存清理"
+      },
+      "any_input": {
+        "name": "任意输入"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "任意输出"
+      },
+      "1": {
+        "name": "清理前空闲(MB)"
+      },
+      "2": {
+        "name": "清理后空闲(MB)"
+      }
+    }
+  },
+  "XB_VideoParamsMaster": {
+    "display_name": "XB-BOX - 🎬 视频参数大全",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "画幅比例"
+      },
+      "duration_display": {
+        "name": "时长估算"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "fps_float": {
+        "name": "帧率（浮点）"
+      },
+      "multiple": {
+        "name": "倍数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "宽度"
+      },
+      "1": {
+        "name": "高度"
+      },
+      "2": {
+        "name": "帧数"
+      },
+      "3": {
+        "name": "帧率"
+      },
+      "4": {
+        "name": "帧率（浮点）"
+      },
+      "5": {
+        "name": "缩放尺寸"
+      }
+    }
+  },
+  "XB_ImageParamsMaster": {
+    "display_name": "XB-BOX - 🖼️ 图片参数大全",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "画幅比例"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "strength_float": {
+        "name": "强度（浮点）"
+      },
+      "strength_int": {
+        "name": "强度（整数）"
+      },
+      "multiple": {
+        "name": "倍数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图片宽度"
+      },
+      "1": {
+        "name": "图片高度"
+      },
+      "2": {
+        "name": "批量大小"
+      },
+      "3": {
+        "name": "强度（浮点）"
+      },
+      "4": {
+        "name": "强度（整数）"
+      },
+      "5": {
+        "name": "缩放尺寸"
+      }
+    }
+  },
+  "XB_ShenBi": {
+    "display_name": "XB-BOX - 🖌️ 神笔",
+    "inputs": {
+      "mode": {
+        "name": "模式"
+      },
+      "aspect_ratio": {
+        "name": "画幅比例"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "canvas_color": {
+        "name": "画布底色"
+      },
+      "image": {
+        "name": "图片"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      }
+    }
+  },
+  "XB_ImageParamsMasterMini": {
+    "display_name": "XB-BOX - 🖼️ 图片参数大全mini",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "画幅比例"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "multiple": {
+        "name": "倍数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图片宽度"
+      },
+      "1": {
+        "name": "图片高度"
+      },
+      "2": {
+        "name": "批量大小"
+      },
+      "3": {
+        "name": "缩放尺寸"
+      }
+    }
+  },
+  "XB_MasterParameter": {
+    "display_name": "XB-BOX - 🎛️ 全能参数控制",
+    "inputs": {
+      "mode": {
+        "name": "控制模式"
+      },
+      "value": {
+        "name": "数值"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "整数"
+      },
+      "1": {
+        "name": "浮点"
+      }
+    }
+  },
+  "XB_UNetBlockSwap": {
+    "display_name": "XB-BOX - ✂️ 模型分块交换（UNet）",
+    "inputs": {
+      "unet_model": {
+        "name": "UNet 模型"
+      },
+      "blocks_to_swap": {
+        "name": "卸载块数量"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "UNet 模型"
+      }
+    }
+  },
+  "XB_CheckpointBlockSwap": {
+    "display_name": "XB-BOX - ✂️ 模型分块交换（Checkpoints）",
+    "inputs": {
+      "checkpoint_model": {
+        "name": "Checkpoint 模型"
+      },
+      "blocks_to_swap": {
+        "name": "卸载块数量"
+      },
+      "offload_img_emb": {
+        "name": "卸载图像嵌入层"
+      },
+      "offload_txt_emb": {
+        "name": "卸载文本嵌入层"
+      },
+      "use_non_blocking": {
+        "name": "启用非阻塞传输"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Checkpoint 模型"
+      }
+    }
+  },
+  "XB_UNetNameBroadcaster": {
+    "display_name": "XB-BOX - 🗂️ UNet 名称分发",
+    "inputs": {
+      "unet_name": {
+        "name": "UNet 模型"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "UNet名称"
+      }
+    }
+  },
+  "XB_CLIPNameBroadcaster": {
+    "display_name": "XB-BOX - 🗂️ CLIP 名称分发",
+    "inputs": {
+      "clip_name": {
+        "name": "CLIP 模型"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "CLIP名称"
+      }
+    }
+  },
+  "XB_WanImageToVideo": {
+    "display_name": "XB-BOX - 🖼️ 单图转视频分块 (Wan)",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE解码器"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块大小"
+      },
+      "clip_vision_output": {
+        "name": "CLIP视觉特征"
+      },
+      "start_image": {
+        "name": "首帧图片"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_WanFirstLastFrameToVideo": {
+    "display_name": "XB-BOX - 🎞️ 首尾帧视频分块(Wan)",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE解码器"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块大小"
+      },
+      "clip_vision_start_image": {
+        "name": "首帧视觉特征"
+      },
+      "clip_vision_end_image": {
+        "name": "尾帧视觉特征"
+      },
+      "start_image": {
+        "name": "首帧图片"
+      },
+      "end_image": {
+        "name": "尾帧图片"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_BatchFolderLoader": {
+    "display_name": "XB-BOX - 📂 图片序列加载",
+    "inputs": {
+      "directory": {
+        "name": "文件夹路径"
+      },
+      "seed": {
+        "name": "随机种",
+        "tooltip": "内置自动步进：每次执行 +1，按图片总数取模选图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      },
+      "1": {
+        "name": "遮罩"
+      },
+      "2": {
+        "name": "文件名"
+      },
+      "3": {
+        "name": "总数量"
+      }
+    }
+  },
+  "XB_BatchFolderBatchLoader": {
+    "display_name": "XB-BOX - 📂 图片批量加载",
+    "inputs": {
+      "directory": {
+        "name": "文件夹路径"
+      },
+      "count": {
+        "name": "加载数量"
+      },
+      "skip": {
+        "name": "跳过张数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      }
+    }
+  },
+  "XB_Wan_ParamBus": {
+    "display_name": "XB-BOX - 📦 视频参数总线",
+    "inputs": {
+      "model_high": {
+        "name": "高噪模型"
+      },
+      "model_low": {
+        "name": "低噪模型"
+      },
+      "clip": {
+        "name": "CLIP模型"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "negative_prompt": {
+        "name": "负面提示词"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "vae_encode_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "vae_decode_tile_size": {
+        "name": "VAE解码分块"
+      },
+      "spatial_overlap": {
+        "name": "空间重叠"
+      },
+      "temporal_chunk_size": {
+        "name": "时间分块"
+      },
+      "temporal_overlap": {
+        "name": "时间重叠"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "high_noise_steps": {
+        "name": "高噪步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器名称"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "cut_first_frame": {
+        "name": "去除首帧"
+      },
+      "concat_mode": {
+        "name": "视频拼接模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_BUS",
+        "tooltip": "动态参数总线，传给下段"
+      }
+    }
+  },
+  "XB_Wan_RelayNode": {
+    "display_name": "XB-BOX - 🏃 首尾帧接力点",
+    "inputs": {
+      "wan_bus": {
+        "name": "WAN动态总线"
+      },
+      "start_image": {
+        "name": "起始图片"
+      },
+      "positive_prompt": {
+        "name": "段落提示词"
+      },
+      "end_image_file": {
+        "name": "选择尾图"
+      },
+      "opt_end_image": {
+        "name": "可选尾图连线"
+      },
+      "prev_video": {
+        "name": "前段视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_BUS"
+      },
+      "1": {
+        "name": "当前尾图"
+      },
+      "2": {
+        "name": "累加视频流"
+      }
+    }
+  },
+  "XB_Wan_InfiniteRelayNode": {
+    "display_name": "XB-BOX - 🏃‍♀️ 无限长接力点",
+    "inputs": {
+      "wan_bus": {
+        "name": "WAN动态总线"
+      },
+      "start_image": {
+        "name": "起始图片"
+      },
+      "positive_prompt": {
+        "name": "段落提示词"
+      },
+      "prev_video": {
+        "name": "前段视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_BUS"
+      },
+      "1": {
+        "name": "当前尾图"
+      },
+      "2": {
+        "name": "累加视频流"
+      }
+    }
+  },
+  "XB_Video_Merger": {
+    "display_name": "XB-BOX - 🧩 视频无缝拼接",
+    "inputs": {
+      "video_1": {
+        "name": "视频段 1"
+      },
+      "video_2": {
+        "name": "视频段 2"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "完整长视频"
+      }
+    }
+  },
+  "XB_StoryboardSlicer": {
+    "display_name": "XB-BOX - 🧊 分镜图片切割",
+    "inputs": {
+      "image": {
+        "name": "图像"
+      },
+      "mode": {
+        "name": "切分模式"
+      },
+      "crop_margin": {
+        "name": "边缘裁剪比例"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图1"
+      },
+      "1": {
+        "name": "图2"
+      },
+      "2": {
+        "name": "图3"
+      },
+      "3": {
+        "name": "图4"
+      },
+      "4": {
+        "name": "图5"
+      },
+      "5": {
+        "name": "图6"
+      },
+      "6": {
+        "name": "图7"
+      },
+      "7": {
+        "name": "图8"
+      },
+      "8": {
+        "name": "图9"
+      }
+    }
+  },
+  "XB_SageAttentionAccelerator": {
+    "display_name": "XB-BOX - 🚀 加速模式选择",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "preset": {
+        "name": "加速方式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型"
+      }
+    }
+  },
+  "XB_Sage_BlockSwap": {
+    "display_name": "XB-BOX - 🚀 加速分块黄金搭档",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "sage_preset": {
+        "name": "加速方式"
+      },
+      "blocks_to_swap": {
+        "name": "卸载块数量"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型"
+      }
+    }
+  },
+  "XB_WanSoundImageToVideo": {
+    "display_name": "XB-BOX - 🎵 音频图像转视频分块(WanSound)",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE解码器"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块大小"
+      },
+      "audio_encoder_output": {
+        "name": "音频编码器输出"
+      },
+      "ref_image": {
+        "name": "参考图像"
+      },
+      "control_video": {
+        "name": "控制视频"
+      },
+      "ref_motion": {
+        "name": "参考动作"
+      }
+    }
+  },
+  "XB_WanInfiniteTalkToVideo": {
+    "display_name": "XB-BOX - 🎵 语音转视频分块（兼容）",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "model_patch": {
+        "name": "模型补丁"
+      },
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "mode": {
+        "name": "模式"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "audio_encoder_output_1": {
+        "name": "音频输入1"
+      },
+      "motion_frame_count": {
+        "name": "运动帧数"
+      },
+      "audio_scale": {
+        "name": "音频缩放"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块大小"
+      },
+      "clip_vision_output": {
+        "name": "CLIP视觉输出"
+      },
+      "start_image": {
+        "name": "起始图像"
+      },
+      "audio_encoder_output_2": {
+        "name": "音频输入2"
+      },
+      "previous_frames": {
+        "name": "前置帧"
+      },
+      "mask_1": {
+        "name": "遮罩1"
+      },
+      "mask_2": {
+        "name": "遮罩2"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型"
+      },
+      "1": {
+        "name": "正面条件"
+      },
+      "2": {
+        "name": "负面条件"
+      },
+      "3": {
+        "name": "潜变量"
+      },
+      "4": {
+        "name": "裁剪帧数"
+      }
+    }
+  },
+  "XB_WanInfiniteTalkToVideo_Single": {
+    "display_name": "XB-BOX - 🎵 语音转视频分块（单人）",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "model_patch": {
+        "name": "模型补丁"
+      },
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "audio_encoder_output_1": {
+        "name": "音频输入1"
+      },
+      "motion_frame_count": {
+        "name": "运动帧数"
+      },
+      "audio_scale": {
+        "name": "音频缩放"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块大小"
+      },
+      "clip_vision_output": {
+        "name": "CLIP视觉输出"
+      },
+      "start_image": {
+        "name": "起始图像"
+      },
+      "previous_frames": {
+        "name": "前置帧"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型"
+      },
+      "1": {
+        "name": "正面条件"
+      },
+      "2": {
+        "name": "负面条件"
+      },
+      "3": {
+        "name": "潜变量"
+      },
+      "4": {
+        "name": "裁剪帧数"
+      }
+    }
+  },
+  "XB_WanInfiniteTalkToVideo_Dual": {
+    "display_name": "XB-BOX - 🎵 语音转视频分块（双人）",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "model_patch": {
+        "name": "模型补丁"
+      },
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "audio_encoder_output_1": {
+        "name": "音频输入1"
+      },
+      "audio_encoder_output_2": {
+        "name": "音频输入2"
+      },
+      "mask_1": {
+        "name": "遮罩1"
+      },
+      "mask_2": {
+        "name": "遮罩2"
+      },
+      "motion_frame_count": {
+        "name": "运动帧数"
+      },
+      "audio_scale": {
+        "name": "音频缩放"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块大小"
+      },
+      "clip_vision_output": {
+        "name": "CLIP视觉输出"
+      },
+      "start_image": {
+        "name": "起始图像"
+      },
+      "previous_frames": {
+        "name": "前置帧"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型"
+      },
+      "1": {
+        "name": "正面条件"
+      },
+      "2": {
+        "name": "负面条件"
+      },
+      "3": {
+        "name": "潜变量"
+      },
+      "4": {
+        "name": "裁剪帧数"
+      }
+    }
+  },
+  "XB_WanFunControlToVideo": {
+    "display_name": "XB-BOX - 🎮 控制视频转视频分块(Wan2.1)",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE解码器"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块大小"
+      },
+      "clip_vision_output": {
+        "name": "视觉特征输出"
+      },
+      "start_image": {
+        "name": "起始图像"
+      },
+      "control_video": {
+        "name": "控制视频"
+      }
+    }
+  },
+  "XB_Wan22FunControlToVideo": {
+    "display_name": "XB-BOX - 🎮 控制视频转视频分块(Wan2.2)",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE解码器"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块大小"
+      },
+      "ref_image": {
+        "name": "参考图像"
+      },
+      "control_video": {
+        "name": "控制视频"
+      }
+    }
+  },
+  "XB_WanCompileSettings": {
+    "display_name": "XB-BOX - ⚡ Wan 编译设置",
+    "inputs": {
+      "backend": {
+        "name": "编译后端"
+      },
+      "fullgraph": {
+        "name": "全图编译"
+      },
+      "mode": {
+        "name": "编译模式"
+      },
+      "dynamic": {
+        "name": "动态形状"
+      },
+      "dynamo_cache_size_limit": {
+        "name": "缓存大小上限"
+      },
+      "compile_transformer_blocks_only": {
+        "name": "仅编译 Transformer 块"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "编译参数"
+      }
+    }
+  },
+  "XB_WanAnimateToVideo": {
+    "display_name": "XB-BOX - 🎬 Wan 动画转视频",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "continue_motion_max_frames": {
+        "name": "继续运动最大帧数"
+      },
+      "video_frame_offset": {
+        "name": "视频帧偏移"
+      },
+      "clip_vision_output": {
+        "name": "CLIP视觉输出"
+      },
+      "reference_image": {
+        "name": "参考图像"
+      },
+      "face_video": {
+        "name": "面部视频"
+      },
+      "pose_video": {
+        "name": "姿态视频"
+      },
+      "background_video": {
+        "name": "背景视频"
+      },
+      "character_mask": {
+        "name": "角色遮罩"
+      },
+      "continue_motion": {
+        "name": "继续运动"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块大小"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      },
+      "3": {
+        "name": "裁剪潜变量"
+      },
+      "4": {
+        "name": "裁剪图像"
+      },
+      "5": {
+        "name": "视频帧偏移"
+      }
+    }
+  },
+  "XB_WanAnimate_ParamBus": {
+    "display_name": "XB-BOX - 🎬 Animate 动作迁移总线",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "clip": {
+        "name": "CLIP模型"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "negative_prompt": {
+        "name": "负面提示词"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "total_frames": {
+        "name": "总帧数"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "vae_encode_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "vae_decode_tile_size": {
+        "name": "VAE解码分块"
+      },
+      "spatial_overlap": {
+        "name": "空间重叠"
+      },
+      "temporal_chunk_size": {
+        "name": "时间分块"
+      },
+      "temporal_overlap": {
+        "name": "时间重叠"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器名称"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "concat_mode": {
+        "name": "视频拼接模式"
+      },
+      "cleanup": {
+        "name": "显存清理"
+      },
+      "clip_vision": {
+        "name": "CLIP视觉模型"
+      },
+      "global_ref_image": {
+        "name": "全局参考图"
+      },
+      "pose_video": {
+        "name": "源姿态长视频"
+      },
+      "face_video": {
+        "name": "源面部长视频"
+      },
+      "background_video": {
+        "name": "源背景长视频"
+      },
+      "character_mask": {
+        "name": "角色遮罩"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_ANIMATE_BUS"
+      }
+    }
+  },
+  "XB_WanAnimate_RelayNode": {
+    "display_name": "XB-BOX - 🏃‍♀️ Animate 无限接力点",
+    "inputs": {
+      "wan_animate_bus": {
+        "name": "WAN动画总线"
+      },
+      "segment_length": {
+        "name": "单次生成帧数"
+      },
+      "positive_prompt": {
+        "name": "动作提示词"
+      },
+      "use_local_ref_image": {
+        "name": "参考图来源",
+        "tooltip": "继承总线参考图，或使用本节点独立上传的参考图"
+      },
+      "ref_image_file": {
+        "name": "参考图"
+      },
+      "prev_video": {
+        "name": "前段视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_ANIMATE_BUS"
+      },
+      "1": {
+        "name": "累加视频流"
+      }
+    }
+  },
+  "XB_HumanSegmentation": {
+    "display_name": "XB-BOX - ✂️ 人物分割 (DirectML/ROCm)",
+    "inputs": {
+      "seg_model": {
+        "name": "分割模型"
+      },
+      "image": {
+        "name": "图像"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "人物蒙版"
+      },
+      "1": {
+        "name": "人物抠图"
+      }
+    }
+  },
+  "XB_HumanSegModelLoader": {
+    "display_name": "XB-BOX - 📥 人物分割模型加载",
+    "inputs": {
+      "model": {
+        "name": "ONNX模型"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "分割模型"
+      }
+    }
+  },
+  "XB_AudioSlicer": {
+    "display_name": "XB-BOX - 🎵 音频切片（基础）",
+    "inputs": {
+      "audio": {
+        "name": "音频文件"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "start_time": {
+        "name": "开始时间"
+      },
+      "end_time": {
+        "name": "结束时间"
+      },
+      "duration_display": {
+        "name": "输出帧数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "帧数"
+      },
+      "2": {
+        "name": "帧率"
+      }
+    }
+  },
+  "XB_AudioSlicerV1": {
+    "display_name": "XB-BOX - 🎵 音频切片V1（单人）",
+    "inputs": {
+      "audio": {
+        "name": "音频文件"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "start_time": {
+        "name": "开始时间"
+      },
+      "end_time": {
+        "name": "结束时间"
+      },
+      "duration_display": {
+        "name": "输出帧数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "帧数"
+      },
+      "2": {
+        "name": "帧率"
+      }
+    }
+  },
+  "XB_AudioSlicerV2": {
+    "display_name": "XB-BOX - 🎵 音频切片V2（双人）",
+    "inputs": {
+      "audio1": {
+        "name": "音频文件1"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "start1": {
+        "name": "开始时间1"
+      },
+      "end1": {
+        "name": "结束时间1"
+      },
+      "audio2": {
+        "name": "音频文件2"
+      },
+      "start2": {
+        "name": "开始时间2"
+      },
+      "end2": {
+        "name": "结束时间2"
+      },
+      "gap_frames": {
+        "name": "间隔帧数"
+      },
+      "total_display": {
+        "name": "合并帧数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "合并音频"
+      },
+      "1": {
+        "name": "合并帧数"
+      },
+      "2": {
+        "name": "帧率"
+      },
+      "3": {
+        "name": "音频1"
+      },
+      "4": {
+        "name": "帧数1"
+      },
+      "5": {
+        "name": "音频2"
+      },
+      "6": {
+        "name": "帧数2"
+      }
+    }
+  },
+  "XB_AudioSlicerV3": {
+    "display_name": "XB-BOX - 🎵 音频切片V3（高级）",
+    "inputs": {
+      "audio1": {
+        "name": "音频文件1"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "start1": {
+        "name": "开始时间1"
+      },
+      "end1": {
+        "name": "结束时间1"
+      },
+      "mute_count1": {
+        "name": "音频1消音数量"
+      },
+      "mutes1_data": {
+        "name": "消音数据1"
+      },
+      "audio2": {
+        "name": "音频文件2"
+      },
+      "start2": {
+        "name": "开始时间2"
+      },
+      "end2": {
+        "name": "结束时间2"
+      },
+      "mute_count2": {
+        "name": "音频2消音数量"
+      },
+      "mutes2_data": {
+        "name": "消音数据2"
+      },
+      "merge_mode": {
+        "name": "合并模式"
+      },
+      "total_display": {
+        "name": "合并帧数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "合并音频"
+      },
+      "1": {
+        "name": "合并帧数"
+      },
+      "2": {
+        "name": "帧率"
+      },
+      "3": {
+        "name": "音频1"
+      },
+      "4": {
+        "name": "帧数1"
+      },
+      "5": {
+        "name": "音频2"
+      },
+      "6": {
+        "name": "帧数2"
+      }
+    }
+  },
+  "XB_DigitalHumanParams_Single": {
+    "display_name": "XB-BOX - 🤖 数字人参数调节（单人）",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "画幅比例"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "fps": {
+        "name": "帧率（整数）"
+      },
+      "fps_float": {
+        "name": "帧率（浮点）"
+      },
+      "audio": {
+        "name": "音频文件"
+      },
+      "start_time": {
+        "name": "开始时间"
+      },
+      "end_time": {
+        "name": "结束时间"
+      },
+      "duration_display": {
+        "name": "输出总帧数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "宽度"
+      },
+      "1": {
+        "name": "高度"
+      },
+      "2": {
+        "name": "总帧数"
+      },
+      "3": {
+        "name": "帧率（整数）"
+      },
+      "4": {
+        "name": "帧率（浮点）"
+      },
+      "5": {
+        "name": "音频"
+      }
+    }
+  },
+  "XB_DigitalHumanParams_Dual": {
+    "display_name": "XB-BOX - 🤖 数字人参数调节（双人）",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "画幅比例"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "fps": {
+        "name": "帧率（整数）"
+      },
+      "fps_float": {
+        "name": "帧率（浮点）"
+      },
+      "audio1": {
+        "name": "音频文件1"
+      },
+      "start1": {
+        "name": "音频1开始时间"
+      },
+      "end1": {
+        "name": "音频1结束时间"
+      },
+      "mute_count1": {
+        "name": "音频1消音数量"
+      },
+      "mutes1_data": {
+        "name": "消音数据1"
+      },
+      "audio2": {
+        "name": "音频文件2"
+      },
+      "start2": {
+        "name": "音频2开始时间"
+      },
+      "end2": {
+        "name": "音频2结束时间"
+      },
+      "mute_count2": {
+        "name": "音频2消音数量"
+      },
+      "mutes2_data": {
+        "name": "消音数据2"
+      },
+      "merge_mode": {
+        "name": "合并模式"
+      },
+      "total_display": {
+        "name": "合并总帧数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "宽度"
+      },
+      "1": {
+        "name": "高度"
+      },
+      "2": {
+        "name": "总帧数"
+      },
+      "3": {
+        "name": "帧率（整数）"
+      },
+      "4": {
+        "name": "帧率（浮点）"
+      },
+      "5": {
+        "name": "音频1"
+      },
+      "6": {
+        "name": "音频2"
+      },
+      "7": {
+        "name": "合并音频"
+      }
+    }
+  },
+  "XB_WanInfiniteTalk_ParamBus": {
+    "display_name": "XB-BOX - 🎵 InfiniteTalk 无限对口型总线（单人）",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "model_patch": {
+        "name": "模型补丁"
+      },
+      "clip": {
+        "name": "CLIP模型"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "audio_encoder": {
+        "name": "音频编码器"
+      },
+      "start_image": {
+        "name": "起始参考图"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      },
+      "negative_prompt": {
+        "name": "负面提示词"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "total_frames": {
+        "name": "总帧数"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "vae_encode_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "vae_decode_tile_size": {
+        "name": "VAE解码分块"
+      },
+      "spatial_overlap": {
+        "name": "空间重叠"
+      },
+      "temporal_chunk_size": {
+        "name": "时间分块"
+      },
+      "temporal_overlap": {
+        "name": "时间重叠"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器名称"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "audio_scale": {
+        "name": "音频强度"
+      },
+      "concat_mode": {
+        "name": "视频拼接模式"
+      },
+      "cleanup": {
+        "name": "显存清理"
+      },
+      "clip_vision": {
+        "name": "CLIP视觉"
+      },
+      "audio": {
+        "name": "长音频输入"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_INFINITETALK_BUS"
+      }
+    }
+  },
+  "XB_WanInfiniteTalk_RelayNode": {
+    "display_name": "XB-BOX - 🏃 InfiniteTalk 无限对口型接力点",
+    "inputs": {
+      "wan_infinitetalk_bus": {
+        "name": "WAN_INFINITETALK_BUS"
+      },
+      "positive_prompt": {
+        "name": "正面提示词"
+      },
+      "segment_length": {
+        "name": "单次生成帧数"
+      },
+      "prev_video": {
+        "name": "前置累加视频"
+      },
+      "prev_audio": {
+        "name": "前置累加音频"
+      },
+      "audio": {
+        "name": "音频输入"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_INFINITETALK_BUS"
+      },
+      "1": {
+        "name": "累加视频流"
+      },
+      "2": {
+        "name": "累加音频流"
+      }
+    }
+  },
+  "XB_WanVaceToVideo": {
+    "display_name": "XB-BOX - 🎬 Wan VACE视频转视频分块",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "strength": {
+        "name": "强度"
+      },
+      "vae_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "control_video": {
+        "name": "控制视频"
+      },
+      "control_masks": {
+        "name": "控制遮罩"
+      },
+      "reference_image": {
+        "name": "参考图像"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      },
+      "3": {
+        "name": "裁剪潜变量"
+      }
+    }
+  },
+  "XB_WanFunInpaintToVideo": {
+    "display_name": "XB-BOX - 🎬 Wan 修补转视频分块",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "clip_vision_output": {
+        "name": "CLIP视觉输出"
+      },
+      "start_image": {
+        "name": "首帧图"
+      },
+      "end_image": {
+        "name": "尾帧图"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_WanCameraImageToVideo": {
+    "display_name": "XB-BOX - 🎬 Wan 相机控制转视频分块",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "start_image": {
+        "name": "首帧图"
+      },
+      "clip_vision_output": {
+        "name": "CLIP视觉输出"
+      },
+      "camera_conditions": {
+        "name": "相机条件"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_WanPhantomSubjectToVideo": {
+    "display_name": "XB-BOX - 🎬 Wan 幻影主体转视频分块",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "images": {
+        "name": "图像"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件（文本）"
+      },
+      "2": {
+        "name": "负面条件（图像文本）"
+      },
+      "3": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_WanHuMoImageToVideo": {
+    "display_name": "XB-BOX - 🎬 Wan 人物动作转视频分块",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "audio_encoder_output": {
+        "name": "音频编码输出"
+      },
+      "ref_image": {
+        "name": "参考图像"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_Wan22ImageToVideoLatent": {
+    "display_name": "XB-BOX - 🎬 Wan2.2 潜变量转视频分块",
+    "inputs": {
+      "vae": {
+        "name": "VAE模型"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "start_image": {
+        "name": "首帧图"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_WanSoundImageToVideoExtend": {
+    "display_name": "XB-BOX - 🎬 Wan 音频扩展转视频分块",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "video_latent": {
+        "name": "视频潜变量"
+      },
+      "vae_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "audio_encoder_output": {
+        "name": "音频编码输出"
+      },
+      "ref_image": {
+        "name": "参考图像"
+      },
+      "control_video": {
+        "name": "控制视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_WanSCAILToVideo": {
+    "display_name": "XB-BOX - 🎬 Wan SCAIL姿态转视频分块",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "pose_strength": {
+        "name": "姿态强度"
+      },
+      "pose_start": {
+        "name": "姿态起始"
+      },
+      "pose_end": {
+        "name": "姿态结束"
+      },
+      "vae_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "clip_vision_output": {
+        "name": "CLIP视觉输出"
+      },
+      "reference_image": {
+        "name": "参考图像"
+      },
+      "pose_video": {
+        "name": "姿态视频"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_WanSCAILToVideoPro": {
+    "display_name": "XB-BOX - 🎬 Wan SCAIL-2姿态转视频分块 Pro",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "pose_strength": {
+        "name": "姿态强度"
+      },
+      "pose_start": {
+        "name": "姿态起始"
+      },
+      "pose_end": {
+        "name": "姿态结束"
+      },
+      "replacement_mode": {
+        "name": "替换模式"
+      },
+      "video_frame_offset": {
+        "name": "视频帧偏移"
+      },
+      "vae_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "pose_video": {
+        "name": "姿态视频"
+      },
+      "pose_video_mask": {
+        "name": "姿态遮罩视频"
+      },
+      "reference_image": {
+        "name": "参考图像"
+      },
+      "reference_image_mask": {
+        "name": "参考遮罩图像"
+      },
+      "clip_vision_output": {
+        "name": "CLIP视觉输出"
+      },
+      "previous_frames": {
+        "name": "上一段帧"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      },
+      "3": {
+        "name": "视频帧偏移"
+      }
+    }
+  },
+  "XB_WanDancerVideo": {
+    "display_name": "XB-BOX - 💃 Wan Dancer 音视频生成 (VAE分块)",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块大小"
+      },
+      "clip_vision_output": {
+        "name": "CLIP视觉输出"
+      },
+      "clip_vision_output_ref": {
+        "name": "CLIP视觉参考输出"
+      },
+      "start_image": {
+        "name": "起始图像"
+      },
+      "mask": {
+        "name": "遮罩"
+      },
+      "audio_encoder_output": {
+        "name": "音频编码器输出"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_WanDanceSwitcher": {
+    "display_name": "XB-BOX - 🎭 Wan 舞蹈切换器",
+    "inputs": {
+      "dance_style": {
+        "name": "舞蹈类型"
+      },
+      "motion_amplitude": {
+        "name": "动作幅度"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "舞蹈风格提示词"
+      },
+      "1": {
+        "name": "整体描述提示词"
+      }
+    }
+  },
+  "XB_WanDancerCombo": {
+    "display_name": "XB-BOX - 💃 Wan Dancer 综合输入",
+    "inputs": {
+      "audio": {
+        "name": "音频文件"
+      },
+      "start_time": {
+        "name": "开始时间"
+      },
+      "end_time": {
+        "name": "结束时间"
+      },
+      "duration_display": {
+        "name": "时长显示"
+      },
+      "video_frames": {
+        "name": "视频帧数"
+      },
+      "audio_inject_scale": {
+        "name": "音频注入比例"
+      },
+      "dance_style": {
+        "name": "舞蹈类型"
+      },
+      "motion_amplitude": {
+        "name": "动作幅度"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "整体描述提示词"
+      },
+      "2": {
+        "name": "舞蹈风格提示词"
+      }
+    }
+  },
+  "XB_WanSCAIL_ParamBus": {
+    "display_name": "XB-BOX - 🤖 SCAIL 无限时长总线",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "clip": {
+        "name": "CLIP模型"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "clip_vision": {
+        "name": "CLIP视觉模型"
+      },
+      "negative_prompt": {
+        "name": "负面提示词"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "total_frames": {
+        "name": "总帧数"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "pose_strength": {
+        "name": "姿态强度"
+      },
+      "pose_start": {
+        "name": "姿态起始"
+      },
+      "pose_end": {
+        "name": "姿态结束"
+      },
+      "replacement_mode": {
+        "name": "替换模式"
+      },
+      "concat_mode": {
+        "name": "视频拼接模式"
+      },
+      "vae_encode_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "vae_decode_tile_size": {
+        "name": "VAE解码分块"
+      },
+      "spatial_overlap": {
+        "name": "空间重叠"
+      },
+      "temporal_chunk_size": {
+        "name": "时间分块"
+      },
+      "temporal_overlap": {
+        "name": "时间重叠"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器名称"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "cleanup": {
+        "name": "显存清理"
+      },
+      "global_ref_image": {
+        "name": "全局参考图"
+      },
+      "reference_image_mask": {
+        "name": "参考图遮罩"
+      },
+      "pose_video": {
+        "name": "源姿态长视频"
+      },
+      "pose_video_mask": {
+        "name": "姿态遮罩视频"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_SCAIL_BUS"
+      }
+    }
+  },
+  "XB_WanSCAIL_RelayNode": {
+    "display_name": "XB-BOX - 🏃 SCAIL 无限接力点",
+    "inputs": {
+      "wan_scail_bus": {
+        "name": "SCAIL总线"
+      },
+      "segment_length": {
+        "name": "单次生成帧数"
+      },
+      "relay_count": {
+        "name": "接力数量"
+      },
+      "positive_prompt": {
+        "name": "动作提示词"
+      },
+      "use_local_ref_image": {
+        "name": "参考图来源",
+        "tooltip": "继承总线参考图，或使用本节点独立上传的参考图"
+      },
+      "ref_image_file": {
+        "name": "参考图"
+      },
+      "previous_frame_count": {
+        "name": "接力重叠帧数"
+      },
+      "prev_video": {
+        "name": "前段视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_SCAIL_BUS"
+      },
+      "1": {
+        "name": "累加视频流"
+      }
+    }
+  },
+  "XB_SaveVideo": {
+    "display_name": "XB-BOX - 🎬 保存视频",
+    "inputs": {
+      "images": {
+        "name": "图片"
+      },
+      "filename_prefix": {
+        "name": "文件名前缀"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "bit_depth": {
+        "name": "位深"
+      },
+      "color_space": {
+        "name": "色彩空间"
+      },
+      "format": {
+        "name": "格式"
+      },
+      "autoplay": {
+        "name": "自动播放"
+      },
+      "audio": {
+        "name": "音频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "视频"
+      }
+    }
+  },
+  "XB_LoadVideo": {
+    "display_name": "XB-BOX - 🎬 加载视频",
+    "inputs": {
+      "file": {
+        "name": "视频文件"
+      },
+      "force_rate": {
+        "name": "强制帧率"
+      },
+      "custom_width": {
+        "name": "输出宽度"
+      },
+      "custom_height": {
+        "name": "输出高度"
+      },
+      "frame_load_cap": {
+        "name": "帧数上限"
+      },
+      "skip_first_frames": {
+        "name": "跳过帧数"
+      },
+      "select_every_nth": {
+        "name": "间隔取帧"
+      },
+      "autoplay": {
+        "name": "自动播放"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      },
+      "1": {
+        "name": "音频"
+      },
+      "2": {
+        "name": "帧率"
+      },
+      "3": {
+        "name": "位深"
+      },
+      "4": {
+        "name": "色彩空间"
+      }
+    }
+  },
+  "XB_BatchVideoSlice": {
+    "display_name": "XB-BOX - 🎬 视频批量切片",
+    "description": "参考官方 Trim Video 的批量版：把长视频（或图像帧）按起始时间、每段时长、段落数量切片，以列表逐段输出给下游批量处理，避免一次性处理整段导致 OOM。输入支持 VIDEO / IMAGE，接 VIDEO 时按段流式解码（只解当前段，不再整片读入），并额外输出图像/音频/帧率列表，下游无需再解一次码；输出每段既是 IMAGE 也是 VIDEO。",
+    "inputs": {
+      "video": {
+        "name": "视频"
+      },
+      "start_time": {
+        "name": "开始时间"
+      },
+      "duration": {
+        "name": "每段时长"
+      },
+      "count": {
+        "name": "段落数量"
+      },
+      "fps": {
+        "name": "输入帧率"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "批量视频"
+      },
+      "1": {
+        "name": "图像列表"
+      },
+      "2": {
+        "name": "音频列表"
+      },
+      "3": {
+        "name": "帧率列表"
+      }
+    }
+  },
+  "XB_BatchSaveVideo": {
+    "display_name": "XB-BOX - 🎬 视频批量保存",
+    "description": "参考官方 Create Video / Save Video 的批量版：逐段 解码→组帧→编码→写盘→释放，峰值内存只占 1 段，专治长视频批量放大的 OOM。接 vae + 潜变量列表 + 低清参考帧时自动做 VSR/VAE 解码；只接图像/视频列表时直接编码存盘。",
+    "inputs": {
+      "samples": {
+        "name": "潜空间"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "images": {
+        "name": "图像"
+      },
+      "audio": {
+        "name": "音频"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "filename_prefix": {
+        "name": "文件名前缀"
+      },
+      "detail": {
+        "name": "细节强度"
+      },
+      "bit_depth": {
+        "name": "位深"
+      },
+      "color_space": {
+        "name": "色彩空间"
+      },
+      "chroma_subsampling": {
+        "name": "色度子采样"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "已保存文件"
+      },
+      "1": {
+        "name": "批量视频"
+      }
+    }
+  },
+  "XB_BatchVideoMerge": {
+    "display_name": "XB-BOX - 🎬 视频批量拼接",
+    "description": "接「🎬 视频批量保存」的批量视频输出：把所有分段无损拼接成一个完整视频（stream copy，不重新解码/编码），可选择性删除分段文件，并预览每段与合成结果。",
+    "inputs": {
+      "videos": {
+        "name": "批量视频"
+      },
+      "merge": {
+        "name": "拼接保存"
+      },
+      "keep_segments": {
+        "name": "保留分段"
+      },
+      "filename_prefix": {
+        "name": "文件名前缀"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "完整视频"
+      },
+      "1": {
+        "name": "已保存文件"
+      }
+    }
+  },
+  "XB_TripleLoraLoaderModelOnly": {
+    "display_name": "XB-BOX - 🔗 三连 LoRA 加载（仅模型）",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "lora_01": {
+        "name": "LoRA 1"
+      },
+      "strength_01": {
+        "name": "强度 1"
+      },
+      "lora_02": {
+        "name": "LoRA 2"
+      },
+      "strength_02": {
+        "name": "强度 2"
+      },
+      "lora_03": {
+        "name": "LoRA 3"
+      },
+      "strength_03": {
+        "name": "强度 3"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "MODEL"
+      }
+    }
+  },
+  "XB_TripleLoraLoader": {
+    "display_name": "XB-BOX - 🔗 三连 LoRA 加载",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "clip": {
+        "name": "CLIP"
+      },
+      "lora_01": {
+        "name": "LoRA 1"
+      },
+      "strength_01": {
+        "name": "强度 1"
+      },
+      "lora_02": {
+        "name": "LoRA 2"
+      },
+      "strength_02": {
+        "name": "强度 2"
+      },
+      "lora_03": {
+        "name": "LoRA 3"
+      },
+      "strength_03": {
+        "name": "强度 3"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "MODEL"
+      },
+      "1": {
+        "name": "CLIP"
+      }
+    }
+  },
+  "XB_CLIPTextEdit": {
+    "display_name": "XB-BOX - 📝 CLIP 文本编辑",
+    "inputs": {
+      "clip": {
+        "name": "CLIP模型"
+      },
+      "text": {
+        "name": "提示词"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正向条件"
+      },
+      "1": {
+        "name": "零化后负面条件"
+      }
+    }
+  },
+  "XB_StringMerge": {
+    "display_name": "XB-BOX - 📝 字符串合并",
+    "inputs": {
+      "inputcount": {
+        "name": "输入数量"
+      },
+      "string_1": {
+        "name": "字符串 1"
+      },
+      "delimiter": {
+        "name": "分隔符"
+      },
+      "return_list": {
+        "name": "输出为列表"
+      },
+      "newline_per_segment": {
+        "name": "每段换行"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "字符串"
+      }
+    }
+  },
+  "XB_PromptLine": {
+    "display_name": "XB-BOX - 📝 提示词多行",
+    "description": "参考 Easy-Use 提示词行：多行文本按行切成列表输出（每行一项），可设起始行、最大行数与去除空行；「字符串」为 STRING 列表，「COMBO」为任意类型列表，可把下拉选项逐项喂给下游节点。",
+    "inputs": {
+      "prompt": {
+        "name": "提示词"
+      },
+      "start_index": {
+        "name": "起始行"
+      },
+      "max_rows": {
+        "name": "最大行数"
+      },
+      "remove_empty_lines": {
+        "name": "去除空行"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "字符串"
+      },
+      "1": {
+        "name": "COMBO"
+      }
+    }
+  },
+  "XB_MSR": {
+    "display_name": "XB-BOX - 🎞️ MSR 多图合成帧序列",
+    "inputs": {
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "frame_count": {
+        "name": "帧数"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      },
+      "img_1": {
+        "name": "图片 1"
+      },
+      "img_2": {
+        "name": "图片 2"
+      },
+      "img_3": {
+        "name": "图片 3"
+      },
+      "img_4": {
+        "name": "图片 4"
+      },
+      "background": {
+        "name": "背景图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "帧序列"
+      }
+    }
+  },
+  "XB_Wan_InfiniteRelayNode_New": {
+    "display_name": "XB-BOX - 🆕 无限长接力点 (New)",
+    "inputs": {
+      "wan_bus": {
+        "name": "WAN动态总线"
+      },
+      "start_image": {
+        "name": "起始图片"
+      },
+      "positive_prompt": {
+        "name": "段落提示词"
+      },
+      "trim_head_frames": {
+        "name": "接力重叠帧数"
+      },
+      "total_frames_display": {
+        "name": "总计生成帧数"
+      },
+      "relay_count": {
+        "name": "接力数量"
+      },
+      "prev_video": {
+        "name": "前段视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_BUS"
+      },
+      "1": {
+        "name": "当前尾图"
+      },
+      "2": {
+        "name": "累加视频流"
+      }
+    }
+  },
+  "XB_WanAnimate_RelayNode_New": {
+    "display_name": "XB-BOX - 🆕 Animate 无限接力点 (New)",
+    "inputs": {
+      "wan_animate_bus": {
+        "name": "WAN动画总线"
+      },
+      "segment_length": {
+        "name": "单次生成帧数"
+      },
+      "positive_prompt": {
+        "name": "动作提示词"
+      },
+      "use_local_ref_image": {
+        "name": "独立参考图输入"
+      },
+      "ref_image_file": {
+        "name": "参考图"
+      },
+      "continue_motion_max_frames": {
+        "name": "接力重叠帧数"
+      },
+      "total_frames_display": {
+        "name": "总计生成帧数"
+      },
+      "relay_count": {
+        "name": "接力数量"
+      },
+      "prev_video": {
+        "name": "前段视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_ANIMATE_BUS"
+      },
+      "1": {
+        "name": "累加视频流"
+      }
+    }
+  },
+  "XB_WanInfiniteTalk_RelayNode_New": {
+    "display_name": "XB-BOX - 🆕 InfiniteTalk 无限接力点 (New)",
+    "inputs": {
+      "wan_infinitetalk_bus": {
+        "name": "WAN_INFINITETALK_BUS"
+      },
+      "positive_prompt": {
+        "name": "正面提示词"
+      },
+      "segment_length": {
+        "name": "单次生成帧数"
+      },
+      "motion_frame_count": {
+        "name": "接力重叠帧数"
+      },
+      "total_frames_display": {
+        "name": "总计生成帧数"
+      },
+      "relay_count": {
+        "name": "接力数量"
+      },
+      "prev_video": {
+        "name": "前置累加视频"
+      },
+      "prev_audio": {
+        "name": "前置累加音频"
+      },
+      "audio": {
+        "name": "音频输入"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_INFINITETALK_BUS"
+      },
+      "1": {
+        "name": "累加视频流"
+      },
+      "2": {
+        "name": "累加音频流"
+      }
+    }
+  },
+  "XB_WanSCAIL_ParamBus_New": {
+    "display_name": "XB-BOX - 🆕 SCAIL 总线 (New)",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "clip": {
+        "name": "CLIP模型"
+      },
+      "vae": {
+        "name": "VAE模型"
+      },
+      "clip_vision": {
+        "name": "CLIP视觉模型"
+      },
+      "negative_prompt": {
+        "name": "负面提示词"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "total_frames": {
+        "name": "总帧数"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "pose_strength": {
+        "name": "姿态强度"
+      },
+      "pose_start": {
+        "name": "姿态起始"
+      },
+      "pose_end": {
+        "name": "姿态结束"
+      },
+      "replacement_mode": {
+        "name": "替换模式"
+      },
+      "previous_frame_count": {
+        "name": "接力重叠帧数"
+      },
+      "concat_mode": {
+        "name": "视频拼接模式"
+      },
+      "vae_encode_tile_size": {
+        "name": "VAE编码分块"
+      },
+      "vae_decode_tile_size": {
+        "name": "VAE解码分块"
+      },
+      "spatial_overlap": {
+        "name": "空间重叠"
+      },
+      "temporal_chunk_size": {
+        "name": "时间分块"
+      },
+      "temporal_overlap": {
+        "name": "时间重叠"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器名称"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "cleanup": {
+        "name": "显存清理"
+      },
+      "global_ref_image": {
+        "name": "全局参考图"
+      },
+      "reference_image_mask": {
+        "name": "参考图遮罩"
+      },
+      "pose_video": {
+        "name": "源姿态长视频"
+      },
+      "pose_video_mask": {
+        "name": "姿态遮罩视频"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "crop_mode": {
+        "name": "裁剪模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_SCAIL_BUS"
+      }
+    }
+  },
+  "XB_WanSCAIL_RelayNode_New": {
+    "display_name": "XB-BOX - 🆕 SCAIL 无限接力点 (New)",
+    "inputs": {
+      "wan_scail_bus": {
+        "name": "SCAIL总线"
+      },
+      "segment_length": {
+        "name": "单次生成帧数"
+      },
+      "positive_prompt": {
+        "name": "动作提示词"
+      },
+      "previous_frame_count": {
+        "name": "接力重叠帧数"
+      },
+      "total_frames_display": {
+        "name": "总计生成帧数"
+      },
+      "relay_count": {
+        "name": "接力数量"
+      },
+      "prev_video": {
+        "name": "前段视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_SCAIL_BUS"
+      },
+      "1": {
+        "name": "累加视频流"
+      }
+    }
+  },
+  "XB_ComicPromptParser": {
+    "display_name": "XB-BOX - 📝 漫画提示词智能解析",
+    "inputs": {
+      "raw_prompt": {
+        "name": "原始剧本"
+      },
+      "base_bubble_desc": {
+        "name": "气泡基础描述"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "清洗后提示词"
+      },
+      "1": {
+        "name": "台词"
+      }
+    }
+  },
+  "XB_ComicTextRenderer": {
+    "display_name": "XB-BOX - 💬 漫画文字渲染 (精确坐标)",
+    "inputs": {
+      "image": {
+        "name": "图像"
+      },
+      "text": {
+        "name": "台词文字"
+      },
+      "font_name": {
+        "name": "字体"
+      },
+      "font_size": {
+        "name": "字体大小"
+      },
+      "x": {
+        "name": "X 坐标"
+      },
+      "y": {
+        "name": "Y 坐标"
+      },
+      "max_width": {
+        "name": "最大宽度"
+      },
+      "alignment": {
+        "name": "对齐方式"
+      },
+      "text_color": {
+        "name": "文字颜色"
+      },
+      "outline_width": {
+        "name": "描边宽度"
+      },
+      "outline_color": {
+        "name": "描边颜色"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      }
+    }
+  },
+  "XB_AutoBubbleTextRenderer": {
+    "display_name": "XB-BOX - 🤖 漫画文字渲染 (全自动视觉锚定)",
+    "inputs": {
+      "image": {
+        "name": "图像"
+      },
+      "text": {
+        "name": "台词文本"
+      },
+      "font_name": {
+        "name": "字体"
+      },
+      "font_size": {
+        "name": "字体大小"
+      },
+      "text_color": {
+        "name": "文字颜色"
+      },
+      "bubble_margin": {
+        "name": "气泡内边距"
+      },
+      "auto_clear_bubble": {
+        "name": "数字涂改液"
+      },
+      "white_threshold": {
+        "name": "白色检测阈值"
+      },
+      "min_bubble_area": {
+        "name": "最小气泡面积"
+      },
+      "sort_mode": {
+        "name": "排序模式"
+      },
+      "invert_mode": {
+        "name": "暗黑模式适配"
+      },
+      "shape_filter_enabled": {
+        "name": "形状先验过滤"
+      },
+      "min_extent": {
+        "name": "最小填充率"
+      },
+      "max_aspect_ratio": {
+        "name": "最大宽高比"
+      },
+      "erode_iterations": {
+        "name": "边界分离"
+      },
+      "morph_close_size": {
+        "name": "形态学内核"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      },
+      "1": {
+        "name": "检测信息"
+      }
+    }
+  },
+  "XB_KSampler": {
+    "display_name": "XB-BOX - 采样器（原版优化）",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器名称"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "latent_image": {
+        "name": "潜空间"
+      },
+      "denoise": {
+        "name": "降噪"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "潜空间"
+      }
+    }
+  },
+  "XB_KSamplerAdvanced": {
+    "display_name": "XB-BOX - 高级采样器（原版优化）",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "add_noise": {
+        "name": "添加噪波"
+      },
+      "noise_seed": {
+        "name": "随机种"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器名称"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "latent_image": {
+        "name": "潜空间"
+      },
+      "start_at_step": {
+        "name": "开始步数"
+      },
+      "end_at_step": {
+        "name": "结束步数"
+      },
+      "return_with_leftover_noise": {
+        "name": "返回剩余噪波"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "潜空间"
+      }
+    }
+  },
+  "XB_SamplerCustom": {
+    "display_name": "XB-BOX - 自定义采样器（原版优化）",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "add_noise": {
+        "name": "添加噪波"
+      },
+      "noise_seed": {
+        "name": "随机种"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "sampler": {
+        "name": "采样器"
+      },
+      "sigmas": {
+        "name": "Sigmas"
+      },
+      "latent_image": {
+        "name": "潜空间"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "潜空间"
+      },
+      "1": {
+        "name": "降噪潜空间"
+      }
+    }
+  },
+  "XB_SamplerCustomAdvanced": {
+    "display_name": "XB-BOX - 自定义高级采样器（原版优化）",
+    "inputs": {
+      "noise": {
+        "name": "噪声"
+      },
+      "guider": {
+        "name": "引导器"
+      },
+      "sampler": {
+        "name": "采样器"
+      },
+      "sigmas": {
+        "name": "Sigmas"
+      },
+      "latent_image": {
+        "name": "潜空间"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "潜空间"
+      },
+      "1": {
+        "name": "降噪潜空间"
+      }
+    }
+  },
+  "XB_VAEDecode": {
+    "display_name": "XB-BOX - VAE解码（原版优化）",
+    "inputs": {
+      "samples": {
+        "name": "潜空间"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      }
+    }
+  },
+  "XB_VAEDecodeTiled": {
+    "display_name": "XB-BOX - VAE分块解码（原版优化）",
+    "inputs": {
+      "samples": {
+        "name": "潜空间"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "tile_size": {
+        "name": "分块大小"
+      },
+      "overlap": {
+        "name": "重叠"
+      },
+      "temporal_size": {
+        "name": "时间分块"
+      },
+      "temporal_overlap": {
+        "name": "时间重叠"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      }
+    }
+  },
+  "XB_VAEDecodeTiledImage": {
+    "display_name": "XB-BOX - VAE分块解码·图片（原版优化）",
+    "inputs": {
+      "samples": {
+        "name": "潜空间"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "tile_size": {
+        "name": "分块大小"
+      },
+      "overlap": {
+        "name": "重叠"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      }
+    }
+  },
+  "XB_VAEEncode": {
+    "display_name": "XB-BOX - VAE编码（原版优化）",
+    "inputs": {
+      "pixels": {
+        "name": "图像"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "潜空间"
+      }
+    }
+  },
+  "XB_VAEEncodeTiled": {
+    "display_name": "XB-BOX - VAE分块编码（原版优化）",
+    "inputs": {
+      "pixels": {
+        "name": "图像"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "tile_size": {
+        "name": "分块大小"
+      },
+      "overlap": {
+        "name": "重叠"
+      },
+      "temporal_size": {
+        "name": "时间分块"
+      },
+      "temporal_overlap": {
+        "name": "时间重叠"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "潜空间"
+      }
+    }
+  },
+  "XB_VAEEncodeTiledImage": {
+    "display_name": "XB-BOX - VAE分块编码·图片（原版优化）",
+    "inputs": {
+      "pixels": {
+        "name": "图像"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "tile_size": {
+        "name": "分块大小"
+      },
+      "overlap": {
+        "name": "重叠"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "潜空间"
+      }
+    }
+  },
+  "XB_VAEEncodeForInpaint": {
+    "display_name": "XB-BOX - VAE修补编码（原版优化）",
+    "inputs": {
+      "pixels": {
+        "name": "图像"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "mask": {
+        "name": "遮罩"
+      },
+      "grow_mask_by": {
+        "name": "扩展遮罩"
+      },
+      "cleanup": {
+        "name": "执行前清理"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "潜空间"
+      }
+    }
+  },
+  "XB_BerniniConditioning": {
+    "display_name": "XB-BOX - Bernini 条件注入（VAE分块）",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "length": {
+        "name": "长度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "vae_tile_size": {
+        "name": "VAE编码分块大小"
+      },
+      "source_video": {
+        "name": "源视频"
+      },
+      "reference_video": {
+        "name": "参考视频"
+      },
+      "ref_max_size": {
+        "name": "参考图最大尺寸"
+      },
+      "scale_method": {
+        "name": "放大方法"
+      },
+      "reference_image_0": {
+        "name": "参考图0"
+      },
+      "reference_image_1": {
+        "name": "参考图1"
+      },
+      "reference_image_2": {
+        "name": "参考图2"
+      },
+      "reference_image_3": {
+        "name": "参考图3"
+      },
+      "reference_image_4": {
+        "name": "参考图4"
+      },
+      "reference_image_5": {
+        "name": "参考图5"
+      },
+      "reference_image_6": {
+        "name": "参考图6"
+      },
+      "reference_image_7": {
+        "name": "参考图7"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜空间"
+      }
+    }
+  },
+  "XB_WanInfiniteTalk_RelayNode_MultiRef": {
+    "display_name": "XB-BOX - 🆕 InfiniteTalk 无限对口型接力点（多图）",
+    "inputs": {
+      "wan_infinitetalk_bus": {
+        "name": "WAN_INFINITETALK_BUS"
+      },
+      "positive_prompt": {
+        "name": "正面提示词"
+      },
+      "segment_length": {
+        "name": "单次生成帧数"
+      },
+      "use_local_ref_image": {
+        "name": "参考图来源"
+      },
+      "ref_image_file": {
+        "name": "选择参考图"
+      },
+      "motion_frame_count": {
+        "name": "接力重叠帧数"
+      },
+      "relay_count": {
+        "name": "接力数量"
+      },
+      "total_frames_display": {
+        "name": "总计生成帧数"
+      },
+      "prev_video": {
+        "name": "前置累加视频"
+      },
+      "prev_audio": {
+        "name": "前置累加音频"
+      },
+      "audio": {
+        "name": "音频输入"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_INFINITETALK_BUS"
+      },
+      "1": {
+        "name": "累加视频流"
+      },
+      "2": {
+        "name": "累加音频流"
+      }
+    }
+  },
+  "XB_WanInfiniteTalk_RelayNode_AllInOne": {
+    "display_name": "XB-BOX - 🆕 InfiniteTalk 无限对口型接力点（全能）",
+    "inputs": {
+      "wan_infinitetalk_bus": {
+        "name": "WAN_INFINITETALK_BUS"
+      },
+      "positive_prompt": {
+        "name": "正面提示词"
+      },
+      "segment_length": {
+        "name": "单次生成帧数"
+      },
+      "start_image_mode": {
+        "name": "首帧来源模式"
+      },
+      "ref_image_file": {
+        "name": "选择参考图"
+      },
+      "motion_frame_count": {
+        "name": "接力重叠帧数"
+      },
+      "relay_count": {
+        "name": "接力数量"
+      },
+      "total_frames_display": {
+        "name": "总计生成帧数"
+      },
+      "prev_video": {
+        "name": "前置累加视频"
+      },
+      "prev_audio": {
+        "name": "前置累加音频"
+      },
+      "audio": {
+        "name": "音频输入"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "WAN_INFINITETALK_BUS"
+      },
+      "1": {
+        "name": "累加视频流"
+      },
+      "2": {
+        "name": "累加音频流"
+      }
+    }
+  },
+  "XB_CosyVoice3_ModelLoader": {
+    "display_name": "XB-BOX - 🔊 CosyVoice3 模型加载",
+    "inputs": {
+      "model_version": {
+        "name": "模型版本"
+      },
+      "download_source": {
+        "name": "下载源"
+      },
+      "device": {
+        "name": "运行设备"
+      },
+      "force_redownload": {
+        "name": "强制重新下载"
+      },
+      "force_reload": {
+        "name": "强制重新加载"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "CosyVoice 模型"
+      }
+    }
+  },
+  "XB_CosyVoice3_ZeroShot": {
+    "display_name": "XB-BOX - 🎤 CosyVoice3 零样本克隆",
+    "inputs": {
+      "model": {
+        "name": "CosyVoice模型"
+      },
+      "text": {
+        "name": "合成文本"
+      },
+      "reference_audio": {
+        "name": "参考音频"
+      },
+      "speed": {
+        "name": "语速"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "text_frontend": {
+        "name": "文本正则化"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "合成音频"
+      }
+    }
+  },
+  "XB_CosyVoice3_CrossLingual": {
+    "display_name": "XB-BOX - 🌐 CosyVoice3 跨语言合成",
+    "inputs": {
+      "model": {
+        "name": "CosyVoice模型"
+      },
+      "text": {
+        "name": "合成文本"
+      },
+      "reference_audio": {
+        "name": "参考音频"
+      },
+      "speed": {
+        "name": "语速"
+      },
+      "target_language": {
+        "name": "目标语言"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "text_frontend": {
+        "name": "文本正则化"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "合成音频"
+      }
+    }
+  },
+  "XB_CosyVoice3_VoiceConversion": {
+    "display_name": "XB-BOX - 🔄 CosyVoice3 语音转换",
+    "inputs": {
+      "model": {
+        "name": "CosyVoice模型"
+      },
+      "source_audio": {
+        "name": "源音频"
+      },
+      "target_audio": {
+        "name": "目标音色参考"
+      },
+      "speed": {
+        "name": "语速"
+      },
+      "seed": {
+        "name": "随机种"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "转换后音频"
+      }
+    }
+  },
+  "XB_CosyVoice3_AudioCrop": {
+    "display_name": "XB-BOX - ✂️ CosyVoice3 音频裁剪",
+    "inputs": {
+      "audio": {
+        "name": "输入音频"
+      },
+      "start_time": {
+        "name": "开始时间"
+      },
+      "end_time": {
+        "name": "结束时间"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "裁剪后音频"
+      }
+    }
+  },
+  "XB_CosyVoice3_Dialog": {
+    "display_name": "XB-BOX - 💬 CosyVoice3 多人对话",
+    "inputs": {
+      "model": {
+        "name": "CosyVoice模型"
+      },
+      "dialog_text": {
+        "name": "对话文本"
+      },
+      "speaker_A_Audio": {
+        "name": "说话人A参考音频"
+      },
+      "speaker_B_Audio": {
+        "name": "说话人B参考音频"
+      },
+      "speed": {
+        "name": "语速"
+      },
+      "speaker_C_Audio": {
+        "name": "说话人C参考音频"
+      },
+      "speaker_D_Audio": {
+        "name": "说话人D参考音频"
+      },
+      "seed": {
+        "name": "随机种"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "对话音频"
+      },
+      "1": {
+        "name": "说话人A音频"
+      },
+      "2": {
+        "name": "说话人B音频"
+      },
+      "3": {
+        "name": "说话人C音频"
+      },
+      "4": {
+        "name": "说话人D音频"
+      },
+      "5": {
+        "name": "消息"
+      }
+    }
+  },
+  "XB_CosyVoice3_Instruct2": {
+    "display_name": "XB-BOX - 🎭 CosyVoice3 指令控制",
+    "inputs": {
+      "model": {
+        "name": "CosyVoice模型"
+      },
+      "text": {
+        "name": "合成文本"
+      },
+      "instruct_text": {
+        "name": "风格指令"
+      },
+      "reference_audio": {
+        "name": "参考音频"
+      },
+      "speed": {
+        "name": "语速"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "text_frontend": {
+        "name": "文本正则化"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "合成音频"
+      }
+    }
+  },
+  "XB_CosyVoice3_SaveSpeaker": {
+    "display_name": "XB-BOX - 💾 CosyVoice3 保存说话人",
+    "inputs": {
+      "model": {
+        "name": "CosyVoice模型"
+      },
+      "reference_audio": {
+        "name": "参考音频"
+      },
+      "reference_text": {
+        "name": "参考文本"
+      },
+      "speaker_name": {
+        "name": "说话人名称"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "保存路径"
+      }
+    }
+  },
+  "XB_CosyVoice3_SpeakerClone": {
+    "display_name": "XB-BOX - 🗣️ CosyVoice3 说话人克隆",
+    "inputs": {
+      "model": {
+        "name": "CosyVoice模型"
+      },
+      "text": {
+        "name": "合成文本"
+      },
+      "speaker_preset": {
+        "name": "说话人预设"
+      },
+      "speed": {
+        "name": "语速"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "text_frontend": {
+        "name": "文本正则化"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "合成音频"
+      }
+    }
+  },
+  "XB_CosyVoice3_SpeakerInstruct2": {
+    "display_name": "XB-BOX - 🎭 CosyVoice3 说话人指令",
+    "inputs": {
+      "model": {
+        "name": "CosyVoice模型"
+      },
+      "text": {
+        "name": "合成文本"
+      },
+      "instruct_text": {
+        "name": "风格指令"
+      },
+      "speaker_preset": {
+        "name": "说话人预设"
+      },
+      "speed": {
+        "name": "语速"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "text_frontend": {
+        "name": "文本正则化"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "合成音频"
+      }
+    }
+  },
+  "XB_llamaModelLoader": {
+    "display_name": "XB-llama - 📦 模型加载器",
+    "inputs": {
+      "model": {
+        "name": "LLM模型"
+      },
+      "mmproj": {
+        "name": "视觉投影"
+      },
+      "chat_handler": {
+        "name": "对话处理器"
+      },
+      "n_ctx": {
+        "name": "上下文长度"
+      },
+      "vram_limit": {
+        "name": "显存上限"
+      },
+      "image_min_tokens": {
+        "name": "图像最小 Token"
+      },
+      "image_max_tokens": {
+        "name": "图像最大 Token"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Llama 模型"
+      }
+    }
+  },
+  "XB_llamaModelLoaderPro": {
+    "display_name": "XB-llama - 🚀 模型加载Pro",
+    "inputs": {
+      "model": {
+        "name": "LLM模型"
+      },
+      "mmproj": {
+        "name": "视觉投影"
+      },
+      "chat_handler": {
+        "name": "对话处理器"
+      },
+      "advanced_settings": {
+        "name": "高级参数设置"
+      },
+      "n_ctx": {
+        "name": "上下文长度"
+      },
+      "vram_limit": {
+        "name": "显存上限"
+      },
+      "image_min_tokens": {
+        "name": "图像最小 Token"
+      },
+      "image_max_tokens": {
+        "name": "图像最大 Token"
+      },
+      "max_tokens": {
+        "name": "最大 Token 数"
+      },
+      "top_k": {
+        "name": "Top-K采样"
+      },
+      "top_p": {
+        "name": "Top-P采样"
+      },
+      "min_p": {
+        "name": "Min-P采样"
+      },
+      "typical_p": {
+        "name": "Typical-P采样"
+      },
+      "temperature": {
+        "name": "温度"
+      },
+      "repeat_penalty": {
+        "name": "重复惩罚"
+      },
+      "frequency_penalty": {
+        "name": "频率惩罚"
+      },
+      "present_penalty": {
+        "name": "存在惩罚"
+      },
+      "mirostat_mode": {
+        "name": "Mirostat模式"
+      },
+      "mirostat_eta": {
+        "name": "Mirostat学习率"
+      },
+      "mirostat_tau": {
+        "name": "Mirostat目标熵"
+      },
+      "state_uid": {
+        "name": "状态UID"
+      },
+      "backend": {
+        "name": "推理后端"
+      },
+      "gpu_device": {
+        "name": "GPU设备"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Llama 模型"
+      },
+      "1": {
+        "name": "推理参数"
+      }
+    }
+  },
+  "XB_llamaInstruct": {
+    "display_name": "XB-llama - 💬 指令推理",
+    "inputs": {
+      "llama_model": {
+        "name": "模型 / API 配置"
+      },
+      "preset_prompt": {
+        "name": "预设提示词"
+      },
+      "custom_prompt": {
+        "name": "自定义提示词"
+      },
+      "system_prompt": {
+        "name": "系统提示词"
+      },
+      "inference_mode": {
+        "name": "推理模式"
+      },
+      "max_frames": {
+        "name": "最大帧数"
+      },
+      "max_size": {
+        "name": "最大图像尺寸"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "force_offload": {
+        "name": "强制卸载"
+      },
+      "save_states": {
+        "name": "保存对话状态"
+      },
+      "parameters": {
+        "name": "推理参数"
+      },
+      "images": {
+        "name": "输入图像"
+      },
+      "queue_handler": {
+        "name": "队列控制"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "输出文本"
+      },
+      "1": {
+        "name": "输出列表"
+      },
+      "2": {
+        "name": "状态UID"
+      }
+    }
+  },
+  "XB_llamaParameters": {
+    "display_name": "XB-llama - ⚙️ 推理参数",
+    "inputs": {
+      "max_tokens": {
+        "name": "最大 Token 数"
+      },
+      "top_k": {
+        "name": "Top-K采样"
+      },
+      "top_p": {
+        "name": "Top-P采样"
+      },
+      "min_p": {
+        "name": "Min-P采样"
+      },
+      "typical_p": {
+        "name": "Typical-P采样"
+      },
+      "temperature": {
+        "name": "温度"
+      },
+      "repeat_penalty": {
+        "name": "重复惩罚"
+      },
+      "frequency_penalty": {
+        "name": "频率惩罚"
+      },
+      "present_penalty": {
+        "name": "存在惩罚"
+      },
+      "mirostat_mode": {
+        "name": "Mirostat模式"
+      },
+      "mirostat_eta": {
+        "name": "Mirostat学习率"
+      },
+      "mirostat_tau": {
+        "name": "Mirostat目标熵"
+      },
+      "state_uid": {
+        "name": "状态UID"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "推理参数"
+      }
+    }
+  },
+  "XB_llamaUnloadModel": {
+    "display_name": "XB-llama - 🗑️ 卸载模型",
+    "inputs": {
+      "any": {
+        "name": "任意输入"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "任意输出"
+      }
+    }
+  },
+  "XB_llamaCleanStates": {
+    "display_name": "XB-llama - 🧹 清理状态",
+    "inputs": {
+      "any": {
+        "name": "任意输入"
+      },
+      "state_uid": {
+        "name": "状态UID"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "任意输出"
+      }
+    }
+  },
+  "XB_llamaBBoxes2BBox": {
+    "display_name": "XB-llama - 🔍 BBoxes取BBox",
+    "inputs": {
+      "bboxes": {
+        "name": "BBox列表"
+      },
+      "image_index": {
+        "name": "图像索引"
+      },
+      "bbox_index": {
+        "name": "BBox索引"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "BBox"
+      }
+    }
+  },
+  "XB_llamaUnpackCodeBlock": {
+    "display_name": "XB-llama - 📝 解包代码块",
+    "inputs": {
+      "input": {
+        "name": "输入文本"
+      },
+      "label": {
+        "name": "代码语言标签"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "纯文本"
+      }
+    }
+  },
+  "XB_llamaPromptEnhancer": {
+    "display_name": "XB-llama - ✨ 提示词增强预设",
+    "inputs": {
+      "preset": {
+        "name": "预设模板"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "系统提示词"
+      }
+    }
+  },
+  "XB_llamaPromptReverse": {
+    "display_name": "XB-llama - ✨ 提示词增强反推",
+    "description": "五合一融合节点：模型加载器 + 指令推理 + 提示词增强预设 + 推理参数 + LLM-API 设置。节点表面只有按钮、手写提示词框与参数设定显示：点「🤖 大语言模型配置」配后端/参数，点「✨ 提示词增强预设」选预设与追加设定。输入端口只有「📝 提示词」「🖼️ 图像」（接上「提示词」后手写框锁定）。",
+    "inputs": {
+      "backend": {
+        "name": "推理后端"
+      },
+      "preset": {
+        "name": "增强预设"
+      },
+      "task_preset": {
+        "name": "反推任务"
+      },
+      "open_api_settings": {
+        "name": "API 设置"
+      },
+      "custom_prompt": {
+        "name": "自定义提示词"
+      },
+      "text": {
+        "name": "提示词"
+      },
+      "images": {
+        "name": "图像"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词全量"
+      },
+      "1": {
+        "name": "提示词列表"
+      },
+      "2": {
+        "name": "提示词设定"
+      }
+    }
+  },
+  "XB_llamaStoryboardEnhancer": {
+    "display_name": "XB-llama - ✨ 分镜增强预设",
+    "description": "模块化分镜工具——选择目标模型、故事风格、镜头调度，输入角色锚点和故事文本，一键生成适配特定模型语法的分镜提示词序列。",
+    "inputs": {
+      "model_target": {
+        "name": "目标模型"
+      },
+      "story_style": {
+        "name": "故事风格"
+      },
+      "camera_logic": {
+        "name": "镜头调度"
+      },
+      "character_anchor": {
+        "name": "角色锚点"
+      },
+      "frame_count": {
+        "name": "分镜帧数"
+      },
+      "language": {
+        "name": "输出语言"
+      },
+      "user_story": {
+        "name": "故事文本"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "系统提示词"
+      }
+    }
+  },
+  "XB_llamaStoryboardInstruct": {
+    "display_name": "XB-llama - 💬 分镜推理",
+    "description": "一体化分镜推理节点——融合分镜增强预设与指令推理，根据模式自动构建System Prompt并调用LLM生成分镜序列、短篇故事或反推增强提示词。",
+    "inputs": {
+      "llama_model": {
+        "name": "Llama 模型"
+      },
+      "preset_mode": {
+        "name": "预设模式"
+      },
+      "model_target": {
+        "name": "目标模型"
+      },
+      "story_style": {
+        "name": "故事风格"
+      },
+      "camera_logic": {
+        "name": "镜头调度"
+      },
+      "frame_count": {
+        "name": "分镜数量"
+      },
+      "language": {
+        "name": "输出语言"
+      },
+      "character_anchor": {
+        "name": "角色设定"
+      },
+      "background_setting": {
+        "name": "背景设定"
+      },
+      "story_synopsis": {
+        "name": "故事梗概"
+      },
+      "inference_mode": {
+        "name": "推理模式"
+      },
+      "max_frames": {
+        "name": "最大帧数"
+      },
+      "max_size": {
+        "name": "最大图像尺寸"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "force_offload": {
+        "name": "生成后卸载"
+      },
+      "save_states": {
+        "name": "保存对话状态"
+      },
+      "parameters": {
+        "name": "推理参数"
+      },
+      "images": {
+        "name": "输入图像"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "输出文本"
+      },
+      "1": {
+        "name": "输出列表"
+      }
+    }
+  },
+  "XB_llamaStoryboardProcessor": {
+    "display_name": "XB-llama - 🎞️ 分镜词处理器",
+    "description": "分镜词处理器——Show Text 显示 + 抽卡模式。关闭: text_input 逐行列表输出; 开启: JS 自动 mute 上游节点, 从缓存中按分镜范围输出提示词。",
+    "inputs": {
+      "text_input": {
+        "name": "文本输入"
+      },
+      "draw_mode": {
+        "name": "抽卡模式"
+      },
+      "draw_range": {
+        "name": "抽卡范围"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "输出列表"
+      }
+    }
+  },
+  "XB_llamaStoryboardProcessorPro": {
+    "display_name": "XB-llama - 🎞️ 分镜词处理器Pro",
+    "description": "分镜词处理器Pro——完全复刻原版 + 背景/角色嗅探。从每段分镜词中提取背景和角色标签，分别输出到独立端口。角色不足时对应端口输出「全部关闭」。",
+    "inputs": {
+      "text_input": {
+        "name": "文本输入"
+      },
+      "draw_mode": {
+        "name": "抽卡模式"
+      },
+      "draw_range": {
+        "name": "抽卡范围"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "输出列表"
+      },
+      "1": {
+        "name": "背景"
+      },
+      "2": {
+        "name": "角色 1"
+      },
+      "3": {
+        "name": "角色 2"
+      },
+      "4": {
+        "name": "角色 3"
+      }
+    }
+  },
+  "XB_RoleSceneDispatcher": {
+    "display_name": "XB-llama - 🎬 角色场景调度器",
+    "description": "角色场景调度器——逐帧配对提示词+背景+角色。接收分镜提示词列表, 嗅探每帧所需的背景和角色标签, 从上游图片中匹配并输出等长列表, ComfyUI Zip 对齐实现逐帧切换参考图。",
+    "inputs": {
+      "text_input": {
+        "name": "分镜提示词"
+      },
+      "draw_mode": {
+        "name": "抽卡模式"
+      },
+      "draw_range": {
+        "name": "抽卡范围"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词"
+      },
+      "1": {
+        "name": "背景图"
+      },
+      "2": {
+        "name": "角色01"
+      },
+      "3": {
+        "name": "角色02"
+      },
+      "4": {
+        "name": "角色03"
+      },
+      "5": {
+        "name": "角色04"
+      }
+    }
+  },
+  "XB_MemoryVisualization": {
+    "display_name": "XB 📊 硬件监控面板 (Memory Visualization)",
+    "description": "实时显存内存监控面板——显示GPU/CPU/内存/磁盘等硬件资源使用情况。将此节点添加到工作流即可在界面右下角激活可拖拽的监控面板。",
+    "inputs": {
+      "any_input": {
+        "name": "任意输入"
+      }
+    }
+  },
+  "XB_LTX23_InfiniteStreamer": {
+    "display_name": "XB-BOX - 🔄 LTX2.3 数字人无限时长对口型",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "video_vae": {
+        "name": "视频 VAE"
+      },
+      "audio_vae": {
+        "name": "音频 VAE"
+      },
+      "clip": {
+        "name": "CLIP"
+      },
+      "start_image": {
+        "name": "参考图"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "total_frames": {
+        "name": "总帧数"
+      },
+      "fps": {
+        "name": "帧率"
+      },
+      "audio": {
+        "name": "音频"
+      },
+      "segment_frames": {
+        "name": "每段生成帧数"
+      },
+      "overlap_frames": {
+        "name": "接力重叠帧数"
+      },
+      "positive_prompt": {
+        "name": "正面提示词"
+      },
+      "negative_prompt": {
+        "name": "负面提示词"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "sampler_gen": {
+        "name": "采样器"
+      },
+      "gen_sigmas": {
+        "name": "Sigmas"
+      },
+      "img_compression": {
+        "name": "图像压缩率"
+      },
+      "img2video_strength": {
+        "name": "参考图注入强度"
+      },
+      "prev_video": {
+        "name": "前段累积视频"
+      },
+      "vae_tile_size": {
+        "name": "VAE分块尺寸"
+      },
+      "vae_overlap": {
+        "name": "VAE空间重叠"
+      },
+      "vae_temporal_size": {
+        "name": "时间分块尺寸"
+      },
+      "vae_temporal_overlap": {
+        "name": "时间重叠"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "累积视频"
+      },
+      "1": {
+        "name": "原始音频"
+      },
+      "2": {
+        "name": "输出帧率"
+      },
+      "3": {
+        "name": "输出文件路径"
+      }
+    }
+  },
+  "XB_ModelLoaderV1_GGUF": {
+    "display_name": "XB-BOX - 📦 模型加载大全V1 (GGUF)",
+    "inputs": {
+      "model_type": {
+        "name": "模型类型"
+      },
+      "model": {
+        "name": "GGUF模型"
+      },
+      "clip": {
+        "name": "GGUF CLIP"
+      },
+      "clip_type": {
+        "name": "CLIP类型"
+      },
+      "lora_1": {
+        "name": "LoRA 1"
+      },
+      "lora_1_on": {
+        "name": "LoRA 1 开关"
+      },
+      "lora_1_strength": {
+        "name": "LoRA 1 强度"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "sage_preset": {
+        "name": "生成加速模式"
+      },
+      "blocks_to_swap": {
+        "name": "卸载块数量"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "MODEL"
+      },
+      "1": {
+        "name": "CLIP"
+      },
+      "2": {
+        "name": "VAE"
+      }
+    }
+  },
+  "XB_ModelLoaderV2_GGUF": {
+    "display_name": "XB-BOX - 📦 模型加载大全V2 (GGUF)",
+    "inputs": {
+      "model_type": {
+        "name": "模型类型"
+      },
+      "model_high": {
+        "name": "高噪GGUF模型"
+      },
+      "lora_high_1": {
+        "name": "高噪LoRA 1"
+      },
+      "lora_high_1_on": {
+        "name": "高噪LoRA 1 开关"
+      },
+      "lora_high_1_strength": {
+        "name": "高噪LoRA 1 强度"
+      },
+      "sage_high": {
+        "name": "高噪加速模式"
+      },
+      "blockswap_high": {
+        "name": "高噪卸载块数量"
+      },
+      "model_low": {
+        "name": "低噪GGUF模型"
+      },
+      "lora_low_1": {
+        "name": "低噪LoRA 1"
+      },
+      "lora_low_1_on": {
+        "name": "低噪LoRA 1 开关"
+      },
+      "lora_low_1_strength": {
+        "name": "低噪LoRA 1 强度"
+      },
+      "sage_low": {
+        "name": "低噪加速模式"
+      },
+      "blockswap_low": {
+        "name": "低噪卸载块数量"
+      },
+      "clip": {
+        "name": "GGUF CLIP"
+      },
+      "clip_type": {
+        "name": "CLIP类型"
+      },
+      "vae": {
+        "name": "VAE"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "高噪模型"
+      },
+      "1": {
+        "name": "低噪模型"
+      },
+      "2": {
+        "name": "CLIP"
+      },
+      "3": {
+        "name": "VAE"
+      }
+    }
+  },
+  "XB_ModelLoaderV3_GGUF": {
+    "display_name": "XB-BOX - 📦 模型加载大全V3 (GGUF)",
+    "inputs": {
+      "model_type": {
+        "name": "模型类型"
+      },
+      "model": {
+        "name": "GGUF模型"
+      },
+      "clip1": {
+        "name": "GGUF CLIP1"
+      },
+      "clip2": {
+        "name": "GGUF CLIP2"
+      },
+      "clip_type": {
+        "name": "双CLIP类型"
+      },
+      "lora_1": {
+        "name": "LoRA 1"
+      },
+      "lora_1_on": {
+        "name": "LoRA 1 开关"
+      },
+      "lora_1_strength": {
+        "name": "LoRA 1 强度"
+      },
+      "vae1": {
+        "name": "VAE1"
+      },
+      "vae2": {
+        "name": "VAE2"
+      },
+      "sage_preset": {
+        "name": "生成加速模式"
+      },
+      "blocks_to_swap": {
+        "name": "卸载块数量"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "MODEL"
+      },
+      "1": {
+        "name": "CLIP"
+      },
+      "2": {
+        "name": "VAE1"
+      },
+      "3": {
+        "name": "VAE2"
+      }
+    }
+  },
+  "XB_NodeStatusSwitch": {
+    "display_name": "XB-BOX - ⚡ 节点状态开关",
+    "inputs": {
+      "enabled": {
+        "name": "启用开关"
+      },
+      "trigger_on": {
+        "name": "触发条件"
+      },
+      "action": {
+        "name": "操作模式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "启用状态输出"
+      }
+    }
+  },
+  "XB_FluxMultiImageEncode": {
+    "display_name": "XB-BOX - 🖼️ FLUX多图编码",
+    "inputs": {
+      "positive": {
+        "name": "正面条件"
+      },
+      "negative": {
+        "name": "负面条件"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "image1": {
+        "name": "图片1"
+      },
+      "longer_edge": {
+        "name": "长边缩放值"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      }
+    }
+  },
+  "XB_ReferenceAny": {
+    "display_name": "XB-BOX - 🔗 引用任意",
+    "inputs": {
+      "选择": {
+        "name": "选择通道"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "输出"
+      }
+    }
+  },
+  "XB_TextEncodeQwenImageEdit": {
+    "display_name": "XB-BOX - 📝 Qwen图像编辑编码",
+    "inputs": {
+      "clip": {
+        "name": "CLIP模型"
+      },
+      "prompt": {
+        "name": "提示词"
+      },
+      "vae": {
+        "name": "VAE",
+        "tooltip": "可选：接入 VAE 以启用参考图"
+      },
+      "image1": {
+        "name": "图片1"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "条件"
+      }
+    }
+  },
+  "XB_TextEncodeQwenImageEditPlus": {
+    "display_name": "XB-BOX - 📝 Qwen图像编辑编码Plus",
+    "inputs": {
+      "clip": {
+        "name": "CLIP模型"
+      },
+      "prompt": {
+        "name": "提示词"
+      },
+      "vae": {
+        "name": "VAE",
+        "tooltip": "可选：接入 VAE 以启用参考图"
+      },
+      "image1": {
+        "name": "图片1"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "条件"
+      }
+    }
+  },
+  "XB_MiniMaxH3ImageConditioningTiled": {
+    "display_name": "XB-BOX - 🖼️ MiniMax H3 图像条件化（分块）",
+    "inputs": {
+      "clip": { "name": "CLIP模型" },
+      "prompt": { "name": "提示词" },
+      "width": { "name": "宽度" },
+      "height": { "name": "高度" },
+      "vae": { "name": "VAE" },
+      "image_0": { "name": "图片1" },
+      "image_1": { "name": "图片2" },
+      "image_2": { "name": "图片3" },
+      "image_3": { "name": "图片4" },
+      "image_4": { "name": "图片5" },
+      "image_5": { "name": "图片6" },
+      "image_6": { "name": "图片7" },
+      "image_7": { "name": "图片8" },
+      "tile_size": { "name": "分块边长", "tooltip": "参考图 VAE 编码分块像素。0 = 按可用显存自动挑；整幅装得进一块时不切块" },
+      "overlap": { "name": "分块重叠", "tooltip": "分块重叠像素，防止接缝。0 = 自动（tile/8，16~128）" },
+      "tile_mode": { "name": "分块模式", "tooltip": "单遍(快) = 显存最低、速度最快；官方三遍(稳) = 官方行为，慢 3 倍" },
+      "free_after": { "name": "编码后清显存", "tooltip": "每张参考图编码完清一次显存缓存，避免图多堆积" }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_TextEncodeQwenImage21Tiled": {
+    "display_name": "XB-BOX - 📝 文本编码 Qwen Image 2.1（分块）",
+    "inputs": {
+      "clip": { "name": "CLIP模型" },
+      "prompt": { "name": "正面提示词" },
+      "negative_prompt": { "name": "负面提示词" },
+      "resolution": { "name": "参考图分辨率", "tooltip": "参考图缩放到约 分辨率×分辨率（32 的倍数，保持比例）；0 = 保持原尺寸" },
+      "vae": { "name": "VAE" },
+      "image_1": { "name": "图片1" },
+      "image_2": { "name": "图片2" },
+      "image_3": { "name": "图片3" },
+      "image_4": { "name": "图片4" },
+      "image_5": { "name": "图片5" },
+      "image_6": { "name": "图片6" },
+      "image_7": { "name": "图片7" },
+      "image_8": { "name": "图片8" },
+      "tile_size": { "name": "分块边长", "tooltip": "参考图 VAE 编码分块像素。0 = 按可用显存自动挑；整幅装得进一块时不切块" },
+      "overlap": { "name": "分块重叠", "tooltip": "分块重叠像素，防止接缝。0 = 自动（tile/8，16~128）" },
+      "tile_mode": { "name": "分块模式", "tooltip": "单遍(快) = 显存最低、速度最快；官方三遍(稳) = 官方行为，慢 3 倍" },
+      "free_after": { "name": "编码后清显存", "tooltip": "每张参考图编码完清一次显存缓存，避免图多堆积" }
+    },
+    "outputs": {
+      "0": {
+        "name": "正面条件"
+      },
+      "1": {
+        "name": "负面条件"
+      },
+      "2": {
+        "name": "潜变量"
+      }
+    }
+  },
+  "XB_ImageScale": {
+    "display_name": "XB-BOX - 📐 批量缩放图像",
+    "inputs": {
+      "upscale_method": {
+        "name": "放大方法"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "crop": {
+        "name": "裁剪"
+      },
+      "image1": {
+        "name": "图片1"
+      }
+    },
+    "outputs": {}
+  },
+  "XB_ImageScalePixels": {
+    "display_name": "XB-BOX - 📐 批量缩放图像（像素）",
+    "inputs": {
+      "upscale_method": {
+        "name": "放大方法"
+      },
+      "megapixels": {
+        "name": "百万像素",
+        "tooltip": "目标像素总量，单位百万像素（MP）"
+      },
+      "resolution_step": {
+        "name": "分辨率步长"
+      },
+      "image1": {
+        "name": "图片1"
+      }
+    },
+    "outputs": {}
+  },
+  "XB_HailuoH3VideoParams": {
+    "display_name": "XB-BOX - 🌊 海螺H3视频参数",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "画幅比例"
+      },
+      "megapixels": {
+        "name": "百万像素",
+        "tooltip": "目标像素总量，单位百万像素（MP）"
+      },
+      "multiple": {
+        "name": "对齐倍数"
+      },
+      "frames_display": {
+        "name": "分辨率与帧数估算"
+      },
+      "duration": {
+        "name": "时长",
+        "tooltip": "时长，单位秒"
+      },
+      "scale_factor": {
+        "name": "参考图放大系数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "宽度"
+      },
+      "1": {
+        "name": "高度"
+      },
+      "2": {
+        "name": "帧数"
+      },
+      "3": {
+        "name": "参考图放大系数"
+      }
+    }
+  },
+  "XB_ListDispatcher": {
+    "display_name": "XB-BOX - 📋 列表分发",
+    "inputs": {
+      "列表输入": {
+        "name": "列表输入"
+      },
+      "输出数量": {
+        "name": "输出数量"
+      }
+    },
+    "outputs": {}
+  },
+  "XB_MiniMax_ScriptWriter": {
+    "display_name": "MiniMax - 🎬 剧本编剧",
+    "inputs": {
+      "llm_backend": {
+        "name": "LLM后端"
+      },
+      "mode": {
+        "name": "运行模式"
+      },
+      "story_style": {
+        "name": "故事风格"
+      },
+      "story_name": {
+        "name": "故事名称"
+      },
+      "story_input": {
+        "name": "故事内容"
+      },
+      "shot_preference": {
+        "name": "分镜偏好"
+      },
+      "shot_length": {
+        "name": "镜头数量"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "force_offload": {
+        "name": "强制卸载"
+      },
+      "save_states": {
+        "name": "保存对话状态"
+      },
+      "llama_model": {
+        "name": "Llama 模型"
+      },
+      "parameters": {
+        "name": "推理参数"
+      },
+      "api_response": {
+        "name": "API响应"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "参数总线"
+      },
+      "1": {
+        "name": "剧本输出"
+      }
+    }
+  },
+  "XB_MiniMax_PromptGenerator": {
+    "display_name": "MiniMax - ✍️ 分镜词生成器",
+    "inputs": {
+      "bus": {
+        "name": "参数总线"
+      },
+      "shot_text": {
+        "name": "剧本输入"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "force_offload": {
+        "name": "强制卸载"
+      },
+      "save_states": {
+        "name": "保存对话状态"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "参数总线"
+      },
+      "1": {
+        "name": "剧本输入"
+      }
+    }
+  },
+  "XB_BatchImages": {
+    "display_name": "XB-BOX - 🖼️ 批量图像"
+  },
+  "XB_CanvasLabel": {
+    "display_name": "XB-BOX - 🏷️ Canvas Label (文字标签)"
+  },
+  "XB_BerniniPromptRouter": {
+    "display_name": "XB-BOX - 🧠 Bernini 提示词路由（超级节点）",
+    "inputs": {
+      "mode": {
+        "name": "工作模式"
+      },
+      "prompt": {
+        "name": "提示词"
+      },
+      "separator": {
+        "name": "分隔符"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "超级提示词"
+      }
+    }
+  },
+  "XB_K2StyleRouter": {
+    "display_name": "XB-BOX - 🎨 K2 风格切换路由（超级节点）",
+    "inputs": {
+      "style": {
+        "name": "风格"
+      },
+      "prompt": {
+        "name": "提示词"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "LoRA"
+      },
+      "1": {
+        "name": "激活词"
+      },
+      "2": {
+        "name": "提示词"
+      }
+    }
+  },
+  "XB_ImagePromptPresetPro": {
+    "display_name": "XB-BOX - 🖼️ 文生图提示词预设（LLM）",
+    "description": "文生图提示词预设（LLM）：文生图提示词预设 Pro 的全部能力 + 可选 LLM 反推（本地模型或在线 API、增强预设 / 反推预设 / 追加设定 / 采样参数 / 生成后控制）。「启用LLM」关 = 只输出拼装好的提示词；开 = 图/文 → 提示词。输出：提示词 / 空latent / 提示词列表 / 提示词设定。",
+    "inputs": {
+      "latent_kind": {
+        "name": "Latent 类型"
+      },
+      "output_lang": {
+        "name": "输出语言"
+      },
+      "preset_mode": {
+        "name": "预设模式"
+      },
+      "three_view_text": {
+        "name": "预设句"
+      },
+      "skill_name": {
+        "name": "SKILL"
+      },
+      "skill_mode": {
+        "name": "SKILL 模式"
+      },
+      "io_mode": {
+        "name": "模板"
+      },
+      "aspect_ratio": {
+        "name": "画幅比例"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "use_llm": {
+        "name": "启用LLM"
+      },
+      "backend": {
+        "name": "LLM 后端"
+      },
+      "preset": {
+        "name": "增强预设"
+      },
+      "task_preset": {
+        "name": "反推预设"
+      },
+      "text": {
+        "name": "提示词"
+      },
+      "images": {
+        "name": "图像"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词"
+      },
+      "1": {
+        "name": "空 Latent"
+      },
+      "2": {
+        "name": "提示词列表"
+      },
+      "3": {
+        "name": "提示词设定"
+      }
+    }
+  },
+  "XB_QwenPromptPreset": {
+    "display_name": "XB-BOX - 🖼️ 文生图提示词预设（CLIP）",
+    "description": "文生图提示词预设（CLIP）：latent类型 / 画幅参数 + 8 大类元素面板拼装提示词，再用文本编码器（官方 Load CLIP + Generate Text）把正文生成成完整提示词。节点表面的「启用LLM」关闭时整段 LLM 逻辑跳过（不加载文本编码器、不生成文本），只输出拼装好的提示词。输出：提示词 / 空latent。",
+    "inputs": {
+      "latent_kind": {
+        "name": "Latent 类型"
+      },
+      "output_lang": {
+        "name": "输出语言"
+      },
+      "preset_mode": {
+        "name": "预设模式"
+      },
+      "three_view_text": {
+        "name": "设定词"
+      },
+      "skill_name": {
+        "name": "SKILL"
+      },
+      "skill_mode": {
+        "name": "SKILL 模式"
+      },
+      "io_mode": {
+        "name": "模板"
+      },
+      "aspect_ratio": {
+        "name": "画幅比例"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "llm_enable": {
+        "name": "启用LLM"
+      },
+      "clip_name": {
+        "name": "CLIP 模型"
+      },
+      "clip_type": {
+        "name": "CLIP 类型"
+      },
+      "device": {
+        "name": "设备"
+      },
+      "max_length": {
+        "name": "最大长度"
+      },
+      "sampling_mode": {
+        "name": "采样模式"
+      },
+      "temperature": {
+        "name": "温度"
+      },
+      "top_k": {
+        "name": "Top-K"
+      },
+      "top_p": {
+        "name": "Top-P"
+      },
+      "min_p": {
+        "name": "Min-P"
+      },
+      "repetition_penalty": {
+        "name": "重复惩罚"
+      },
+      "presence_penalty": {
+        "name": "存在惩罚"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "thinking": {
+        "name": "思考模式"
+      },
+      "use_default_template": {
+        "name": "使用内置模板"
+      },
+      "mtp": {
+        "name": "mtp"
+      },
+      "text": {
+        "name": "提示词"
+      },
+      "images": {
+        "name": "图像"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词"
+      },
+      "1": {
+        "name": "空 Latent"
+      }
+    }
+  },
+  "XB_ImagePromptPreset": {
+    "display_name": "XB-BOX - 🖼️ 文生图提示词预设 Pro",
+    "inputs": {
+      "output_lang": {
+        "name": "输出语言"
+      },
+      "preset_mode": {
+        "name": "预设模式"
+      },
+      "latent_kind": {
+        "name": "Latent 类型"
+      },
+      "three_view_text": {
+        "name": "预设句"
+      },
+      "aspect_ratio": {
+        "name": "画幅比例"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "batch_size": {
+        "name": "批量大小"
+      },
+      "internal_prompt": {
+        "name": "节点内提示词"
+      },
+      "manager_settings": {
+        "name": "节点配置"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词"
+      },
+      "1": {
+        "name": "空 Latent"
+      }
+    },
+    "description": "文生图提示词预设 Pro：latent类型（主流模型一键适配）+ 输出语言 + 画幅比例/宽度/高度/生成数量（步长按各模型官方最小步长 + 比例联动）＋ 8 大类元素面板拼装提示词（风格/视角/主体/姿态/穿搭/道具/光影/背景）。输出：提示词 / 空latent。"
+  },
+  "XB_Text2ImagePromptPreset": {
+    "display_name": "XB-BOX - 🖼️ 文生图提示词预设",
+    "description": "文生图提示词预设：输出语言 + 8 大类元素面板拼装提示词（风格/视角/主体/姿态/穿搭/道具/光影/背景）+ 预设句 / 预设文件，只输出「提示词」。不含 latent类型 / 画幅比例 / 宽高 / 数量，也不输出空latent（需要空latent 用「文生图提示词预设 Pro」）。",
+    "inputs": {
+      "output_lang": {
+        "name": "输出语言"
+      },
+      "preset_mode": {
+        "name": "预设模式"
+      },
+      "three_view_text": {
+        "name": "设定词"
+      },
+      "internal_prompt": {
+        "name": "节点内提示词"
+      },
+      "manager_settings": {
+        "name": "节点配置"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词"
+      }
+    }
+  },
+  "XB_ImagePreset": {
+    "display_name": "XB-BOX - 🖼️ 图像编辑预设",
+    "description": "图像编辑预设：输出语言 + 8 大类元素面板拼词 + 预设句 / 预设文件，外加「🎬 姿态参考图选择 / 👚 穿搭参考图选择」两个按钮：可绑定带素材清单的整套图库（按体系/分类/视角/标签筛选，按姿势编号分组并带视角条）或任意普通图片文件夹（按文件名多宫格）。参考图可单独勾选「禁用」：禁用后该输出不做任何输出（等同 mute），下游节点会被跳过。不含 latent 参数，也不输出空latent。输出：提示词 / 姿态图 / 穿搭图。",
+    "inputs": {
+      "output_lang": {
+        "name": "输出语言"
+      },
+      "preset_mode": {
+        "name": "预设模式"
+      },
+      "three_view_text": {
+        "name": "预设句"
+      },
+      "internal_prompt": {
+        "name": "节点内提示词"
+      },
+      "manager_settings": {
+        "name": "节点配置"
+      },
+      "pose_ref": {
+        "name": "姿态参考"
+      },
+      "outfit_ref": {
+        "name": "穿搭参考"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词"
+      },
+      "1": {
+        "name": "姿态图"
+      },
+      "2": {
+        "name": "穿搭图"
+      }
+    }
+  },
+  "XB_PlaySound": {
+    "display_name": "XB-BOX - 🔊 播放声音",
+    "inputs": {
+      "any": {
+        "name": "任意输入"
+      },
+      "mode": {
+        "name": "播放模式"
+      },
+      "volume": {
+        "name": "音量"
+      },
+      "file": {
+        "name": "声音文件"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "任意输出"
+      }
+    }
+  },
+  "XB_YuE2StylePrompt": {
+    "display_name": "XB-BOX - 🎵 YuE2 风格提示",
+    "description": "按官方 6 段式（语言 / 曲风 / 人声 / 速度 / 乐器 / 音乐特征）生成 YuE2 的 style 串，并输出 max_duration 与 seed。不写段落结构、调式、调号、拍号——这些由歌词标签与 ABC 谱面承担。",
+    "inputs": {
+      "BPM数值": {
+        "name": "BPM"
+      },
+      "max_duration": {
+        "name": "最长时长"
+      },
+      "seed": {
+        "name": "随机种"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "style"
+      },
+      "1": {
+        "name": "最长时长"
+      },
+      "2": {
+        "name": "随机种"
+      }
+    }
+  },
+  "XB_YuE2Lyrics": {
+    "display_name": "XB-BOX - 🎵 YuE2 歌词",
+    "description": "歌词正文 + 段落标签，附带可唱性检查（实现说明混入、圆括号角色标注、空段落、逐行音节统计、标签是否属于官方 8 词表）。输出歌词与检查报告。",
+    "outputs": {
+      "0": {
+        "name": "lyrics"
+      },
+      "1": {
+        "name": "检查"
+      }
+    }
+  },
+  "XB_YuE2ScoreWorkbench": {
+    "display_name": "XB-BOX - 🎵 YuE2 乐谱工作台",
+    "description": "YuE2 原生 ABC 谱面的符号层操作：只查看 / 去掉和弦 / 人声移到器乐轨 / 用编辑框 / 编译事件。输出处理后的谱面 + 中文报告（首行即模式建议）。注意：谱面里没有乐器，配器要在上游「YuE2 风格提示」里指定。",
+    "inputs": {
+      "操作": {
+        "name": "操作"
+      },
+      "和声处理": {
+        "name": "和声处理"
+      },
+      "重叠处理": {
+        "name": "重叠处理"
+      },
+      "编辑框": {
+        "name": "编辑框"
+      },
+      "abc": {
+        "name": "上游谱面"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "abc"
+      },
+      "1": {
+        "name": "报告"
+      }
+    }
+  },
+  "XB_YuE2CoverPrep": {
+    "display_name": "XB-BOX - 🎵 YuE2 翻唱准备",
+    "description": "生成翻唱条件：保留声部 × 和声处理 → 决定下游 mode（去掉和弦=melody 纯翻唱；保留和弦=full 连原和声一起保留）。输出谱面 + 中文报告（含官方翻唱链路与事件比对）。",
+    "inputs": {
+      "保留声部": {
+        "name": "保留声部"
+      },
+      "和声处理": {
+        "name": "和声处理"
+      },
+      "abc": {
+        "name": "原始谱面"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "abc"
+      },
+      "1": {
+        "name": "报告"
+      }
+    }
+  },
+  "XB_YuE2Transcription": {
+    "display_name": "XB-BOX - 🎵 YuE2 转谱导入",
+    "description": "读入 SheetSage2 的产物（score.abc / events.json）并校验。按官方修谱表做机械规范化（去 Markdown 围栏 / BOM / 弯引号、M:C→M:4/4、Q:81→Q:1/4=81、K:B minor→K:Bm），语义性修复不猜。输出可用谱面 + 中文报告。注意：本节点不做转谱本身（那需要独立 Python 环境）。",
+    "inputs": {
+      "转谱路径": {
+        "name": "转谱路径"
+      },
+      "规范化": {
+        "name": "机械规范化"
+      },
+      "abc": {
+        "name": "比对方"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "abc"
+      },
+      "1": {
+        "name": "报告"
+      }
+    }
+  },
+  "XB_DisableGroups": {
+    "display_name": "XB-BOX - 🚫 禁用分组",
+    "description": "参考 rgthree 禁用框：不接线，右击节点勾选要控制的分组（可随时增删）；节点表面只有开关列表，点开关即可把该分组内所有节点静音 / 绕过 / 恢复。右击还能改禁用方式、切换模式（多选可全关全开 / 永远保持一个开启）。",
+    "inputs": {},
+    "outputs": {}
+  },
+  "XB_DisableNodes": {
+    "display_name": "XB-BOX - 🚫 禁用节点",
+    "description": "参考 rgthree 禁用节点：不接线，右击节点勾选要控制的节点（可按分组整组加入）；节点表面只有开关列表，点开关即可静音 / 绕过 / 恢复该节点。右击还能改禁用方式、切换模式。",
+    "inputs": {},
+    "outputs": {}
+  },
+  "XB_AnySwitch": {
+    "display_name": "XB-BOX - 🔀 切换任意",
+    "description": "参考 rgthree 任意切换：动态任意类型输入（默认 2 个，连满自动增加）/ 任意类型输出；没有选择控件，永远输出第一个非空输入。",
+    "inputs": {},
+    "outputs": {
+      "0": {
+        "name": "任意类型"
+      }
+    }
+  },
+  "XB_AnyIndexSwitch": {
+    "display_name": "XB-BOX - 🔢 切换编号",
+    "description": "参考 Easy-Use 编号切换：任意类型输入 value0…value19（连满自动增加），用「编号」选择要输出的那一路（从 0 开始），未被选中的输入不会被执行。",
+    "inputs": {
+      "index": {
+        "name": "编号"
+      },
+      "value0": {
+        "name": "值0"
+      },
+      "value1": {
+        "name": "值1"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "值"
+      }
+    }
+  },
+  "XB_LongVideoVSRUpscale": {
+    "display_name": "XB-BOX - 🎬 长视频逐段放大保存（RelayVSR）",
+    "description": "把「切片→条件→采样→VSR解码→保存」整条链塞进一个节点内部的逐段循环：解码一段、放大一段、存一段、释放一段，任何时刻内存里只有当前这一段，所以视频多长、段数多少，内存占用基本恒定。内部直接调用官方 RelayVSRConditioning / KSampler / VSRDecode。",
+    "inputs": {
+      "video": {
+        "name": "视频"
+      },
+      "unet_name": {
+        "name": "主模型"
+      },
+      "unet_weight_dtype": {
+        "name": "模型精度"
+      },
+      "vae_name": {
+        "name": "VAE"
+      },
+      "start_time": {
+        "name": "开始时间"
+      },
+      "duration": {
+        "name": "每段时长"
+      },
+      "count": {
+        "name": "段落数量"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器名称"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "seed": {
+        "name": "随机种"
+      },
+      "seed_increment": {
+        "name": "每段递增种子"
+      },
+      "detail": {
+        "name": "细节强度"
+      },
+      "filename_prefix": {
+        "name": "文件名前缀"
+      },
+      "bit_depth": {
+        "name": "位深"
+      },
+      "color_space": {
+        "name": "色彩空间"
+      },
+      "chroma_subsampling": {
+        "name": "色度子采样"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "批量视频"
+      },
+      "1": {
+        "name": "已保存文件"
+      }
+    }
+  },
+  
+    "XB_AceCaption": {
+      "display_name": "XB-BOX - 🎵 ACE 风格描述",
+      "description": "维度下拉拼出官方式英文 caption，只输出 caption。选项只保留官方文档/官方 200 条语料里出现过的英文措辞，方括号里是中文含义（如 [女声] female vocal）。",
+      "inputs": {
+        "配方": {
+          "name": "配方"
+        },
+        "曲风": {
+          "name": "曲风"
+        },
+        "细分风格": {
+          "name": "细分风格"
+        },
+        "融合曲风": {
+          "name": "融合曲风"
+        },
+        "人声编制": {
+          "name": "人声"
+        },
+        "主奏乐器": {
+          "name": "主奏乐器"
+        },
+        "辅助乐器": {
+          "name": "辅助乐器"
+        },
+        "情绪氛围": {
+          "name": "情绪"
+        },
+        "制作质感": {
+          "name": "制作质感"
+        },
+        "BPM数值": {
+          "name": "BPM 数值",
+          "tooltip": "0 = 不写速度。填 1–300 会在 caption 里写「96 BPM」，这只是给模型的建议；要钉死速度请用「ACE 计划」节点。"
+        },
+        "自定义补充": {
+          "name": "自定义补充"
+        }
+      },
+      "outputs": {
+        "0": {
+          "name": "caption"
+        }
+      }
+    },
+    "XB_AceLyrics": {
+      "display_name": "XB-BOX - 🎵 ACE 歌词",
+      "description": "歌词 + [段落 - 编曲注记]；面板可插入段落标签（显示中文、插入英文标签），只输出 lyrics。",
+      "inputs": {
+        "lyrics_text": {
+          "name": "歌词"
+        }
+      },
+      "outputs": {
+        "0": {
+          "name": "lyrics"
+        }
+      }
+    },
+    "XB_AcePlan": {
+      "display_name": "XB-BOX - 🎵 ACE 计划",
+      "description": "用下拉写官方 plan（BPM / 调性 / 调式 / 拍号 / 语言），接到官方节点 use supplied plan 的 plan 输入。节点内显示摘要与提醒。",
+      "inputs": {
+        "模式": {
+          "name": "模式"
+        },
+        "BPM数值": {
+          "name": "BPM"
+        },
+        "调性": {
+          "name": "调性"
+        },
+        "调式": {
+          "name": "调式"
+        },
+        "拍号": {
+          "name": "拍号"
+        },
+        "语言": {
+          "name": "语言"
+        }
+      },
+      "outputs": {
+        "0": {
+          "name": "plan"
+        }
+      }
+    },
+    "XB_AceCheck": {
+      "display_name": "XB-BOX - 🎵 ACE 预检",
+      "description": "caption + 歌词进，原样透传出；节点内显示两段体检结果（歌词 / 设定），全部不阻断生成。",
+      "inputs": {
+        "caption": {
+          "name": "caption"
+        },
+        "lyrics": {
+          "name": "歌词"
+        }
+      },
+      "outputs": {
+        "0": {
+          "name": "caption"
+        },
+        "1": {
+          "name": "lyrics"
+        }
+      }
+    },
+    "XB_AceExample": {
+      "display_name": "XB-BOX - 🎵 ACE 官方范例",
+      "description": "官方 200 条范例离线库：语言｜家族 · 风格，一键回填 caption 与歌词。",
+      "inputs": {
+        "范例": {
+          "name": "范例"
+        },
+        "随机": {
+          "name": "随机"
+        },
+        "seed": {
+          "name": "种子"
+        }
+      },
+      "outputs": {
+        "0": {
+          "name": "caption"
+        },
+        "1": {
+          "name": "lyrics"
+        },
+        "2": {
+          "name": "信息"
+        }
+      }
+    },
+  "XB_AudioSpectrumPro": {
+    "display_name": "XB-BOX - 🎵 音频频谱（多模式）",
+    "description": "把音频渲染成动态频谱图像序列（IMAGE 批次），并原样输出音频与帧率，可直接接入视频合成。提供圆环（向外 / 向内）与柱状（横向 / 镜像）共 4 种模式；柱高按各频段自身峰值百分比归一化（极弱频段以全局峰值 1% 为下限保护），配合快起慢落包络；对数刻度低频长窗提高分辨率、高频短窗保留节奏，线性刻度覆盖 20Hz~12kHz；支持立体声分屏、配色预设、光晕、低音律动与粒子特效。",
+    "inputs": {
+      "audio": {
+        "name": "音频",
+        "tooltip": "输入音频（waveform + sample_rate），生成帧数随音频时长自动变化"
+      },
+      "spectrum_type": {
+        "name": "频谱类型",
+        "tooltip": "频谱类型：圆环 / 柱状频谱，决定模式下拉框里可选的模式"
+      },
+      "mode": {
+        "name": "模式",
+        "tooltip": "具体渲染模式（随频谱类型联动）"
+      },
+      "color_style": {
+        "name": "配色风格",
+        "tooltip": "配色预设；选自定义时使用下方三个颜色参数"
+      },
+      "frequency_scale": {
+        "name": "频率刻度",
+        "tooltip": "对数：40Hz 起、低频长窗解析；线性：20Hz~12kHz，避免后半段静音"
+      },
+      "channel_mode": {
+        "name": "声道模式",
+        "tooltip": "立体声处理：混合 / 左 / 右 / 左右分屏（左右各占半幅）"
+      },
+      "width": {
+        "name": "宽度",
+        "tooltip": "输出图像宽度（默认 512 以控制内存）"
+      },
+      "height": {
+        "name": "高度",
+        "tooltip": "输出图像高度（默认 512 以控制内存）"
+      },
+      "fps": {
+        "name": "帧率",
+        "tooltip": "输出帧率，同时决定每帧时间窗"
+      },
+      "num_bars": {
+        "name": "柱数",
+        "tooltip": "频谱柱数量（对数模式下 48~80 高频细节与低频独立性更自然）"
+      },
+      "base_radius_ratio": {
+        "name": "基础半径比例",
+        "tooltip": "圆环模式的基础半径（占短边比例，自动为频谱预留画布空间）"
+      },
+      "max_bar_ratio": {
+        "name": "最大柱长比例",
+        "tooltip": "圆环模式的最大频谱长度（占短边比例，自动限制在画布内）"
+      },
+      "line_width": {
+        "name": "线宽",
+        "tooltip": "线条基础宽度（仅圆环模式显示，柱状按槽位列宽自动隐藏）"
+      },
+      "color_start": {
+        "name": "起始颜色",
+        "tooltip": "起始颜色（配色风格=自定义时生效）"
+      },
+      "color_end": {
+        "name": "结束颜色",
+        "tooltip": "结束颜色（配色风格=自定义时生效）"
+      },
+      "bg_color": {
+        "name": "背景色",
+        "tooltip": "背景色（配色风格=自定义时生效）"
+      },
+      "transparent_bg": {
+        "name": "透明背景",
+        "tooltip": "透明背景：输出 4 通道 RGBA 图像，便于视频叠加"
+      },
+      "glow_radius": {
+        "name": "光晕半径",
+        "tooltip": "光晕模糊半径，0 关闭"
+      },
+      "glow_strength": {
+        "name": "光晕强度",
+        "tooltip": "光晕强度，大于 1 时逐层叠加增强"
+      },
+      "bass_pulse": {
+        "name": "低音律动",
+        "tooltip": "低音律动幅度（随低频能量缩放整体图形）"
+      },
+      "band_reactive_color": {
+        "name": "分频动态着色",
+        "tooltip": "根据高中低频能量动态微调整体配色"
+      },
+      "attack": {
+        "name": "上升速度",
+        "tooltip": "频谱柱上升速度：越大起得越快（1.0 = 瞬间到顶，0.85 ≈ 一帧到 85%）"
+      },
+      "decay": {
+        "name": "回落速度",
+        "tooltip": "频谱柱回落速度：每帧保留比例，越小落得越快、律动越干脆（0.78 ≈ 每帧降 22%）"
+      },
+      "gain": {
+        "name": "增益",
+        "tooltip": "频谱增益（影响动态压缩；柱高最终按各频段峰值百分比归一化）"
+      },
+      "enable_particles": {
+        "name": "粒子效果",
+        "tooltip": "粒子特效：圆环模式在环内/环外散射，柱状模式沿柱体区域向上漂浮"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图片"
+      },
+      "1": {
+        "name": "音频"
+      },
+      "2": {
+        "name": "帧率"
+      }
+    }
+  }
+}

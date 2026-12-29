@@ -1,0 +1,1352 @@
+{
+  "XB_OutpaintBoard": {
+    "display_name": "XB-BOX - 🖼️ Outpaint Board"
+  },
+  "XB_OutpaintMerge": {
+    "display_name": "XB-BOX - 🖼️ Outpaint Merge"
+  },
+  "XB_MaskAdd": {
+    "display_name": "XB-BOX - 🖼️ Mask Add"
+  },
+  "XB_MaskMerge": {
+    "display_name": "XB-BOX - 🖼️ Mask Merge"
+  },
+  "XB_VideoLoader": {
+    "display_name": "XB-BOX - 🎬 Video Loader (Fix Preview Bug)"
+  },
+  "XB_VideoCombine": {
+    "display_name": "XB-BOX - 🎬 Video Combine"
+  },
+  "XB_MemoryVisualization": {
+    "display_name": "XB 📊 Hardware Monitor (Memory Visualization)"
+  },
+  "XB_VRAM_Cleanup": {
+    "display_name": "XB-BOX - 🧹 VRAM / RAM Cleanup",
+    "inputs": {
+      "clean_ram": {
+        "name": "Clean RAM"
+      },
+      "clean_vram": {
+        "name": "Clean VRAM"
+      },
+      "any_input": {
+        "name": "Any Input"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Any Output"
+      },
+      "1": {
+        "name": "Free Before (MB)"
+      },
+      "2": {
+        "name": "Free After (MB)"
+      }
+    }
+  },
+  "XB_KSampler": {
+    "display_name": "XB-BOX - Sampler (Optimized)"
+  },
+  "XB_KSamplerAdvanced": {
+    "display_name": "XB-BOX - Advanced Sampler (Optimized)"
+  },
+  "XB_SamplerCustom": {
+    "display_name": "XB-BOX - Custom Sampler (Optimized)",
+    "outputs": {
+      "0": {
+        "name": "Latent"
+      },
+      "1": {
+        "name": "Denoised Latent"
+      }
+    }
+  },
+  "XB_SamplerCustomAdvanced": {
+    "display_name": "XB-BOX - Custom Advanced Sampler (Optimized)",
+    "outputs": {
+      "0": {
+        "name": "Latent"
+      },
+      "1": {
+        "name": "Denoised Latent"
+      }
+    }
+  },
+  "XB_VAEDecode": {
+    "display_name": "XB-BOX - VAE Decode (Optimized)"
+  },
+  "XB_VAEDecodeTiled": {
+    "display_name": "XB-BOX - VAE Tiled Decode (Optimized)"
+  },
+  "XB_VAEDecodeTiledImage": {
+    "display_name": "XB-BOX - VAE Tiled Decode (Image) (Optimized)"
+  },
+  "XB_VAEEncode": {
+    "display_name": "XB-BOX - VAE Encode (Optimized)"
+  },
+  "XB_VAEEncodeTiled": {
+    "display_name": "XB-BOX - VAE Tiled Encode (Optimized)"
+  },
+  "XB_VAEEncodeTiledImage": {
+    "display_name": "XB-BOX - VAE Tiled Encode (Image) (Optimized)"
+  },
+  "XB_VAEEncodeForInpaint": {
+    "display_name": "XB-BOX - VAE Encode For Inpaint (Optimized)"
+  },
+  "XB_WanCompileSettings": {
+    "display_name": "XB-BOX - ⚡ Wan Compile Settings"
+  },
+  "XB_WanAnimateToVideo": {
+    "display_name": "XB-BOX - 🎬 Wan Animate To Video"
+  },
+  "XB_WanAnimate_ParamBus": {
+    "display_name": "XB-BOX - 🎬 Animate Motion Bus"
+  },
+  "XB_WanAnimate_RelayNode": {
+    "display_name": "XB-BOX - 🏃‍♀️ Animate Relay Node"
+  },
+  "XB_WanInfiniteTalk_ParamBus": {
+    "display_name": "XB-BOX - 🎵 InfiniteTalk Lip-Sync Bus"
+  },
+  "XB_WanInfiniteTalk_RelayNode": {
+    "display_name": "XB-BOX - 🏃 InfiniteTalk Relay Node"
+  },
+  "XB_Wan_InfiniteRelayNode_New": {
+    "display_name": "XB-BOX - 🆕 Wan Infinite Relay Node (New)"
+  },
+  "XB_WanAnimate_RelayNode_New": {
+    "display_name": "XB-BOX - 🆕 Animate Relay Node (New)"
+  },
+  "XB_WanInfiniteTalk_RelayNode_New": {
+    "display_name": "XB-BOX - 🆕 InfiniteTalk Relay Node (New)"
+  },
+  "XB_WanSCAIL_ParamBus_New": {
+    "display_name": "XB-BOX - 🆕 SCAIL Bus (New)"
+  },
+  "XB_WanSCAIL_RelayNode_New": {
+    "display_name": "XB-BOX - 🆕 SCAIL Relay Node (New)"
+  },
+  "XB_WanInfiniteTalk_RelayNode_MultiRef": {
+    "display_name": "XB-BOX - 🆕 InfiniteTalk Relay Node (Multi-Ref)"
+  },
+  "XB_WanInfiniteTalk_RelayNode_AllInOne": {
+    "display_name": "XB-BOX - 🆕 InfiniteTalk Relay Node (All-In-One)"
+  },
+  "XB_LTX23_InfiniteStreamer": {
+    "display_name": "XB-BOX - 🔄 LTX2.3 Digital Human Infinite Lip-Sync"
+  },
+  "XB_NodeStatusSwitch": {
+    "display_name": "XB-BOX - ⚡ Node Status Switch"
+  },
+  "XB_FluxMultiImageEncode": {
+    "display_name": "XB-BOX - 🖼️ FLUX Multi-Image Encode"
+  },
+  "XB_TextEncodeQwenImageEdit": {
+    "display_name": "XB-BOX - 📝 Qwen Image Edit Encode"
+  },
+  "XB_TextEncodeQwenImageEditPlus": {
+    "display_name": "XB-BOX - 📝 Qwen Image Edit Encode Plus"
+  },
+  "XB_MiniMaxH3ImageConditioningTiled": {
+    "display_name": "XB-BOX - 🖼️ MiniMax H3 Image Conditioning (Tiled)"
+  },
+  "XB_TextEncodeQwenImage21Tiled": {
+    "display_name": "XB-BOX - 📝 Text Encode Qwen Image 2.1 (Tiled)"
+  },
+  "XB_ImageScale": {
+    "display_name": "XB-BOX - 📐 Batch Scale Image"
+  },
+  "XB_ImageScalePixels": {
+    "display_name": "XB-BOX - 📐 Batch Scale Image (Pixels)"
+  },
+  "XB_HailuoH3VideoParams": {
+    "display_name": "XB-BOX - 🌊 Hailuo H3 Video Params"
+  },
+  "XB_ListDispatcher": {
+    "display_name": "XB-BOX - 📋 List Dispatcher"
+  },
+  "XB_BatchImages": {
+    "display_name": "XB-BOX - 🖼️ Batch Images"
+  },
+  "XB_ReferenceAny": {
+    "display_name": "XB-BOX - 🔗 Reference Any"
+  },
+  "XB_HumanSegmentation": {
+    "display_name": "XB-BOX - ✂️ Human Segmentation (DirectML/ROCm)"
+  },
+  "XB_HumanSegModelLoader": {
+    "display_name": "XB-BOX - 📥 Human Segmentation Model Loader"
+  },
+  "XB_CanvasLabel": {
+    "display_name": "XB-BOX - 🏷️ Canvas Label"
+  },
+  "XB_AudioSlicer": {
+    "display_name": "XB-BOX - 🎵 Audio Slicer (Basic)"
+  },
+  "XB_AudioSlicerV1": {
+    "display_name": "XB-BOX - 🎵 Audio Slicer V1 (Single)"
+  },
+  "XB_AudioSlicerV2": {
+    "display_name": "XB-BOX - 🎵 Audio Slicer V2 (Dual)"
+  },
+  "XB_AudioSlicerV3": {
+    "display_name": "XB-BOX - 🎵 Audio Slicer V3 (Advanced)"
+  },
+  "XB_DigitalHumanParams_Single": {
+    "display_name": "XB-BOX - 🤖 Digital Human Params (Single)"
+  },
+  "XB_DigitalHumanParams_Dual": {
+    "display_name": "XB-BOX - 🤖 Digital Human Params (Dual)"
+  },
+  "XB_ModelLoaderV1_GGUF": {
+    "display_name": "XB-BOX - 📦 Model Loader V1 (GGUF)"
+  },
+  "XB_ModelLoaderV2_GGUF": {
+    "display_name": "XB-BOX - 📦 Model Loader V2 (GGUF)"
+  },
+  "XB_ModelLoaderV3_GGUF": {
+    "display_name": "XB-BOX - 📦 Model Loader V3 (GGUF)"
+  },
+  "XB_WanInfiniteTalkToVideo": {
+    "display_name": "XB-BOX - 🎵 Voice To Video Chunk"
+  },
+  "XB_WanInfiniteTalkToVideo_Single": {
+    "display_name": "XB-BOX - 🎵 Voice To Video Chunk (Single)"
+  },
+  "XB_WanInfiniteTalkToVideo_Dual": {
+    "display_name": "XB-BOX - 🎵 Voice To Video Chunk (Dual)"
+  },
+  "XB_CLIPTextEdit": {
+    "display_name": "XB-BOX - 📝 CLIP Text Edit"
+  },
+  "XB_TripleLoraLoader": {
+    "display_name": "XB-BOX - 🔗 Triple LoRA Loader"
+  },
+  "XB_TripleLoraLoaderModelOnly": {
+    "display_name": "XB-BOX - 🔗 Triple LoRA Loader (Model Only)"
+  },
+  "XB_SaveVideo": {
+    "display_name": "XB-BOX - 🎬 Save Video"
+  },
+  "XB_LoadVideo": {
+    "display_name": "XB-BOX - 🎬 Load Video",
+    "inputs": {
+      "file": {
+        "name": "Video File"
+      },
+      "force_rate": {
+        "name": "Force FPS"
+      },
+      "custom_width": {
+        "name": "Output Width"
+      },
+      "custom_height": {
+        "name": "Output Height"
+      },
+      "frame_load_cap": {
+        "name": "Frame Cap"
+      },
+      "skip_first_frames": {
+        "name": "Skip First Frames"
+      },
+      "select_every_nth": {
+        "name": "Select Every Nth"
+      },
+      "autoplay": {
+        "name": "Autoplay"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Images"
+      },
+      "1": {
+        "name": "Audio"
+      },
+      "2": {
+        "name": "FPS"
+      },
+      "3": {
+        "name": "Bit Depth"
+      },
+      "4": {
+        "name": "Color Space"
+      }
+    }
+  },
+  "XB_BatchVideoSlice": {
+    "display_name": "XB-BOX - 🎬 Batch Video Slicer",
+    "description": "Batch version of the official Trim Video node: slice a long video (or image frames) by start time, segment duration and segment count, then feed the segments downstream one at a time to avoid OOM. With a VIDEO input each segment is decoded on demand (only that segment), and image/audio/fps lists are exported so downstream does not decode twice. Accepts VIDEO or IMAGE; every segment works as both IMAGE and VIDEO.",
+    "inputs": {
+      "video": {
+        "name": "Video"
+      },
+      "start_time": {
+        "name": "Start Time"
+      },
+      "duration": {
+        "name": "Segment Duration"
+      },
+      "count": {
+        "name": "Segment Count"
+      },
+      "fps": {
+        "name": "Image Input FPS"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Batch Videos"
+      },
+      "1": {
+        "name": "Image List"
+      },
+      "2": {
+        "name": "Audio List"
+      },
+      "3": {
+        "name": "FPS List"
+      }
+    }
+  },
+  "XB_BatchSaveVideo": {
+    "display_name": "XB-BOX - 🎬 Batch Video Saver",
+    "description": "Batch version of the official Create Video / Save Video pair: per-segment decode -> encode -> write -> free, so peak memory is one segment only. With vae + latent list + low-quality reference frames it decodes internally (VSR/VAE); with only image/video lists it encodes directly.",
+    "inputs": {
+      "samples": {
+        "name": "Latents"
+      },
+      "vae": {
+        "name": "VAE"
+      },
+      "images": {
+        "name": "Images"
+      },
+      "audio": {
+        "name": "Audio"
+      },
+      "fps": {
+        "name": "FPS"
+      },
+      "filename_prefix": {
+        "name": "Filename Prefix"
+      },
+      "detail": {
+        "name": "Detail"
+      },
+      "bit_depth": {
+        "name": "Bit Depth"
+      },
+      "color_space": {
+        "name": "Color Space"
+      },
+      "chroma_subsampling": {
+        "name": "Chroma Subsampling"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Saved Files"
+      },
+      "1": {
+        "name": "Batch Videos"
+      }
+    }
+  },
+  "XB_BatchVideoMerge": {
+    "display_name": "XB-BOX - 🎬 Batch Video Merge",
+    "description": "Take the Batch Videos output of Batch Video Saver: losslessly concatenate all segments into one video (stream copy, no re-encode), optionally delete the segment files, and preview every segment plus the merged result.",
+    "inputs": {
+      "videos": {
+        "name": "Batch Videos"
+      },
+      "merge": {
+        "name": "Merge and Save"
+      },
+      "keep_segments": {
+        "name": "Keep Segments"
+      },
+      "filename_prefix": {
+        "name": "Filename Prefix"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Merged Video"
+      },
+      "1": {
+        "name": "Saved File"
+      }
+    }
+  },
+  "XB_StringMerge": {
+    "display_name": "XB-BOX - 📝 String Merge"
+  },
+  "XB_PromptLine": {
+    "display_name": "XB-BOX - 📝 Prompt Lines",
+    "description": "Inspired by Easy-Use PromptLine: split multiline text into a per-line list output, with start row, max rows and empty-line removal. 'STRING' is a string list, 'COMBO' is an any-type list for feeding combo options downstream.",
+    "inputs": {
+      "prompt": {
+        "name": "Prompt"
+      },
+      "start_index": {
+        "name": "Start Row"
+      },
+      "max_rows": {
+        "name": "Max Rows"
+      },
+      "remove_empty_lines": {
+        "name": "Remove Empty Lines"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "String"
+      },
+      "1": {
+        "name": "COMBO"
+      }
+    }
+  },
+  "XB_MSR": {
+    "display_name": "XB-BOX - 🎞️ MSR Multi-Image Frame Sequence"
+  },
+  "XB_ComicPromptParser": {
+    "display_name": "XB-BOX - 📝 Comic Prompt Parser"
+  },
+  "XB_ComicTextRenderer": {
+    "display_name": "XB-BOX - 💬 Comic Text Renderer (Precise Coords)"
+  },
+  "XB_AutoBubbleTextRenderer": {
+    "display_name": "XB-BOX - 🤖 Auto Bubble Text Renderer"
+  },
+  "XB_BerniniConditioning": {
+    "display_name": "XB-BOX - 🎨 Bernini Conditioning (VAE Tiled)"
+  },
+  "XB_BerniniPromptRouter": {
+    "display_name": "XB-BOX - 🧠 Bernini Prompt Router (Super)"
+  },
+  "XB_K2StyleRouter": {
+    "display_name": "XB-BOX - 🎨 K2 Style Router (Super)"
+  },
+  "XB_CosyVoice3_ModelLoader": {
+    "display_name": "XB-BOX - 🔊 CosyVoice3 Model Loader"
+  },
+  "XB_CosyVoice3_ZeroShot": {
+    "display_name": "XB-BOX - 🎤 CosyVoice3 Zero-Shot Clone"
+  },
+  "XB_CosyVoice3_CrossLingual": {
+    "display_name": "XB-BOX - 🌐 CosyVoice3 Cross-Lingual"
+  },
+  "XB_CosyVoice3_VoiceConversion": {
+    "display_name": "XB-BOX - 🔄 CosyVoice3 Voice Conversion"
+  },
+  "XB_CosyVoice3_AudioCrop": {
+    "display_name": "XB-BOX - ✂️ CosyVoice3 Audio Crop"
+  },
+  "XB_CosyVoice3_Dialog": {
+    "display_name": "XB-BOX - 💬 CosyVoice3 Dialog"
+  },
+  "XB_CosyVoice3_Instruct2": {
+    "display_name": "XB-BOX - 🎭 CosyVoice3 Instruct2"
+  },
+  "XB_CosyVoice3_SaveSpeaker": {
+    "display_name": "XB-BOX - 💾 CosyVoice3 Save Speaker"
+  },
+  "XB_CosyVoice3_SpeakerClone": {
+    "display_name": "XB-BOX - 🗣️ CosyVoice3 Speaker Clone"
+  },
+  "XB_CosyVoice3_SpeakerInstruct2": {
+    "display_name": "XB-BOX - 🎭 CosyVoice3 Speaker Instruct2"
+  },
+  "XB_llamaModelLoader": {
+    "display_name": "XB-llama - 📦 Model Loader"
+  },
+  "XB_llamaModelLoaderPro": {
+    "display_name": "XB-llama - 🚀 Model Loader Pro"
+  },
+  "XB_llamaInstruct": {
+    "display_name": "XB-llama - 💬 Instruct"
+  },
+  "XB_llamaParameters": {
+    "display_name": "XB-llama - ⚙️ Parameters"
+  },
+  "XB_llamaUnloadModel": {
+    "display_name": "XB-llama - 🗑️ Unload Model"
+  },
+  "XB_llamaCleanStates": {
+    "display_name": "XB-llama - 🧹 Clean States"
+  },
+  "XB_llamaBBoxes2BBox": {
+    "display_name": "XB-llama - 🔍 BBoxes to BBox"
+  },
+  "XB_llamaUnpackCodeBlock": {
+    "display_name": "XB-llama - 📝 Unpack Code Block"
+  },
+  "XB_llamaPromptEnhancer": {
+    "display_name": "XB-llama - ✨ Prompt Enhancer Preset"
+  },
+  "XB_llamaMiniMaxPreset": {
+    "display_name": "XB-llama - ✨ MiniMax fl2va Prompt Preset"
+  },
+  "XB_llamaMiniMaxRef2va": {
+    "display_name": "XB-llama - ✨ MiniMax ref2va Prompt Preset"
+  },
+  "XB_llamaStoryboardEnhancer": {
+    "display_name": "XB-llama - ✨ Storyboard Enhancer Preset"
+  },
+  "XB_llamaStoryboardInstruct": {
+    "display_name": "XB-llama - 💬 Storyboard Instruct"
+  },
+  "XB_llamaStoryboardProcessor": {
+    "display_name": "XB-llama - 🎞️ Storyboard Processor"
+  },
+  "XB_llamaStoryboardProcessorPro": {
+    "display_name": "XB-llama - 🎞️ Storyboard Processor Pro"
+  },
+  "XB_RoleSceneDispatcher": {
+    "display_name": "XB-llama - 🎬 Role Scene Dispatcher"
+  },
+  "XB_llamaPromptReverse": {
+    "display_name": "XB-llama - ✨ Prompt Enhancer Reverse",
+    "inputs": {
+      "text": {
+        "name": "Prompt"
+      },
+      "images": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Full Prompt"
+      },
+      "1": {
+        "name": "Prompt List"
+      },
+      "2": {
+        "name": "Prompt Setting"
+      }
+    }
+  },
+  "XB_ImagePromptPresetPro": {
+    "display_name": "XB-BOX - 🖼️ Text-to-Image Prompt Preset (LLM)",
+    "description": "Text-to-Image Prompt Preset (LLM): everything in Pro plus optional LLM enhance/reverse (local model or online API, enhance preset / task preset / extra settings / sampling params). Enable LLM off = prompt assembly only. Outputs: prompt / empty latent / prompt list / prompt settings.",
+    "inputs": {
+      "latent_kind": {
+        "name": "Latent Type"
+      },
+      "output_lang": {
+        "name": "Output Language"
+      },
+      "preset_mode": {
+        "name": "Preset Mode"
+      },
+      "three_view_text": {
+        "name": "Preset Text",
+        "tooltip": "Preset text for 3/4/5-view transparent-background shots"
+      },
+      "skill_name": {
+        "name": "SKILL"
+      },
+      "skill_mode": {
+        "name": "SKILL Mode"
+      },
+      "io_mode": {
+        "name": "Mode"
+      },
+      "aspect_ratio": {
+        "name": "Aspect Ratio"
+      },
+      "width": {
+        "name": "Width"
+      },
+      "height": {
+        "name": "Height"
+      },
+      "batch_size": {
+        "name": "Batch Size"
+      },
+      "use_llm": {
+        "name": "Enable LLM"
+      },
+      "backend": {
+        "name": "LLM Backend"
+      },
+      "preset": {
+        "name": "Enhance Preset"
+      },
+      "task_preset": {
+        "name": "Reverse Preset"
+      },
+      "text": {
+        "name": "Prompt"
+      },
+      "images": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Prompt"
+      },
+      "1": {
+        "name": "Empty Latent"
+      },
+      "2": {
+        "name": "Prompt List"
+      },
+      "3": {
+        "name": "Prompt Settings"
+      }
+    }
+  },
+  "XB_QwenPromptPreset": {
+    "display_name": "XB-BOX - 🖼️ Text-to-Image Prompt Preset (CLIP)",
+    "description": "Text-to-Image Prompt Preset (CLIP): latent type / aspect params + 8-category element panel, then the text encoder (official Load CLIP + Generate Text) turns the body into a full prompt. Turn Enable LLM off to skip the whole LLM stage and just output the assembled prompt. Outputs: prompt / empty latent.",
+    "inputs": {
+      "latent_kind": {
+        "name": "Latent Type"
+      },
+      "output_lang": {
+        "name": "Output Language"
+      },
+      "preset_mode": {
+        "name": "Preset Mode"
+      },
+      "three_view_text": {
+        "name": "Preset Text",
+        "tooltip": "Preset text for 3/4/5-view transparent-background shots"
+      },
+      "skill_name": {
+        "name": "SKILL"
+      },
+      "skill_mode": {
+        "name": "SKILL Mode"
+      },
+      "io_mode": {
+        "name": "Mode"
+      },
+      "aspect_ratio": {
+        "name": "Aspect Ratio"
+      },
+      "width": {
+        "name": "Width"
+      },
+      "height": {
+        "name": "Height"
+      },
+      "batch_size": {
+        "name": "Batch Size"
+      },
+      "llm_enable": {
+        "name": "Enable LLM"
+      },
+      "clip_name": {
+        "name": "CLIP Model"
+      },
+      "clip_type": {
+        "name": "Type"
+      },
+      "device": {
+        "name": "Device"
+      },
+      "max_length": {
+        "name": "Max Length"
+      },
+      "sampling_mode": {
+        "name": "Sampling Mode"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "top_k": {
+        "name": "Top-K"
+      },
+      "top_p": {
+        "name": "Top-P"
+      },
+      "min_p": {
+        "name": "Min-P"
+      },
+      "repetition_penalty": {
+        "name": "Repetition Penalty"
+      },
+      "presence_penalty": {
+        "name": "Presence Penalty"
+      },
+      "seed": {
+        "name": "Seed"
+      },
+      "thinking": {
+        "name": "Thinking"
+      },
+      "use_default_template": {
+        "name": "Use Default Template"
+      },
+      "mtp": {
+        "name": "MTP"
+      },
+      "text": {
+        "name": "Prompt"
+      },
+      "images": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Prompt"
+      },
+      "1": {
+        "name": "Empty Latent"
+      }
+    }
+  },
+  "XB_ImagePromptPreset": {
+    "display_name": "XB-BOX - 🖼️ Text-to-Image Prompt Preset Pro",
+    "inputs": {
+      "output_lang": {
+        "name": "Output Language"
+      },
+      "preset_mode": {
+        "name": "Preset Mode"
+      },
+      "latent_kind": {
+        "name": "Latent Type"
+      },
+      "three_view_text": {
+        "name": "Preset Text",
+        "tooltip": "Preset text for 3/4/5-view transparent-background shots; manage presets with the buttons above"
+      },
+      "aspect_ratio": {
+        "name": "Aspect Ratio"
+      },
+      "width": {
+        "name": "Width"
+      },
+      "height": {
+        "name": "Height"
+      },
+      "batch_size": {
+        "name": "Batch Size"
+      },
+      "internal_prompt": {
+        "name": "Internal Prompt"
+      },
+      "manager_settings": {
+        "name": "Node Config"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Prompt"
+      },
+      "1": {
+        "name": "Empty Latent"
+      }
+    },
+    "description": "Text-to-Image Prompt Preset Pro: latent type (auto-adapts to mainstream models) + output language + aspect ratio / width / height / batch, plus the 8-category element panel. Outputs: prompt / empty latent."
+  },
+  "XB_Text2ImagePromptPreset": {
+    "display_name": "XB-BOX - 🖼️ Text-to-Image Prompt Preset",
+    "description": "Text-to-Image Prompt Preset: output language + 8-category element panel + preset text/files, prompt output only. No latent type / aspect ratio / size / batch and no empty latent (use Text-to-Image Prompt Preset Pro for that).",
+    "inputs": {
+      "output_lang": {
+        "name": "Output Language"
+      },
+      "preset_mode": {
+        "name": "Preset Mode"
+      },
+      "three_view_text": {
+        "name": "Preset Text",
+        "tooltip": "Preset text for 3/4/5-view transparent-background shots; manage presets with the buttons above"
+      },
+      "internal_prompt": {
+        "name": "Internal Prompt"
+      },
+      "manager_settings": {
+        "name": "Node Config"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Prompt"
+      }
+    }
+  },
+  "XB_ImagePreset": {
+    "display_name": "XB-BOX - 🖼️ Image Edit Preset",
+    "description": "Image Edit Preset: output language + 8-category element panel + preset text/files, plus two pickers: Pose Reference and Outfit Reference. Bind a catalogued gallery or any plain image folder. No latent params and no empty latent output. Outputs: prompt / pose image / outfit image.",
+    "inputs": {
+      "output_lang": {
+        "name": "Output Language"
+      },
+      "preset_mode": {
+        "name": "Preset Mode"
+      },
+      "three_view_text": {
+        "name": "Preset Text",
+        "tooltip": "Preset text for 3/4/5-view transparent-background shots; manage presets with the buttons above"
+      },
+      "internal_prompt": {
+        "name": "Internal Prompt"
+      },
+      "manager_settings": {
+        "name": "Node Config"
+      },
+      "pose_ref": {
+        "name": "Pose Reference",
+        "tooltip": "Internal port: pose reference image"
+      },
+      "outfit_ref": {
+        "name": "Outfit Reference",
+        "tooltip": "Internal port: outfit reference image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Prompt"
+      },
+      "1": {
+        "name": "Pose Image"
+      },
+      "2": {
+        "name": "Outfit Image"
+      }
+    }
+  },
+  "XB_YuE2StylePrompt": {
+    "display_name": "XB-BOX - 🎵 YuE2 Style Prompt",
+    "description": "Build the YuE2 style string from the official six parts (language / genre / vocal / tempo / instruments / musical characteristics), plus max_duration and seed. Structure, key and meter belong to the lyrics tags and the ABC score.",
+    "inputs": {
+      "配方": {
+        "name": "Recipe"
+      },
+      "演唱语言": {
+        "name": "Language"
+      },
+      "音乐风格": {
+        "name": "Genre"
+      },
+      "风格融合": {
+        "name": "Genre Fusion"
+      },
+      "人声编制": {
+        "name": "Vocal Setup"
+      },
+      "人声音色": {
+        "name": "Vocal Timbre"
+      },
+      "人声唱法": {
+        "name": "Vocal Technique"
+      },
+      "人声效果": {
+        "name": "Vocal FX"
+      },
+      "速度": {
+        "name": "Tempo Bucket"
+      },
+      "BPM数值": {
+        "name": "BPM",
+        "tooltip": "0 = unused; an exact BPM is written to the style and must match the score's Q:1/4"
+      },
+      "情绪氛围": {
+        "name": "Mood"
+      },
+      "主奏乐器": {
+        "name": "Lead Instrument"
+      },
+      "辅助乐器": {
+        "name": "Supporting Instrument"
+      },
+      "编曲密度": {
+        "name": "Arrangement Density"
+      },
+      "制作质感": {
+        "name": "Production Texture"
+      },
+      "音乐特征": {
+        "name": "Musical Characteristics"
+      },
+      "自定义补充": {
+        "name": "Extra Notes"
+      },
+      "max_duration": {
+        "name": "Max Duration",
+        "tooltip": "Seconds"
+      },
+      "seed": {
+        "name": "Seed",
+        "tooltip": "Use the same seed for the planner and the generator to reproduce the same score and audio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "style"
+      },
+      "1": {
+        "name": "Max Duration",
+        "tooltip": "Seconds"
+      },
+      "2": {
+        "name": "Seed"
+      }
+    }
+  },
+  "XB_YuE2Lyrics": {
+    "display_name": "XB-BOX - 🎵 YuE2 Lyrics",
+    "description": "Lyrics with section tags plus singability checks (implementation notes leaking into lyrics, round-bracket role labels, empty sections, per-line syllable counts, and whether a tag is in the official eight-tag vocabulary).",
+    "outputs": {
+      "0": {
+        "name": "lyrics"
+      },
+      "1": {
+        "name": "Check"
+      }
+    }
+  },
+  "XB_YuE2ScoreWorkbench": {
+    "display_name": "XB-BOX - 🎵 YuE2 Score Workbench",
+    "description": "Symbolic-layer operations on native YuE2 ABC: inspect / strip chords / move the vocal melody to Ins / use an edited score. Outputs the processed score plus a readable report whose first line is the mode suggestion. Note: the score carries no instruments - set those in the YuE2 Style Prompt node.",
+    "inputs": {
+      "操作": {
+        "name": "Operation"
+      },
+      "和声处理": {
+        "name": "Harmony"
+      },
+      "重叠处理": {
+        "name": "Overlap"
+      },
+      "编辑框": {
+        "name": "Edited ABC",
+        "tooltip": "ABC score text or events.json"
+      },
+      "abc": {
+        "name": "Upstream ABC",
+        "tooltip": "ABC score text from the upstream node"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "abc"
+      },
+      "1": {
+        "name": "Report"
+      }
+    }
+  },
+  "XB_YuE2CoverPrep": {
+    "display_name": "XB-BOX - 🎵 YuE2 Cover Prep",
+    "description": "Builds cover conditions: which voice to keep x harmony handling, which decides the downstream mode (chord-free = melody, a true cover; keep chords = full, closer to a re-record). Outputs the score plus a readable report.",
+    "inputs": {
+      "保留声部": {
+        "name": "Keep Voice"
+      },
+      "和声处理": {
+        "name": "Harmony"
+      },
+      "abc": {
+        "name": "Source ABC",
+        "tooltip": "Source ABC score text"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "abc"
+      },
+      "1": {
+        "name": "Report"
+      }
+    }
+  },
+  "XB_YuE2Transcription": {
+    "display_name": "XB-BOX - 🎵 YuE2 Transcription Intake",
+    "description": "Reads SheetSage2 output (score.abc / events.json) and validates it. Applies the mechanical normalizations from the official repair table (strip Markdown fences / BOM / curly quotes, M:C to M:4/4, Q:81 to Q:1/4=81, K:B minor to K:Bm); semantic repairs are left to you. Emits a usable score plus a readable report. It does not run transcription itself - that needs a separate Python environment.",
+    "inputs": {
+      "转谱路径": {
+        "name": "Path",
+        "tooltip": "Folder or single file path"
+      },
+      "规范化": {
+        "name": "Normalize"
+      },
+      "abc": {
+        "name": "Compare With",
+        "tooltip": "Optional: ABC score to compare against"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "abc"
+      },
+      "1": {
+        "name": "Report"
+      }
+    }
+  },
+  "XB_DisableGroups": {
+    "display_name": "XB-BOX - 🚫 Disable Groups",
+    "description": "Inspired by rgthree Fast Groups Muter: no wiring. Right-click the node to pick the groups to control; the node surface only shows a switch list — flip a switch to mute / bypass / restore every node in that group. The right-click menu also holds the disable mode and toggle mode (always keep one on / multi with all off or all on).",
+    "inputs": {},
+    "outputs": {}
+  },
+  "XB_DisableNodes": {
+    "display_name": "XB-BOX - 🚫 Disable Nodes",
+    "description": "Inspired by rgthree Fast Muter: no wiring. Right-click the node to pick the nodes to control (whole groups can be added at once); the node surface only shows a switch list — flip a switch to mute / bypass / restore that node. The right-click menu also holds the disable mode and toggle mode.",
+    "inputs": {},
+    "outputs": {}
+  },
+  "XB_AnySwitch": {
+    "display_name": "XB-BOX - 🔀 Any Switch",
+    "description": "Inspired by rgthree Any Switch: dynamic any-type inputs (2 by default, more added as you connect) with a single any-type output. There is no selector control; it always forwards the first non-empty input.",
+    "inputs": {},
+    "outputs": {
+      "0": {
+        "name": "Output"
+      }
+    }
+  },
+  "XB_AnyIndexSwitch": {
+    "display_name": "XB-BOX - 🔢 Index Switch",
+    "description": "Inspired by Easy-Use Any Index Switch: any-type inputs value0…value19 (more added as you connect); the index control picks which one is forwarded (0-based) and unselected inputs are never evaluated.",
+    "inputs": {
+      "index": {
+        "name": "Index"
+      },
+      "value0": {
+        "name": "Value 0"
+      },
+      "value1": {
+        "name": "Value 1"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Value"
+      }
+    }
+  },
+  "XB_LongVideoVSRUpscale": {
+    "display_name": "XB-BOX - 🎬 Long Video Segment Upscale (RelayVSR)",
+    "description": "Runs slice -> conditioning -> sampling -> VSR decode -> save inside one node's per-segment loop: decode one segment, upscale it, save it, free it. Only the current segment is ever in memory, so usage stays flat no matter how long the video is. Uses the official RelayVSRConditioning / KSampler / VSRDecode internally.",
+    "inputs": {
+      "video": {
+        "name": "Video"
+      },
+      "unet_name": {
+        "name": "Model"
+      },
+      "unet_weight_dtype": {
+        "name": "Weight Dtype"
+      },
+      "vae_name": {
+        "name": "VAE"
+      },
+      "start_time": {
+        "name": "Start Time"
+      },
+      "duration": {
+        "name": "Segment Duration"
+      },
+      "count": {
+        "name": "Segment Count"
+      },
+      "steps": {
+        "name": "Steps"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "Sampler Name"
+      },
+      "scheduler": {
+        "name": "Scheduler"
+      },
+      "seed": {
+        "name": "Seed"
+      },
+      "seed_increment": {
+        "name": "Increment Seed"
+      },
+      "detail": {
+        "name": "Detail"
+      },
+      "filename_prefix": {
+        "name": "Filename Prefix"
+      },
+      "bit_depth": {
+        "name": "Bit Depth"
+      },
+      "color_space": {
+        "name": "Color Space"
+      },
+      "chroma_subsampling": {
+        "name": "Chroma Subsampling"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Batch Videos"
+      },
+      "1": {
+        "name": "Saved Files"
+      }
+    }
+  },
+  
+    "XB_AceCaption": {
+      "display_name": "XB-BOX - 🎵 ACE Caption",
+      "description": "Build an English caption from dimension dropdowns and output caption only. Options keep only wording that appears verbatim in the official docs or the 200 official examples; the bracket holds the Chinese meaning (e.g. [女声] female vocal).",
+      "inputs": {
+        "配方": {
+          "name": "Recipe"
+        },
+        "曲风": {
+          "name": "Genre"
+        },
+        "细分风格": {
+          "name": "Style"
+        },
+        "融合曲风": {
+          "name": "Genre Fusion"
+        },
+        "人声编制": {
+          "name": "Vocal"
+        },
+        "主奏乐器": {
+          "name": "Lead Instrument"
+        },
+        "辅助乐器": {
+          "name": "Supporting Instrument"
+        },
+        "情绪氛围": {
+          "name": "Mood"
+        },
+        "制作质感": {
+          "name": "Production"
+        },
+        "BPM数值": {
+          "name": "BPM",
+          "tooltip": "0 = omit tempo. A value 1-300 writes \"96 BPM\" into the caption as a hint; use the ACE Plan node to pin BPM."
+        },
+        "自定义补充": {
+          "name": "Extra Description"
+        }
+      },
+      "outputs": {
+        "0": {
+          "name": "caption"
+        }
+      }
+    },
+    "XB_AceLyrics": {
+      "display_name": "XB-BOX - 🎵 ACE Lyrics",
+      "description": "Lyrics with [section - arrangement note] tags; the panel inserts section tags (Chinese label, English tag); outputs lyrics only.",
+      "inputs": {
+        "lyrics_text": {
+          "name": "Lyrics"
+        }
+      },
+      "outputs": {
+        "0": {
+          "name": "lyrics"
+        }
+      }
+    },
+    "XB_AcePlan": {
+      "display_name": "XB-BOX - 🎵 ACE Plan",
+      "description": "Write the official plan via dropdowns (BPM / key / mode / metre / language) and wire it into the official node's use supplied plan input. The summary shows inside the node.",
+      "inputs": {
+        "模式": {
+          "name": "Mode"
+        },
+        "BPM数值": {
+          "name": "BPM"
+        },
+        "调性": {
+          "name": "Key"
+        },
+        "调式": {
+          "name": "Mode (major/minor)"
+        },
+        "拍号": {
+          "name": "Time Signature"
+        },
+        "语言": {
+          "name": "Language"
+        }
+      },
+      "outputs": {
+        "0": {
+          "name": "plan"
+        }
+      }
+    },
+    "XB_AceCheck": {
+      "display_name": "XB-BOX - 🎵 ACE Preflight",
+      "description": "Pass caption and lyrics through unchanged and show a two-part report (lyrics / settings) inside the node. Never blocks execution.",
+      "inputs": {
+        "caption": {
+          "name": "Caption"
+        },
+        "lyrics": {
+          "name": "Lyrics"
+        }
+      },
+      "outputs": {
+        "0": {
+          "name": "caption"
+        },
+        "1": {
+          "name": "lyrics"
+        }
+      }
+    },
+    "XB_AceExample": {
+      "display_name": "XB-BOX - 🎵 ACE Examples",
+      "description": "The official 200 examples offline: language | family · style, filling caption and lyrics in one pick.",
+      "inputs": {
+        "范例": {
+          "name": "Example"
+        },
+        "随机": {
+          "name": "Random"
+        },
+        "seed": {
+          "name": "Seed"
+        }
+      },
+      "outputs": {
+        "0": {
+          "name": "caption"
+        },
+        "1": {
+          "name": "lyrics"
+        },
+        "2": {
+          "name": "info"
+        }
+      }
+    },
+  "XB_AudioSpectrumPro": {
+    "display_name": "XB-BOX - 🎵 Audio Spectrum (Multi-mode)",
+    "description": "Renders an audio track into a dynamic spectrum image sequence (IMAGE batch) and passes the audio and FPS through unchanged, ready for video combining. 2 spectrum families with 4 modes (ring outward / inward, horizontal / mirrored bars); bar heights are normalized to each band's own peak percentage (with a 1% global-peak floor) using a fast-rise / smooth-decay envelope; log scale uses a long window for low-frequency resolution and a short window for high-frequency timing, linear covers 20Hz-12kHz; supports stereo split, color presets, glow, bass pulse and particles.",
+    "inputs": {
+      "audio": {
+        "name": "Audio",
+        "tooltip": "Input audio (waveform + sample_rate); frame count follows the audio duration"
+      },
+      "spectrum_type": {
+        "name": "Spectrum Type",
+        "tooltip": "Spectrum family: Ring / Bars; filters the options in Mode"
+      },
+      "mode": {
+        "name": "Mode",
+        "tooltip": "Render mode (linked to Spectrum Type)"
+      },
+      "color_style": {
+        "name": "Color Style",
+        "tooltip": "Color preset; choose custom to use the three color fields below"
+      },
+      "frequency_scale": {
+        "name": "Frequency Scale",
+        "tooltip": "Log: 40Hz+, long-window low bands; Linear: 20Hz-12kHz so the upper bars stay active"
+      },
+      "channel_mode": {
+        "name": "Channel Mode",
+        "tooltip": "Stereo handling: mix / left / right / split (left & right each take half the frame)"
+      },
+      "width": {
+        "name": "Width",
+        "tooltip": "Output image width (default 512 to limit memory)"
+      },
+      "height": {
+        "name": "Height",
+        "tooltip": "Output image height (default 512 to limit memory)"
+      },
+      "fps": {
+        "name": "FPS",
+        "tooltip": "Output frame rate; also sets the analysis window per frame"
+      },
+      "num_bars": {
+        "name": "Bars",
+        "tooltip": "Number of spectrum bars (48-80 gives more natural detail in log mode)"
+      },
+      "base_radius_ratio": {
+        "name": "Base Radius Ratio",
+        "tooltip": "Base radius for ring modes (ratio of the short side; reserves canvas space for the spectrum)"
+      },
+      "max_bar_ratio": {
+        "name": "Max Bar Ratio",
+        "tooltip": "Maximum bar length for ring modes (ratio of the short side, clamped inside the canvas)"
+      },
+      "line_width": {
+        "name": "Line Width",
+        "tooltip": "Base stroke width (ring modes only; hidden for bars which use slot width)"
+      },
+      "color_start": {
+        "name": "Start Color",
+        "tooltip": "Start color (used when Color Style is custom)"
+      },
+      "color_end": {
+        "name": "End Color",
+        "tooltip": "End color (used when Color Style is custom)"
+      },
+      "bg_color": {
+        "name": "Background",
+        "tooltip": "Background color (used when Color Style is custom)"
+      },
+      "transparent_bg": {
+        "name": "Transparent BG",
+        "tooltip": "Transparent background: outputs 4-channel RGBA for video overlay"
+      },
+      "glow_radius": {
+        "name": "Glow Radius",
+        "tooltip": "Glow blur radius, 0 disables glow"
+      },
+      "glow_strength": {
+        "name": "Glow Strength",
+        "tooltip": "Glow strength; values above 1 stack multiple glow layers"
+      },
+      "bass_pulse": {
+        "name": "Bass Pulse",
+        "tooltip": "How strongly low-frequency energy scales the whole graphic"
+      },
+      "band_reactive_color": {
+        "name": "Band Reactive Color",
+        "tooltip": "Dynamically tint colors from low/mid/high frequency energy"
+      },
+      "attack": {
+        "name": "Attack",
+        "tooltip": "How fast bars rise: higher is snappier (1.0 = instant, 0.85 reaches 85% in one frame)"
+      },
+      "decay": {
+        "name": "Decay",
+        "tooltip": "How much each bar keeps per frame while falling: lower falls faster and feels punchier (0.78 drops 22% per frame)"
+      },
+      "gain": {
+        "name": "Gain",
+        "tooltip": "Spectrum gain (affects dynamic compression; bar heights are finally normalized per band peak)"
+      },
+      "enable_particles": {
+        "name": "Particles",
+        "tooltip": "Particle FX: scattered inside/outside the ring for ring modes; drifting upward over the bars for bar modes"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "image"
+      },
+      "1": {
+        "name": "audio"
+      },
+      "2": {
+        "name": "fps"
+      }
+    }
+  }
+}
