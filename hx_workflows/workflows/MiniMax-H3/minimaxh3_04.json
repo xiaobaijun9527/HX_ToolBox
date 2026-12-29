@@ -6,7 +6,7 @@
   "nodes": [
     {
       "id": 2849,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         3110,
         -390
@@ -24,7 +24,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "91f7a7e585e71f49bb9005e8ea4b0c8e3b8d518e",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 55,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -41,14 +41,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 2850,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         1270,
         -620
@@ -66,7 +66,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 183,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -83,7 +83,7 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
@@ -159,7 +159,7 @@
     },
     {
       "id": 2852,
-      "type": "XB_DisableNodes",
+      "type": "HX_DisableNodes",
       "pos": [
         1300,
         650
@@ -176,8 +176,8 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "a90903755f562049af2f173564285108c1daf42d",
-        "Node name for S&R": "XB_DisableNodes",
-        "xb_nodes": [
+        "Node name for S&R": "HX_DisableNodes",
+        "hx_nodes": [
           {
             "id": "114",
             "title": "首帧图"
@@ -187,7 +187,7 @@
             "title": "尾帧图"
           }
         ],
-        "xb_off_mode": "bypass"
+        "hx_off_mode": "bypass"
       },
       "inputs": [],
       "outputs": [],
@@ -597,7 +597,7 @@
     },
     {
       "id": 2855,
-      "type": "XB_SaveVideo",
+      "type": "HX_SaveVideo",
       "pos": [
         2510,
         -270
@@ -614,8 +614,8 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "a90903755f562049af2f173564285108c1daf42d",
-        "Node name for S&R": "XB_SaveVideo",
-        "xbPinnedSize": [
+        "Node name for S&R": "HX_SaveVideo",
+        "hxPinnedSize": [
           1310,
           1450
         ]
@@ -1371,7 +1371,7 @@
         "nodes": [
           {
             "id": 166,
-            "type": "XB_VAEDecode",
+            "type": "HX_VAEDecode",
             "pos": [
               340,
               4230
@@ -1386,7 +1386,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "f6b0f5cd545d500b8609eb234505555611ae8ff9",
-              "Node name for S&R": "XB_VAEDecode"
+              "Node name for S&R": "HX_VAEDecode"
             },
             "inputs": [
               {
@@ -1479,7 +1479,7 @@
           },
           {
             "id": 195,
-            "type": "XB_PlaySound",
+            "type": "HX_PlaySound",
             "pos": [
               370,
               4380
@@ -1496,7 +1496,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "a90903755f562049af2f173564285108c1daf42d",
-              "Node name for S&R": "XB_PlaySound"
+              "Node name for S&R": "HX_PlaySound"
             },
             "inputs": [
               {
@@ -1816,7 +1816,7 @@
           },
           {
             "id": 2792,
-            "type": "XB_SageAttentionAccelerator",
+            "type": "HX_SageAttentionAccelerator",
             "pos": [
               -1600,
               4700
@@ -1831,7 +1831,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "076caf2a585f8b656f58cf8b0bcae47d31d4e0f0",
-              "Node name for S&R": "XB_SageAttentionAccelerator"
+              "Node name for S&R": "HX_SageAttentionAccelerator"
             },
             "inputs": [
               {
@@ -1874,7 +1874,7 @@
           },
           {
             "id": 2793,
-            "type": "XB_TripleLoraLoaderModelOnly",
+            "type": "HX_TripleLoraLoaderModelOnly",
             "pos": [
               -1900,
               4390
@@ -1889,7 +1889,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "35a6c6388058434d0b3a5cb64b39677726a729d5",
-              "Node name for S&R": "XB_TripleLoraLoaderModelOnly"
+              "Node name for S&R": "HX_TripleLoraLoaderModelOnly"
             },
             "inputs": [
               {

@@ -1,5 +1,5 @@
 """
-XB-ToolBox 节点状态开关
+HX-ToolBox 节点状态开关
 ======================
 源自 ComfyUI-DaSiWa-Nodes 的 NodeStatusSwitch，经授权移植。
 
@@ -22,13 +22,13 @@ class AnyType(str):
 ANY = AnyType("*")
 
 
-class XB_NodeStatusSwitch:
+class HX_NodeStatusSwitch:
     """节点状态开关 — 通过 boolean 控制目标节点的 mute/bypass 状态。
     目标节点通过将任意输出连线到本节点的 target_XX 输入来绑定。
     支持多个开关串联：enabled_out 连接下游开关的 enabled 输入。"""
 
     DESCRIPTION = (
-        "XB 节点状态开关：基于 boolean 状态对连接的目标节点执行静音或绕过操作，"
+        "HX 节点状态开关：基于 boolean 状态对连接的目标节点执行静音或绕过操作，"
         "支持开关串联（enabled_out 可链接下游开关）。"
     )
 

@@ -1,8 +1,8 @@
 """
-XB-AudioSpectrumPro — 音频频谱可视化（多模式）
+HX-AudioSpectrumPro — 音频频谱可视化（多模式）
 ================================================
 输入 AUDIO，按帧率逐帧渲染频谱/波形动态图像（IMAGE 批次），并原样透传音频与帧率，
-可直接接入 XB_VideoCombine 合成带频谱的视频（透明背景时输出 RGBA，支持 Alpha 合成）。
+可直接接入 HX_VideoCombine 合成带频谱的视频（透明背景时输出 RGBA，支持 Alpha 合成）。
 
 两种频谱类型 × 4 种渲染模式：
   ring   圆环：向外环形 / 向内环形
@@ -132,7 +132,7 @@ def _resolve_choice(value, labels, fallback):
     return fallback
 
 
-class XB_AudioSpectrumPro:
+class HX_AudioSpectrumPro:
     """音频频谱可视化 — 多模式动态频谱/波形渲染。"""
 
     SPECTRUM_TYPES = list(SPECTRUM_TYPE_LABELS.values())
@@ -777,9 +777,9 @@ class XB_AudioSpectrumPro:
 
 
 NODE_CLASS_MAPPINGS = {
-    "XB_AudioSpectrumPro": XB_AudioSpectrumPro,
+    "HX_AudioSpectrumPro": HX_AudioSpectrumPro,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_AudioSpectrumPro": "HX-BOX - 🎵 音频频谱（多模式）",
+    "HX_AudioSpectrumPro": "HX-BOX - 🎵 音频频谱（多模式）",
 }

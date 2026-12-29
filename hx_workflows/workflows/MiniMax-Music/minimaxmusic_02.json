@@ -6,7 +6,7 @@
   "nodes": [
     {
       "id": 154,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         3290,
         -580
@@ -27,7 +27,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "91f7a7e585e71f49bb9005e8ea4b0c8e3b8d518e",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 44,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -41,14 +41,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 155,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         1880,
         -730
@@ -69,7 +69,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 130,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -83,7 +83,7 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
@@ -138,10 +138,10 @@
       "title": "MiniMax Music 3",
       "properties": {},
       "widgets_values": [
-        "# **桓信工作流总说明**\n\n---\n\n# **💻桓信工具箱:** \n\n- [桓信工具箱官方网站](https://github.com/xiaobaijun9527/HX_ToolBox)  ⬅️ 点击访问 ✅ \n\n# **📂模型总仓库:** \n\n- [桓信的模型总仓库](https://pan.quark.cn/s/6ec0a5f56d08)  ⬅️ 点击访问 ✅\n\n# **📂工作流仓库:** \n\n- [桓信的工作流仓库](https://pan.quark.cn/s/65b5abcb7879)  ⬅️ 点击访问 ✅\n\n# **🌟教程传送门:** \n\n-  [桓信的视频教程](https://space.bilibili.com/302329373)  ⬅️ 点击访问 ✅\n\n---\n\n## 模型存放路径\n\n```text\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   ├── minimax_music3_dit_int8_convrot.safetensors # 适用于低显存\n│   │   └── minimax_music3_dit_fp16.safetensors\n│   ├── 📂 text_encoders/\n│   │   └── minimax_music3_text_encoder_pruned_int8_convrot.safetensors\n│   └── 📂 vae/\n│       └── minimax_music3_dav.safetensors"
+        "# **桓信工作流总说明**\n\n---\n\n# **💻桓信工具箱:** \n\n- [桓信工具箱官方网站](https://github.com/xiaobaijun9527/HX_ToolBox)  ⬅️ 点击访问 ✅ \n\n# **📂模型总仓库:** \n\n- [桓信的模型总仓库](https://pan.quark.cn/s/679fe349b23a)  ⬅️ 点击访问 ✅\n\n# **📂工作流仓库:** \n\n- [桓信的工作流仓库](https://pan.quark.cn/s/ccbc91bde88d)  ⬅️ 点击访问 ✅\n\n# **🌟教程传送门:** \n\n-  [桓信的视频教程](https://www.hxsaa.com/)  ⬅️ 点击访问 ✅\n\n---\n\n## 模型存放路径\n\n```text\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   ├── minimax_music3_dit_int8_convrot.safetensors # 适用于低显存\n│   │   └── minimax_music3_dit_fp16.safetensors\n│   ├── 📂 text_encoders/\n│   │   └── minimax_music3_text_encoder_pruned_int8_convrot.safetensors\n│   └── 📂 vae/\n│       └── minimax_music3_dav.safetensors"
       ],
       "widgets_values_named": {
-        "text": "# **桓信工作流总说明**\n\n---\n\n# **💻桓信工具箱:** \n\n- [桓信工具箱官方网站](https://github.com/xiaobaijun9527/HX_ToolBox)  ⬅️ 点击访问 ✅ \n\n# **📂模型总仓库:** \n\n- [桓信的模型总仓库](https://pan.quark.cn/s/6ec0a5f56d08)  ⬅️ 点击访问 ✅\n\n# **📂工作流仓库:** \n\n- [桓信的工作流仓库](https://pan.quark.cn/s/65b5abcb7879)  ⬅️ 点击访问 ✅\n\n# **🌟教程传送门:** \n\n-  [桓信的视频教程](https://space.bilibili.com/302329373)  ⬅️ 点击访问 ✅\n\n---\n\n## 模型存放路径\n\n```text\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   ├── minimax_music3_dit_int8_convrot.safetensors # 适用于低显存\n│   │   └── minimax_music3_dit_fp16.safetensors\n│   ├── 📂 text_encoders/\n│   │   └── minimax_music3_text_encoder_pruned_int8_convrot.safetensors\n│   └── 📂 vae/\n│       └── minimax_music3_dav.safetensors"
+        "text": "# **桓信工作流总说明**\n\n---\n\n# **💻桓信工具箱:** \n\n- [桓信工具箱官方网站](https://github.com/xiaobaijun9527/HX_ToolBox)  ⬅️ 点击访问 ✅ \n\n# **📂模型总仓库:** \n\n- [桓信的模型总仓库](https://pan.quark.cn/s/679fe349b23a)  ⬅️ 点击访问 ✅\n\n# **📂工作流仓库:** \n\n- [桓信的工作流仓库](https://pan.quark.cn/s/ccbc91bde88d)  ⬅️ 点击访问 ✅\n\n# **🌟教程传送门:** \n\n-  [桓信的视频教程](https://www.hxsaa.com/)  ⬅️ 点击访问 ✅\n\n---\n\n## 模型存放路径\n\n```text\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   ├── minimax_music3_dit_int8_convrot.safetensors # 适用于低显存\n│   │   └── minimax_music3_dit_fp16.safetensors\n│   ├── 📂 text_encoders/\n│   │   └── minimax_music3_text_encoder_pruned_int8_convrot.safetensors\n│   └── 📂 vae/\n│       └── minimax_music3_dav.safetensors"
       },
       "color": "#222",
       "bgcolor": "#000"

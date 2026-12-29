@@ -1,1 +1,1 @@
-# XB CosyVoice3 Nodes
+# HX CosyVoice3 Nodes

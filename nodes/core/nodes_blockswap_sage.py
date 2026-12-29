@@ -1,7 +1,7 @@
 """
-XB_Sage_BlockSwap — Sage + 分块 黄金搭档
+HX_Sage_BlockSwap — Sage + 分块 黄金搭档
 
-将 XB_SageAttentionAccelerator（Sage注意力加速）与 XB_UNetBlockSwap（物理分块交换）
+将 HX_SageAttentionAccelerator（Sage注意力加速）与 HX_UNetBlockSwap（物理分块交换）
 合并为一个节点，实现两个节点串联的效果：先挂载注意力加速补丁，再做分块显存优化。
 
 加速方式:
@@ -35,14 +35,14 @@ from .nodes_blockswap import (
 # 合并节点
 # ──────────────────────────────────────────────
 
-class XB_Sage_BlockSwap:
+class HX_Sage_BlockSwap:
     """Sage + 分块 黄金搭档。
 
     输入一个模型，同时应用：
       1. SageAttention 加速：用 sageattn 替换原生注意力计算，加速推理
       2. 物理分块交换（Block Swap）：将指定数量的模型块卸载到系统内存，节省显存
 
-    效果等同于先接 XB_SageAttentionAccelerator 再接 XB_UNetBlockSwap。
+    效果等同于先接 HX_SageAttentionAccelerator 再接 HX_UNetBlockSwap。
     """
 
     # ── Sage 预设配置表 ──
@@ -107,7 +107,7 @@ class XB_Sage_BlockSwap:
         return (model,)
 
     # ════════════════════════════════════════════
-    # 分块交换逻辑（来自 XB_UNetBlockSwap）
+    # 分块交换逻辑（来自 HX_UNetBlockSwap）
     # ════════════════════════════════════════════
 
     def _apply_block_swap(self, model: ModelPatcher, blocks_to_swap: int) -> ModelPatcher:
@@ -116,11 +116,11 @@ class XB_Sage_BlockSwap:
 
         # ── 0 = 关闭分块功能：直接跳过，不做任何检测、不输出动态显存休眠警告 ──
         if blocks_to_swap == 0:
-            print("\033[96m[XB Sage+分块]\033[0m: 分块数量 = 0，分块功能已关闭 (仅保留注意力加速)")
+            print("\033[96m[HX Sage+分块]\033[0m: 分块数量 = 0，分块功能已关闭 (仅保留注意力加速)")
             return model
 
         if _is_dynamic_vram_active(model):
-            print("\033[93m[XB Sage+分块]\033[0m: ⚠️ 检测到 DynamicVRAM（comfy-aimdo）已启用，分块功能已休眠（仅保留注意力加速）。\n"
+            print("\033[93m[HX Sage+分块]\033[0m: ⚠️ 检测到 DynamicVRAM（comfy-aimdo）已启用，分块功能已休眠（仅保留注意力加速）。\n"
                   "   动态显存下权重本来就在系统内存里、按块流式加载，再把 block 搬到内存是无操作、省不到显存。\n"
                   "   需要降显存：降低分辨率/帧数，或使用降低激活峰值的节点。")
             return model
@@ -128,7 +128,7 @@ class XB_Sage_BlockSwap:
         def swap_blocks(model_patcher: ModelPatcher, device_to, lowvram_model_memory,
                         force_patch_weights, full_load):
             if _is_dynamic_vram_active(model_patcher):
-                print("\033[93m[XB Sage+分块]\033[0m: 加载时检测到动态显存，跳过分块。")
+                print("\033[93m[HX Sage+分块]\033[0m: 加载时检测到动态显存，跳过分块。")
                 return
 
             diffusion_model = getattr(model_patcher.model, 'diffusion_model', None)
@@ -137,49 +137,49 @@ class XB_Sage_BlockSwap:
 
             unsupported_name = _is_unsupported_model(diffusion_model)
             if unsupported_name:
-                print(f"\033[93m[XB Sage+分块]\033[0m: 模型 ({unsupported_name}) "
+                print(f"\033[93m[HX Sage+分块]\033[0m: 模型 ({unsupported_name}) "
                       f"属于高耦合架构，不支持物理分块。已自动跳过！")
                 return
 
             all_blocks = _collect_blocks(diffusion_model)
             if not all_blocks:
-                print("\033[93m[XB Sage+分块]\033[0m: 未找到可卸载的 block 容器，已跳过。")
+                print("\033[93m[HX Sage+分块]\033[0m: 未找到可卸载的 block 容器，已跳过。")
                 return
 
             total_blocks = len(all_blocks)
             effective = min(blocks_to_swap, total_blocks)
             tag = "匹配最大可分块参数" if blocks_to_swap > total_blocks else "匹配用户设置的参数"
 
-            print(f"\033[96m[XB Sage+分块]\033[0m: 静态物理分块交换已激活！"
+            print(f"\033[96m[HX Sage+分块]\033[0m: 静态物理分块交换已激活！"
                   f"已找到 {total_blocks} 个引擎模块，分割 {effective} 个分块（{tag}）。")
 
             effective, freed = _offload_blocks(model_patcher, all_blocks, blocks_to_swap,
                                                lowvram_model_memory, "Sage+分块")
-            print(f"\033[96m[XB Sage+分块]\033[0m: 已卸载 {effective} 个分块，释放显存 {_fmt_gb(freed)}。")
+            print(f"\033[96m[HX Sage+分块]\033[0m: 已卸载 {effective} 个分块，释放显存 {_fmt_gb(freed)}。")
 
         model = model.clone()
         model.add_callback(CallbacksMP.ON_LOAD, swap_blocks)
 
-        print(f"\033[96m[XB Sage+分块]\033[0m: ✅ Block Swap 回调已挂载 "
+        print(f"\033[96m[HX Sage+分块]\033[0m: ✅ Block Swap 回调已挂载 "
               f"(blocks_to_swap={blocks_to_swap})")
         return model
 
     # ════════════════════════════════════════════
-    # Sage 加速逻辑（来自 XB_SageAttentionAccelerator）
+    # Sage 加速逻辑（来自 HX_SageAttentionAccelerator）
     # ════════════════════════════════════════════
 
     def _apply_sage_attention(self, model: ModelPatcher, preset: str) -> ModelPatcher:
         if preset == "关闭":
-            print("\033[96m[XB Sage+分块]\033[0m: SageAttention 已关闭，仅启用分块功能")
+            print("\033[96m[HX Sage+分块]\033[0m: SageAttention 已关闭，仅启用分块功能")
             return model
 
         # 全局容错
         try:
             return self._do_sage_patch(model, preset)
         except Exception as e:
-            print(f"\n\033[93m[XB Sage+分块 警告] SageAttention 异常，自动跳过！"
+            print(f"\n\033[93m[HX Sage+分块 警告] SageAttention 异常，自动跳过！"
                   f"分块功能仍然生效。\033[0m")
-            print(f"\033[93m[XB Sage+分块 错误信息]\033[0m {e}")
+            print(f"\033[93m[HX Sage+分块 错误信息]\033[0m {e}")
             traceback.print_exc()
             return model
 
@@ -202,7 +202,7 @@ class XB_Sage_BlockSwap:
         attention_function = attn_mod.get_attention_function(backend_name, None)
 
         if attention_function is None:
-            print(f"\033[93m[XB Sage+分块]\033[0m: '{preset}' 当前不可用 "
+            print(f"\033[93m[HX Sage+分块]\033[0m: '{preset}' 当前不可用 "
                   f"(需 Nvidia/AMD GPU 且安装 comfy_kitchen)，已回退 pytorch attention")
             attention_function = attn_mod.get_attention_function("pytorch")
             preset = "pytorch attention (回退)"
@@ -213,7 +213,7 @@ class XB_Sage_BlockSwap:
         # 必须用官方 setter: 它会正确传递 container_function (INT8 kernel 依赖)
         m.set_model_optimized_attention(attention_function)
 
-        print(f"\033[96m[XB Sage+分块]\033[0m: 注意力引擎切换至 \033[92m{preset}\033[0m "
+        print(f"\033[96m[HX Sage+分块]\033[0m: 注意力引擎切换至 \033[92m{preset}\033[0m "
               f"(官方 ModelAttentionBackend)")
         return m
 
@@ -276,7 +276,7 @@ class XB_Sage_BlockSwap:
         m.model_options["transformer_options"]["optimized_attention_override"] = \
             lambda func, *args, **kwargs: attention_sage(*args, fallback=func, **kwargs)
 
-        print("\033[96m[XB Sage+分块]\033[0m: SageAttention 引擎切换至 \033[92m自动 (KJNodes auto)\033[0m")
+        print("\033[96m[HX Sage+分块]\033[0m: SageAttention 引擎切换至 \033[92m自动 (KJNodes auto)\033[0m")
         return m
 
     # ── 内置/自定模式（sage_config 参数） ──
@@ -305,7 +305,7 @@ class XB_Sage_BlockSwap:
 
             if dim_head not in (16, 32, 64, 128, 256):
                 if "dim_head" not in _warned:
-                    print("\033[93m[XB Sage+分块]\033[0m: Unsupported head_dim ({}) "
+                    print("\033[93m[HX Sage+分块]\033[0m: Unsupported head_dim ({}) "
                           "— falling back to SDPA.".format(dim_head))
                     _warned["dim_head"] = True
                 return func(q, k, v, heads, mask=mask, attn_precision=attn_precision,
@@ -313,7 +313,7 @@ class XB_Sage_BlockSwap:
 
             if mask is not None:
                 if "mask" not in _warned:
-                    print("\033[93m[XB Sage+分块]\033[0m: Attention mask detected "
+                    print("\033[93m[HX Sage+分块]\033[0m: Attention mask detected "
                           "— falling back to SDPA.")
                     _warned["mask"] = True
                 return func(q, k, v, heads, mask=mask, attn_precision=attn_precision,
@@ -347,5 +347,5 @@ class XB_Sage_BlockSwap:
             m.model_options["transformer_options"] = {}
         m.model_options["transformer_options"]["optimized_attention_override"] = attention_override_sage
 
-        print(f"\033[96m[XB Sage+分块]\033[0m: SageAttention 引擎切换至 \033[92m{preset}\033[0m")
+        print(f"\033[96m[HX Sage+分块]\033[0m: SageAttention 引擎切换至 \033[92m{preset}\033[0m")
         return m

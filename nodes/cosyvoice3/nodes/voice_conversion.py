@@ -1,5 +1,5 @@
 """
-XB CosyVoice3 Voice Conversion Node
+HX CosyVoice3 Voice Conversion Node
 Convert one voice to sound like another (voice-to-voice)
 """
 
@@ -24,7 +24,7 @@ except (ImportError, ValueError):
 import comfy.utils
 
 
-class XB_CosyVoice3_VoiceConversion:
+class HX_CosyVoice3_VoiceConversion:
     """
     Voice conversion - convert source voice to target voice
     """
@@ -32,7 +32,7 @@ class XB_CosyVoice3_VoiceConversion:
     RETURN_TYPES = ("AUDIO",)
     RETURN_NAMES = ("audio",)
     FUNCTION = "convert_voice"
-    CATEGORY = "🔊XB CosyVoice3/Synthesis"
+    CATEGORY = "🔊HX CosyVoice3/Synthesis"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -87,8 +87,8 @@ class XB_CosyVoice3_VoiceConversion:
             Tuple containing audio dict
         """
         print(f"\n{'='*60}")
-        print(f"[XB CosyVoice3 VC] Converting voice...")
-        print(f"[XB CosyVoice3 VC] Speed: {speed}x")
+        print(f"[HX CosyVoice3 VC] Converting voice...")
+        print(f"[HX CosyVoice3 VC] Speed: {speed}x")
         print(f"{'='*60}\n")
 
         # Check audio durations BEFORE try block so errors propagate to ComfyUI
@@ -130,24 +130,24 @@ class XB_CosyVoice3_VoiceConversion:
 
             # Step 1: Prepare audio
             pbar.update_absolute(0, 3)
-            print(f"[XB CosyVoice3 VC] Model sample rate: {sample_rate} Hz")
+            print(f"[HX CosyVoice3 VC] Model sample rate: {sample_rate} Hz")
 
             # Check if model supports voice conversion
             if not hasattr(cosyvoice_model, 'inference_vc'):
                 raise RuntimeError("Model does not support voice conversion")
 
             # Prepare source and target audio - use model's sample rate
-            print(f"[XB CosyVoice3 VC] Preparing source audio ({source_duration:.1f}s)...")
+            print(f"[HX CosyVoice3 VC] Preparing source audio ({source_duration:.1f}s)...")
             _, _, source_temp = prepare_audio_for_cosyvoice(source_audio, target_sample_rate=sample_rate)
 
-            print(f"[XB CosyVoice3 VC] Preparing target audio ({target_duration:.1f}s)...")
+            print(f"[HX CosyVoice3 VC] Preparing target audio ({target_duration:.1f}s)...")
             _, _, target_temp = prepare_audio_for_cosyvoice(target_audio, target_sample_rate=sample_rate)
 
             pbar.update_absolute(1, 3)
 
             # Step 2: Perform voice conversion
             pbar.update_absolute(1, 3)
-            print(f"[XB CosyVoice3 VC] Running voice conversion...")
+            print(f"[HX CosyVoice3 VC] Running voice conversion...")
 
             output = cosyvoice_model.inference_vc(
                 source_wav=source_temp,
@@ -162,12 +162,12 @@ class XB_CosyVoice3_VoiceConversion:
             for chunk in output:
                 chunk_count += 1
                 all_speech.append(chunk['tts_speech'])
-                print(f"[XB CosyVoice3 VC] Processed chunk {chunk_count}")
+                print(f"[HX CosyVoice3 VC] Processed chunk {chunk_count}")
 
             # Concatenate all chunks
             if len(all_speech) > 1:
                 waveform = torch.cat(all_speech, dim=-1)
-                print(f"[XB CosyVoice3 VC] Combined {len(all_speech)} chunks")
+                print(f"[HX CosyVoice3 VC] Combined {len(all_speech)} chunks")
             else:
                 waveform = all_speech[0]
 
@@ -188,16 +188,16 @@ class XB_CosyVoice3_VoiceConversion:
             pbar.update_absolute(3, 3)
 
             print(f"\n{'='*60}")
-            print(f"[XB CosyVoice3 VC] Voice conversion successful!")
-            print(f"[XB CosyVoice3 VC] Duration: {duration:.2f} seconds")
-            print(f"[XB CosyVoice3 VC] Sample rate: {sample_rate} Hz")
+            print(f"[HX CosyVoice3 VC] Voice conversion successful!")
+            print(f"[HX CosyVoice3 VC] Duration: {duration:.2f} seconds")
+            print(f"[HX CosyVoice3 VC] Sample rate: {sample_rate} Hz")
             print(f"{'='*60}\n")
 
             return (audio,)
 
         except Exception as e:
             error_msg = f"语音转换失败: {str(e)}"
-            print(f"[XB CosyVoice3 VC] [!] {error_msg}")
+            print(f"[HX CosyVoice3 VC] [!] {error_msg}")
             empty_audio = {"waveform": torch.zeros(1, 1, 22050), "sample_rate": 22050}
             return (empty_audio,)
 

@@ -29,12 +29,12 @@ import folder_paths
 import nodes as comfy_nodes
 from comfy_api.latest import io, InputImpl, Types
 
-from ...libs.xb_paths import resolve_filename_prefix
+from ...libs.hx_paths import resolve_filename_prefix
 from .nodes_batch_save_video import (
     _FORMAT_INPUT,
     _pick_scalar,
     _resolve_save_settings,
-    XB_BatchSaveVideo,
+    HX_BatchSaveVideo,
 )
 from .nodes_batch_video_slicer import _decode_range, _probe_length, _unpack
 
@@ -51,13 +51,13 @@ def _list_or_empty(folder_key):
     return names or [""]
 
 
-class XB_LongVideoVSRUpscale(io.ComfyNode):
+class HX_LongVideoVSRUpscale(io.ComfyNode):
     """长视频逐段放大保存（RelayVSR）— 单节点内循环，内存只占 1 段。"""
 
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="XB_LongVideoVSRUpscale",
+            node_id="HX_LongVideoVSRUpscale",
             display_name="HX-BOX - 🎬 长视频逐段放大保存（RelayVSR）",
             category="HX_ToolBox/Video",
             search_aliases=["long video vsr", "长视频放大", "逐段放大", "relayvsr batch", "long video upscale"],
@@ -143,7 +143,7 @@ class XB_LongVideoVSRUpscale(io.ComfyNode):
                     display_name="细节强度", tooltip="VSR 解码保留多少模型补充的细节，1 = 全部。",
                 ),
                 io.String.Input(
-                    "filename_prefix", default="video/XB_VSR",
+                    "filename_prefix", default="video/HX_VSR",
                     display_name="文件名前缀", tooltip="保存到 output 目录下的路径前缀，序号自动递增。",
                 ),
                 io.Combo.Input(
@@ -178,7 +178,7 @@ class XB_LongVideoVSRUpscale(io.ComfyNode):
     def execute(cls, video, unet_name="", unet_weight_dtype="default", vae_name="",
                 start_time=0.0, duration=5.0, count=4,
                 steps=1, cfg=1.0, sampler_name="euler", scheduler="simple",
-                seed=0, seed_increment=True, detail=1.0, filename_prefix="video/XB_VSR",
+                seed=0, seed_increment=True, detail=1.0, filename_prefix="video/HX_VSR",
                 bit_depth="auto", color_space="sRGB", chroma_subsampling="auto", format="auto"):
         from comfy_extras.nodes_wan import RelayVSRConditioning, VSRDecode
 
@@ -197,16 +197,16 @@ class XB_LongVideoVSRUpscale(io.ComfyNode):
         bit_depth = _pick_scalar(bit_depth, 0, "auto")
         color_space = _pick_scalar(color_space, 0, "sRGB")
         chroma = _pick_scalar(chroma_subsampling, 0, "auto")
-        prefix = _pick_scalar(filename_prefix, 0, "video/XB_VSR") or "video/XB_VSR"
+        prefix = _pick_scalar(filename_prefix, 0, "video/HX_VSR") or "video/HX_VSR"
         if bit_depth == "auto":
             bit_depth = 10 if color_space in ("HDR", "HDR PQ") else 8
         chroma = chroma if chroma in ("444", "422", "420") else None
         format_name, codec_name, crf = _resolve_save_settings(_pick_scalar(format, 0, "auto"))
         extension = Types.VideoContainer.get_extension(format_name)
 
-        from ...libs.xb_paths import resolve_filename_prefix  # noqa: F811 (保持局部引用避免循环导入)
+        from ...libs.hx_paths import resolve_filename_prefix  # noqa: F811 (保持局部引用避免循环导入)
         prefix = resolve_filename_prefix(prefix)
-        metadata = XB_BatchSaveVideo._metadata()
+        metadata = HX_BatchSaveVideo._metadata()
 
         rate, total_frames = _probe_length(video, DEFAULT_FPS)
         if total_frames <= 0:

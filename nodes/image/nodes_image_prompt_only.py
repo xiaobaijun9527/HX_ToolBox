@@ -15,7 +15,7 @@ from .nodes_image_prompt_preset import (
     MODE_TEXT2IMG,
     OUTPUT_LANGS,
     PRESET_MODES,
-    XB_ImagePromptPreset,
+    HX_ImagePromptPreset,
     _norm_combo,
     build_prompt,
     preset_text_of,
@@ -25,7 +25,7 @@ from .nodes_image_prompt_preset import (
 LATENT_FIELDS = ("latent_kind", "aspect_ratio", "width", "height", "batch_size")
 
 
-class XB_Text2ImagePromptPreset(XB_ImagePromptPreset):
+class HX_Text2ImagePromptPreset(HX_ImagePromptPreset):
     """文生图提示词预设：只有提示词输出（无 latent 相关参数与端口）。"""
 
     @classmethod
@@ -63,12 +63,12 @@ class XB_Text2ImagePromptPreset(XB_ImagePromptPreset):
         preset_text = preset_text_of(preset_mode, output_lang, three_view_text)
         prompt = build_prompt(output_lang, preset_mode, preset_text, internal_prompt)
 
-        print(f"[XB-文生图提示词预设] 模式 {preset_mode}丨语言 {output_lang}丨提示词 {len(prompt)} 字")
+        print(f"[HX-文生图提示词预设] 模式 {preset_mode}丨语言 {output_lang}丨提示词 {len(prompt)} 字")
         if prompt:
-            print(f"[XB-文生图提示词预设] 提示词：{prompt[:200]}{'…' if len(prompt) > 200 else ''}")
+            print(f"[HX-文生图提示词预设] 提示词：{prompt[:200]}{'…' if len(prompt) > 200 else ''}")
 
         return (prompt,)
 
 
-NODE_CLASS_MAPPINGS = {"XB_Text2ImagePromptPreset": XB_Text2ImagePromptPreset}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_Text2ImagePromptPreset": "HX-BOX - 🖼️ 文生图提示词预设"}
+NODE_CLASS_MAPPINGS = {"HX_Text2ImagePromptPreset": HX_Text2ImagePromptPreset}
+NODE_DISPLAY_NAME_MAPPINGS = {"HX_Text2ImagePromptPreset": "HX-BOX - 🖼️ 文生图提示词预设"}

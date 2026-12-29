@@ -1,5 +1,5 @@
 """
-XB CosyVoice3 Speaker Instruct2 Node
+HX CosyVoice3 Speaker Instruct2 Node
 Combine speaker preset loading (like Speaker Clone) with instruct-based style
 control (like Instruct2), using inference_instruct2 with zero_shot_spk_id.
 """
@@ -53,7 +53,7 @@ def is_cosyvoice3_model(model_info: Dict[str, Any]) -> bool:
     return "cosyvoice3" in version or "fun-cosyvoice3" in version
 
 
-class XB_CosyVoice3_SpeakerInstruct2:
+class HX_CosyVoice3_SpeakerInstruct2:
     """
     Synthesize speech using a saved speaker preset for voice timbre,
     combined with instruct text for style/emotion control.
@@ -64,7 +64,7 @@ class XB_CosyVoice3_SpeakerInstruct2:
     RETURN_TYPES = ("AUDIO",)
     RETURN_NAMES = ("audio",)
     FUNCTION = "speaker_instruct2"
-    CATEGORY = "🔊XB CosyVoice3/Synthesis"
+    CATEGORY = "🔊HX CosyVoice3/Synthesis"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -86,7 +86,7 @@ class XB_CosyVoice3_SpeakerInstruct2:
                                    "Examples: '请非常伤心地说这句话。', 'Please say this in a very soft voice.'"
                 }),
                 "speaker_preset": (presets, {
-                    "description": "Speaker preset saved by XB CosyVoice3 Save Speaker"
+                    "description": "Speaker preset saved by HX CosyVoice3 Save Speaker"
                 }),
                 "speed": ("FLOAT", {
                     "default": 1.0,
@@ -122,18 +122,18 @@ class XB_CosyVoice3_SpeakerInstruct2:
     ) -> Tuple[Dict[str, Any]]:
 
         print(f"\n{'='*60}")
-        print(f"[XB CosyVoice3 SpeakerInstruct2] Synthesizing...")
-        print(f"[XB CosyVoice3 SpeakerInstruct2] Preset  : {speaker_preset}")
-        print(f"[XB CosyVoice3 SpeakerInstruct2] Text    : {text[:50]}{'...' if len(text) > 50 else ''}")
-        print(f"[XB CosyVoice3 SpeakerInstruct2] Instruct: {instruct_text[:80]}{'...' if len(instruct_text) > 80 else ''}")
-        print(f"[XB CosyVoice3 SpeakerInstruct2] Speed   : {speed}x")
+        print(f"[HX CosyVoice3 SpeakerInstruct2] Synthesizing...")
+        print(f"[HX CosyVoice3 SpeakerInstruct2] Preset  : {speaker_preset}")
+        print(f"[HX CosyVoice3 SpeakerInstruct2] Text    : {text[:50]}{'...' if len(text) > 50 else ''}")
+        print(f"[HX CosyVoice3 SpeakerInstruct2] Instruct: {instruct_text[:80]}{'...' if len(instruct_text) > 80 else ''}")
+        print(f"[HX CosyVoice3 SpeakerInstruct2] Speed   : {speed}x")
         print(f"{'='*60}\n")
 
         # Validate inputs
         if speaker_preset == "[none]":
             raise ValueError(
                 "No speaker presets found. "
-                "Please use the XB CosyVoice3 Save Speaker node to create one first."
+                "Please use the HX CosyVoice3 Save Speaker node to create one first."
             )
         if not instruct_text or not instruct_text.strip():
             raise ValueError(
@@ -169,18 +169,18 @@ class XB_CosyVoice3_SpeakerInstruct2:
             if not os.path.isfile(pt_path):
                 raise FileNotFoundError(
                     f"Speaker preset file not found: {pt_path}\n"
-                    f"Please run XB CosyVoice3 Save Speaker to create it."
+                    f"Please run HX CosyVoice3 Save Speaker to create it."
                 )
 
-            print(f"[XB CosyVoice3 SpeakerInstruct2] Loading preset from: {pt_path}")
+            print(f"[HX CosyVoice3 SpeakerInstruct2] Loading preset from: {pt_path}")
             load_device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
             spk2info = torch.load(pt_path, map_location=load_device)
             spk_id = next(iter(spk2info))
-            print(f"[XB CosyVoice3 SpeakerInstruct2] Speaker ID: '{spk_id}'")
+            print(f"[HX CosyVoice3 SpeakerInstruct2] Speaker ID: '{spk_id}'")
 
             # Inject preset into model frontend
             cosyvoice_model.frontend.spk2info = spk2info
-            print(f"[XB CosyVoice3 SpeakerInstruct2] Injected spk2info into model frontend")
+            print(f"[HX CosyVoice3 SpeakerInstruct2] Injected spk2info into model frontend")
 
             # Step 2: Format instruct_text based on model version
             # NOTE: Because we pass zero_shot_spk_id, frontend_zero_shot skips instruct_text
@@ -202,11 +202,11 @@ class XB_CosyVoice3_SpeakerInstruct2:
             is_v3 = model.get("is_cosyvoice3", False) or is_cosyvoice3_model(model)
             if is_v3:
                 formatted_instruct = SYSTEM_PROMPT + "\n" + raw_instruct + ENDOFPROMPT
-                print(f"[XB CosyVoice3 SpeakerInstruct2] Using CosyVoice3 instruct mode")
+                print(f"[HX CosyVoice3 SpeakerInstruct2] Using CosyVoice3 instruct mode")
             else:
                 formatted_instruct = f"{raw_instruct}{ENDOFPROMPT}"
-                print(f"[XB CosyVoice3 SpeakerInstruct2] Using CosyVoice2 instruct mode")
-            print(f"[XB CosyVoice3 SpeakerInstruct2] Formatted instruct: {formatted_instruct[:100]}")
+                print(f"[HX CosyVoice3 SpeakerInstruct2] Using CosyVoice2 instruct mode")
+            print(f"[HX CosyVoice3 SpeakerInstruct2] Formatted instruct: {formatted_instruct[:100]}")
 
             # Overwrite prompt_text in spk2info with the formatted instruct tokens.
             # This is necessary because frontend_zero_shot ignores instruct_text when
@@ -214,10 +214,10 @@ class XB_CosyVoice3_SpeakerInstruct2:
             prompt_text_token, prompt_text_token_len = cosyvoice_model.frontend._extract_text_token(formatted_instruct)
             cosyvoice_model.frontend.spk2info[spk_id]['prompt_text'] = prompt_text_token
             cosyvoice_model.frontend.spk2info[spk_id]['prompt_text_len'] = prompt_text_token_len
-            print(f"[XB CosyVoice3 SpeakerInstruct2] Overwrote prompt_text with formatted instruct tokens")
+            print(f"[HX CosyVoice3 SpeakerInstruct2] Overwrote prompt_text with formatted instruct tokens")
 
             # Step 3: Run inference_instruct2 with zero_shot_spk_id, no prompt_wav
-            print(f"[XB CosyVoice3 SpeakerInstruct2] Running inference_instruct2...")
+            print(f"[HX CosyVoice3 SpeakerInstruct2] Running inference_instruct2...")
             output = cosyvoice_model.inference_instruct2(
                 tts_text=text,
                 instruct_text=formatted_instruct,
@@ -234,14 +234,14 @@ class XB_CosyVoice3_SpeakerInstruct2:
             for chunk in output:
                 chunk_count += 1
                 all_speech.append(chunk["tts_speech"])
-                print(f"[XB CosyVoice3 SpeakerInstruct2] Processed chunk {chunk_count}")
+                print(f"[HX CosyVoice3 SpeakerInstruct2] Processed chunk {chunk_count}")
 
             if not all_speech:
                 raise RuntimeError("No audio was generated. Check model and inputs.")
 
             if len(all_speech) > 1:
                 waveform = torch.cat(all_speech, dim=-1)
-                print(f"[XB CosyVoice3 SpeakerInstruct2] Combined {len(all_speech)} chunks")
+                print(f"[HX CosyVoice3 SpeakerInstruct2] Combined {len(all_speech)} chunks")
             else:
                 waveform = all_speech[0]
 
@@ -256,15 +256,15 @@ class XB_CosyVoice3_SpeakerInstruct2:
             pbar.update_absolute(3, 3)
 
             print(f"\n{'='*60}")
-            print(f"[XB CosyVoice3 SpeakerInstruct2] Speech generated successfully!")
-            print(f"[XB CosyVoice3 SpeakerInstruct2] Duration    : {duration:.2f} seconds")
-            print(f"[XB CosyVoice3 SpeakerInstruct2] Sample rate : {sample_rate} Hz")
+            print(f"[HX CosyVoice3 SpeakerInstruct2] Speech generated successfully!")
+            print(f"[HX CosyVoice3 SpeakerInstruct2] Duration    : {duration:.2f} seconds")
+            print(f"[HX CosyVoice3 SpeakerInstruct2] Sample rate : {sample_rate} Hz")
             print(f"{'='*60}\n")
 
             return (audio,)
 
         except Exception as e:
             error_msg = f"说话人指令合成失败: {str(e)}"
-            print(f"[XB CosyVoice3 SpeakerInstruct2] [!] {error_msg}")
+            print(f"[HX CosyVoice3 SpeakerInstruct2] [!] {error_msg}")
             empty_audio = {"waveform": torch.zeros(1, 1, 22050), "sample_rate": 22050}
             return (empty_audio,)

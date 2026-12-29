@@ -33,9 +33,9 @@ def _load_image_tensor(file_path):
 
 
 # ============================================================
-# XB_BatchFolderLoader — 图片序列加载（单张步进）
+# HX_BatchFolderLoader — 图片序列加载（单张步进）
 # ============================================================
-class XB_BatchFolderLoader:
+class HX_BatchFolderLoader:
     @classmethod
     def INPUT_TYPES(s):
         return {
@@ -91,9 +91,9 @@ class XB_BatchFolderLoader:
 
 
 # ============================================================
-# XB_BatchFolderBatchLoader — 图片批量加载（一次读取多张）
+# HX_BatchFolderBatchLoader — 图片批量加载（一次读取多张）
 # ============================================================
-class XB_BatchFolderBatchLoader:
+class HX_BatchFolderBatchLoader:
     """选择文件夹后一次性批量加载多张图片，合并成一个图像批次传给下游（等价于批量图像节点接多张图）。"""
 
     @classmethod

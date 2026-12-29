@@ -1,5 +1,5 @@
 """
-Audio Utilities for XB CosyVoice3
+Audio Utilities for HX CosyVoice3
 Handles audio format conversions and processing
 """
 

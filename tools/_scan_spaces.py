@@ -12,11 +12,11 @@ FILES = [
     "nodes_image_prompt_preset.py",
     "nodes_qwen_prompt_preset.py",
     "nodes_image_prompt_preset_pro.py",
-    "js/xb_image_prompt_preset.js",
-    "js/xb_qwen_prompt_preset.js",
-    "js/xb_image_prompt_preset_pro.js",
-    "_xbr_qwen_block.js",
-    "_xbr_pro_block.js",
+    "js/hx_image_prompt_preset.js",
+    "js/hx_qwen_prompt_preset.js",
+    "js/hx_image_prompt_preset_pro.js",
+    "_hxr_qwen_block.js",
+    "_hxr_pro_block.js",
 ]
 
 for rel in FILES:

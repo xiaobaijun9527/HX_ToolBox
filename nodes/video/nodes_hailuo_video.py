@@ -1,5 +1,5 @@
 """
-XB-ToolBox 海螺H3视频参数节点
+HX-ToolBox 海螺H3视频参数节点
 ==============================
 分辨率公式复刻官方 ResolutionSelector（MP×1024² → sqrt → round/multiple）。
 时间调节（步长0.5秒），帧数自动推算。
@@ -22,7 +22,7 @@ ASPECT_RATIOS = {
 }
 
 
-class XB_HailuoH3VideoParams:
+class HX_HailuoH3VideoParams:
     """海螺H3视频参数 — ResolutionSelector 分辨率公式 + 时间控制。"""
 
     @classmethod

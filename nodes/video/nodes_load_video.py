@@ -8,7 +8,7 @@ HX-BOX 加载视频
 强制帧率 → 输出宽度 → 输出高度 → 帧数上限 → 跳过帧数 → 间隔取帧。
 
 预览行为与「保存视频」一致：自动播放开关 + 鼠标悬停在画面上才出声
-（由 js/xb_video_preview.js 控制），节点宽高可自由缩放。
+（由 js/hx_video_preview.js 控制），节点宽高可自由缩放。
 """
 
 import math
@@ -111,13 +111,13 @@ def _trim_audio(audio, start_seconds, duration_seconds):
     return {"waveform": waveform[..., start:end], "sample_rate": sample_rate}
 
 
-class XB_LoadVideo(io.ComfyNode):
+class HX_LoadVideo(io.ComfyNode):
     """加载视频 — 官方 Load Video + Get Video Components 的组合套皮。"""
 
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="XB_LoadVideo",
+            node_id="HX_LoadVideo",
             search_aliases=["load video", "加载视频", "读取视频", "get video components", "视频抽帧"],
             display_name="HX-BOX - 🎬 加载视频",
             category="HX_ToolBox/Video",
@@ -209,7 +209,7 @@ class XB_LoadVideo(io.ComfyNode):
     @classmethod
     def execute(cls, file, force_rate=0.0, custom_width=0, custom_height=0,
                 frame_load_cap=0, skip_first_frames=0, select_every_nth=1, autoplay=True):
-        # autoplay 只给前端播放器用（js/xb_video_preview.js），后端无需处理
+        # autoplay 只给前端播放器用（js/hx_video_preview.js），后端无需处理
         video_path = folder_paths.get_annotated_filepath(file)
 
         skip = max(0, int(skip_first_frames or 0))

@@ -30,7 +30,7 @@
 | 🎬 长视频接力流水线 | 19 | InfiniteTalk / SCAIL / Wan Animate 无限接力、LTX-2.3 流式、视频合并、分镜切割、数字人参数 |
 | 🎥 Wan 节点族 | 24 | 图生视频、首尾帧、VACE、Fun、Camera、Phantom、HuMo、SCAIL、Dancer、Sound、InfiniteTalk——全部内置 VAE 分块 |
 | 🎵 音频与语音 | 16 | 音频切片 ×4、CosyVoice3 ×10、播放声音、多模式音频频谱 |
-| 🧠 本地 LLM（XB-llama） | 17 | 模型加载、指令推理、推理参数、提示词增强 / 反推、分镜、MiniMax H3 预设 |
+| 🧠 本地 LLM（HX-llama） | 17 | 模型加载、指令推理、推理参数、提示词增强 / 反推、分镜、MiniMax H3 预设 |
 | 🖼️ 生图预设 | 5 | 文生图提示词预设（纯提示词）/ Pro /（LLM）/（CLIP）、图像编辑预设 |
 | 🖼️ 专用编码器 | 3 | FLUX 多图编码、Qwen 图像编辑编码（+ Plus） |
 | 🎨 超级路由 | 2 | Bernini 提示词路由、K2 风格路由 |
@@ -88,7 +88,7 @@
 
 复刻 Wan 视频节点并**内置 VAE 分块**（空间 + 时间双重分块，削平解码显存峰值）：`ImageToVideo`、`FirstLastFrameToVideo`、`VaceToVideo`、`FunControl` / `FunInpaint`、`Camera`、`PhantomSubject`、`HuMo`、`SoundImageToVideo`（+ Extend）、`SCAIL`（+ Pro）、`Dancer`（+ 舞蹈切换器 / Dancer 综合）、`InfiniteTalkToVideo`（单人 / 双人 / 兼容旧工作流的 mode 切换）、`Wan22ImageToVideoLatent`。
 
-> 它们只是图里的成员节点——Wan 的**模型 / 采样器 / VAE / 文本编码**节点来自 [ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper)。`XB_WanAnimateToVideo` 与 `XB_WanCompileSettings` 完全独立自足。
+> 它们只是图里的成员节点——Wan 的**模型 / 采样器 / VAE / 文本编码**节点来自 [ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper)。`HX_WanAnimateToVideo` 与 `HX_WanCompileSettings` 完全独立自足。
 
 #### 6. 🎵 音频与语音（16 个）
 
@@ -97,7 +97,7 @@
 - **🔊 CosyVoice3 ×10**：模型加载（自动下载 + 缓存）、零样本克隆、跨语言合成、指令控风格、说话人预设保存 / 克隆、语音转换、多人对话、音频裁剪。预设存成 CosyVoice 兼容的 `.pt`，无需每次重传参考音频。
 - **🔊 播放声音**：工作流跑完播放提示音。
 
-#### 7. 🧠 本地 LLM 提示词套件（XB-llama，17 个）
+#### 7. 🧠 本地 LLM 提示词套件（HX-llama，17 个）
 
 本地 LLM / VLM 推理做提示词工作：模型加载（+ Pro，把全部推理参数收进一个面板）、指令推理、推理参数、卸载 / 清理状态、BBox 提取、解包代码块、提示词**增强**、提示词**反推**（五合一：加载器 + 参数 + API 设置 + 预设 + 推理）、分镜增强 / 推理 / 处理器（+ Pro）、MiniMax H3 提示词预设（`fl2va`、`ref2va`）以及角色场景调度器。
 
@@ -114,7 +114,7 @@
   （改完宽高 / 画幅比例直接运行即可，输出立刻按新分辨率等比覆盖 + 居中裁切，不必重新进画板画一遍）。
   > 画完 / 改分辨率后会自动刷新下游节点的预览背景（例如官方 **Create Bounding Boxes** 的画布背景），
   > 效果等同于重新选择一次图片，无需先把工作流跑一遍。
-  > 显示窗依赖**本机** input 目录里的文件（画板存在 `input/xb_shenbi/`）：工作流只记文件名，
+  > 显示窗依赖**本机** input 目录里的文件（画板存在 `input/hx_shenbi/`）：工作流只记文件名，
   > 把工作流拷到别的机器（本地 ↔ 云机）后，除非那台机器上有同名文件，否则显示窗会回落成空白画布
   > 并在角标 / 浏览器控制台说明原因。显示窗本身需要较新的 ComfyUI 前端（支持 DOM 部件）。
 
@@ -138,7 +138,7 @@
 
 #### 13. 📊 硬件监控面板（1 个）
 
-**XB 📊 硬件监控面板**：显存 / 内存 / CPU / GPU / 磁盘 / 页面文件实时监控，带逐模型显存拆分、aimdo 页级驻留热力图、历史曲线、主题，以及可吸附到 ComfyUI 顶栏的迷你条。完整说明见 [docs/XB_MemoryVisualization_manual.md](docs/XB_MemoryVisualization_manual.md)。
+**HX 📊 硬件监控面板**：显存 / 内存 / CPU / GPU / 磁盘 / 页面文件实时监控，带逐模型显存拆分、aimdo 页级驻留热力图、历史曲线、主题，以及可吸附到 ComfyUI 顶栏的迷你条。完整说明见 [docs/HX_MemoryVisualization_manual.md](docs/HX_MemoryVisualization_manual.md)。
 
 #### 14. 🎵 YuE2 音乐
 
@@ -172,7 +172,7 @@ YuE2 是「白盒」歌曲生成模型：先由 style + 歌词规划出一份可
 
 #### 15. 🎵 ACE Music Flash
 
-ACE Music Flash 是四段式出歌流水线：语言模型先写**计划**（BPM / 调性 / 拍号 / 语言），再可选写一份 **ABC 谱面**，然后写音乐 token；DiT 把 token 渲染成 48 kHz 立体声。**生成仍由官方两个节点完成**（`ACE Music Flash Generate ABC` / `Generate Music`），本包的五个节点只负责写文本和出歌前体检。完整手册见 [docs/XB_ACE_Music_Flash_手册.md](docs/XB_ACE_Music_Flash_手册.md)。
+ACE Music Flash 是四段式出歌流水线：语言模型先写**计划**（BPM / 调性 / 拍号 / 语言），再可选写一份 **ABC 谱面**，然后写音乐 token；DiT 把 token 渲染成 48 kHz 立体声。**生成仍由官方两个节点完成**（`ACE Music Flash Generate ABC` / `Generate Music`），本包的五个节点只负责写文本和出歌前体检。完整手册见 [docs/HX_ACE_Music_Flash_手册.md](docs/HX_ACE_Music_Flash_手册.md)。
 
 - **🎵 ACE 风格描述**：28 个曲风家族 + 88 个官方细分风格 + **20 条配方**（流行摇滚、福音、合成器流行、朋克、硬摇滚、迪斯科、合成器浪潮、R&B、电影配乐…）→ 英文 caption，只输出 `caption`。
 - **🎵 ACE 歌词**：段落标签面板 + **编曲注记预设**（官方 `[Chorus - Full Band, Stacked Harmonies]` 写法；官方 200 条语料 2189 个标签里 85% 都带注记）。三种插入模式（只插标签 / 标签+注记 / 只插注记），工具栏可调字号与界面大小；只输出 `lyrics`。
@@ -214,7 +214,7 @@ pip install -r requirements.txt
 | 漫画文字检测 | `easyocr`、`opencv-python` |
 | 人物分割 | `onnxruntime`（A 卡改用 `onnxruntime-directml`） |
 | 硬件监控面板 | `psutil`、`pythonnet`（已内置 `LibreHardwareMonitorLib.dll`） |
-| 本地 LLM（XB-llama） | `diskcache`、`gguf`，以及 **`llama-cpp-python`**（需按你的显卡手动选装轮子） |
+| 本地 LLM（HX-llama） | `diskcache`、`gguf`，以及 **`llama-cpp-python`**（需按你的显卡手动选装轮子） |
 | CosyVoice3 | `modelscope`、`huggingface_hub`、`transformers`、`librosa`、`soundfile`、`HyperPyYAML`、`omegaconf`、`hydra-core`、`conformer`、`openai-whisper`、`tiktoken`、`scipy`、`einops` 等 |
 | 音频波形接口 | `aiohttp` |
 
@@ -243,15 +243,15 @@ HX_ToolBox/
 │  ├─ image/                 提示词预设 / 编码 / 缩放 / 分割 / 漫画 / 神笔
 │  ├─ video/                 Wan / LTX / Hailuo / 数字人 / 视频读写
 │  ├─ audio/                 音频切片 / YuE2 / 播放声音
-│  ├─ llm/                   XB-llama / GGUF 加载
+│  ├─ llm/                   HX-llama / GGUF 加载
 │  ├─ hardware/              显存与内存监控
 │  └─ cosyvoice3/            CosyVoice3 节点包
-├─ libs/                     无节点的纯逻辑（xb_paths / xb_presets / xb_gallery / xb_skills / yue2_* …）
+├─ libs/                     无节点的纯逻辑（hx_paths / hx_presets / hx_gallery / hx_skills / yue2_* …）
 ├─ hx_workflows/            「桓信的工作流」（数据 + 路由 + 图标样式）
 ├─ web/                      前端资源（原 js/）
 ├─ locales/ docs/ tests/     国际化 / 文档 / 测试
 ├─ tools/                    开发用一次性脚本（不参与运行）
-├─ support_llama/ xb_skill/ video_formats/    数据目录
+├─ support_llama/ hx_skill/ video_formats/    数据目录
 └─ LibreHardwareMonitorLib.dll
 ```
 
@@ -267,7 +267,7 @@ HX_ToolBox/
 - **工作流**页：「全部类型」下拉（图片 / 视频 / 音乐 / 语音 / 文本，带数量）+ 缩略图卡片，卡片名统一预留两行、模型标签固定贴左下角，带 GGUF 的卡片右上角有红色角标
 - **提示词**页：内置 14 个结构化提示词（三视图 / 信息图 / 分镜 / 全景…），九宫格卡片 + 悬停大图预览（只读）+ 一键复制，
   可按类型筛选（文生图片 / 图片编辑 / 文生视频 / 图生视频 / 视频编辑）；
-  效果图放在 `xb_skill/XB_ImagePromptPreset/<语言>/` 下，文件名与对应 `.txt` 相同
+  效果图放在 `hx_skill/HX_ImagePromptPreset/<语言>/` 下，文件名与对应 `.txt` 相同
 - **说明**页：使用说明、常见问题与相关链接
 
 点卡片直接在工作流新标签页打开（独立的干净副本），`Esc` / 点遮罩 / 右上角 ✕ 收起。
@@ -288,10 +288,10 @@ HX_ToolBox/
         anima_01-1.webp          同名预览图，缺省时显示占位卡片
       Ace-Music/ …     每个分类一个文件夹（文件夹名 = 清单里的 title）
     web/
-      xb_workflow_gallery.css
-      xb_icon_dark.png / xb_icon_light.png
+      hx_workflow_gallery.css
+      hx_icon_dark.png / hx_icon_light.png
   web/hx_workflows/
-    xb_workflow_gallery.js       面板脚本（必须在 web/ 下 ComfyUI 才会加载）
+    hx_workflow_gallery.js       面板脚本（必须在 web/ 下 ComfyUI 才会加载）
 ```
 
 新增工作流只要两步：把工作流 JSON 放进 `hx_workflows/workflows/<分类>/`（文件名用 ASCII），
@@ -324,7 +324,7 @@ ComfyUI 启动时后端会在后台静默问一次 GitHub 最新 release，通�
 
 - 有新版本时，版本号变成 `v0.11.23 · 有新版本 v0.12.0`，侧栏「桓信」图标右上角出现小红点
 - 点击版本号直接打开 GitHub 发布页，自行下载更新（不自动覆盖本地文件）
-- 结果只缓存在内存里，`GET /xb_toolbox/update` 只读这份缓存；离线或被墙时静默跳过，不影响面板其它功能
+- 结果只缓存在内存里，`GET /hx_toolbox/update` 只读这份缓存；离线或被墙时静默跳过，不影响面板其它功能
 
 #### 🛠 开发者模式
 
@@ -333,7 +333,7 @@ ComfyUI 启动时后端会在后台静默问一次 GitHub 最新 release，通�
 `hx_workflows/workflows/<分类>/<name>.json`，方便微调内置工作流的参数。
 
 - 覆盖是**直接写入、不保留备份**，改之前建议先在本地另存一份
-- 后端路由 `POST /xb_toolbox/dev/save/<分类>/<name>.json` 只放行清单登记过的工作流，`index*.json` 不可写
+- 后端路由 `POST /hx_toolbox/dev/save/<分类>/<name>.json` 只放行清单登记过的工作流，`index*.json` 不可写
 - 写盘用临时文件 + 原子替换，避免写一半损坏
 - 关闭面板自动退出；若面板是因为点卡片才自动关闭的，模式会保留，方便继续编辑保存
 - 点横幅里的「退出开发者模式」可随时手动退出
@@ -345,14 +345,14 @@ ComfyUI 启动时后端会在后台静默问一次 GitHub 最新 release，通�
 HX_ToolBox 站在 ComfyUI 生态的肩膀上，部分节点为移植 / 套壳 / 改编，感谢原作者：
 
 - **VideoHelperSuite (VHS)** —— 视频加载 / 拼接与音频切片逻辑源自 VHS。
-- **rgthree-comfy** —— `XB_ReferenceAny` 融合了 Fast Muter + Any Switch。
-- **ComfyUI-KJNodes** —— `XB_StringMerge` 由 `JoinStringMulti` 重构而来；SageAttention 节点保持原版 KJNodes 设计。
-- **ComfyUI-Custom-Scripts (pysssss)** —— `XB_PlaySound` 为独立重写实现。
+- **rgthree-comfy** —— `HX_ReferenceAny` 融合了 Fast Muter + Any Switch。
+- **ComfyUI-KJNodes** —— `HX_StringMerge` 由 `JoinStringMulti` 重构而来；SageAttention 节点保持原版 KJNodes 设计。
+- **ComfyUI-Custom-Scripts (pysssss)** —— `HX_PlaySound` 为独立重写实现。
 - **ComfyUI-GGUF (city96)** —— GGUF 加载节点套壳其官方节点。
 - **ComfyUI-WanVideoWrapper (kijai)** —— Wan 节点族的配套扩展。
 - **ComfyUI-MemoryVisualization (kijai)** —— 硬件监控面板最初基于该项目，现已长出独立的主题、停靠与监控指标。
-- **ComfyUI-llama-cpp_vlm** —— `XB-llama` 节点基于其适配。
-- `XB_KSampler` 等节点一字不差地调用 **ComfyUI 官方节点**，只额外注入缓存清理。
+- **ComfyUI-llama-cpp_vlm** —— `HX-llama` 节点基于其适配。
+- `HX_KSampler` 等节点一字不差地调用 **ComfyUI 官方节点**，只额外注入缓存清理。
 
 ---
 

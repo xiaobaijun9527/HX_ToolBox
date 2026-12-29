@@ -3,17 +3,17 @@ HX-BOX 快速开关（参考 rgthree-comfy 的 Fast Muter / Fast Groups Muter / 
 =================================================================================
 三个节点：
 
-① XB_DisableGroups —— 禁用分组
+① HX_DisableGroups —— 禁用分组
    · **不接线**：在节点面板/右键菜单里勾选要控制的分组（可以随时增删）；
    · 点一行 = 把该分组里的所有节点一次性「静音 / 恢复」；
    · 与 rgthree「禁用框」一致：状态直接读写画布上节点自己的 mode（随工作流保存）。
 
-② XB_DisableNodes —— 禁用节点
+② HX_DisableNodes —— 禁用节点
    · **不接线**：右击勾选要控制的节点（支持按分组整组加入）；
    · 点一行 = 把该节点「静音 / 绕过 / 恢复」；
    · 与 rgthree「禁用节点」一致，但不占用输入端口、不需要拖线绑定。
 
-③ XB_AnySwitch —— 切换任意
+③ HX_AnySwitch —— 切换任意
    · 动态任意类型输入（默认 any_01 / any_02，连满自动追加）；
    · 与 rgthree「任意切换」完全一致：没有选择控件，永远输出第一个非空输入。
 
@@ -57,7 +57,7 @@ class FlexibleOptionalInputType(dict):
 any_type = AnyType("*")
 
 
-class XB_DisableGroups:
+class HX_DisableGroups:
     """禁用分组：不接线，勾选分组后一键静音 / 恢复整组节点。"""
 
     DESCRIPTION = (
@@ -79,7 +79,7 @@ class XB_DisableGroups:
         return {}
 
 
-class XB_DisableNodes:
+class HX_DisableNodes:
     """禁用节点：不接线，勾选节点（可按分组整组加入）后一键静音 / 绕过 / 恢复。"""
 
     DESCRIPTION = (
@@ -100,7 +100,7 @@ class XB_DisableNodes:
         return {}
 
 
-class XB_AnySwitch:
+class HX_AnySwitch:
     """切换任意：动态任意类型输入，直接输出第一个非空输入（无选择控件）。"""
 
     DESCRIPTION = (
@@ -147,7 +147,7 @@ class XB_AnySwitch:
 MAX_INDEX_INPUTS = 20
 
 
-class XB_AnyIndexSwitch:
+class HX_AnyIndexSwitch:
     """切换编号（参考 ComfyUI-Easy-Use 的 Any Index Switch）。
 
     任意类型的编号输入 value0…value19（可选、懒加载），按 index 选中的那一路输出；
@@ -188,15 +188,15 @@ class XB_AnyIndexSwitch:
 
 
 NODE_CLASS_MAPPINGS = {
-    "XB_DisableGroups": XB_DisableGroups,
-    "XB_DisableNodes": XB_DisableNodes,
-    "XB_AnySwitch": XB_AnySwitch,
-    "XB_AnyIndexSwitch": XB_AnyIndexSwitch,
+    "HX_DisableGroups": HX_DisableGroups,
+    "HX_DisableNodes": HX_DisableNodes,
+    "HX_AnySwitch": HX_AnySwitch,
+    "HX_AnyIndexSwitch": HX_AnyIndexSwitch,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_DisableGroups": "HX-BOX - 🚫 禁用分组",
-    "XB_DisableNodes": "HX-BOX - 🚫 禁用节点",
-    "XB_AnySwitch": "HX-BOX - 🔀 切换任意",
-    "XB_AnyIndexSwitch": "HX-BOX - 🔢 切换编号",
+    "HX_DisableGroups": "HX-BOX - 🚫 禁用分组",
+    "HX_DisableNodes": "HX-BOX - 🚫 禁用节点",
+    "HX_AnySwitch": "HX-BOX - 🔀 切换任意",
+    "HX_AnyIndexSwitch": "HX-BOX - 🔢 切换编号",
 }

@@ -18,7 +18,7 @@ from comfy.cli_args import args
 from comfy_api.latest import io, ui, InputImpl, Types
 from comfy_extras.nodes_video import CreateVideo, SaveVideo
 
-from ...libs.xb_paths import resolve_filename_prefix
+from ...libs.hx_paths import resolve_filename_prefix
 
 
 def _input_map(schema):
@@ -68,13 +68,13 @@ def _resolve_save_settings(fmt, codec_input=None):
     return format_name, codec_name, encoding.get("crf")
 
 
-class XB_SaveVideo(io.ComfyNode):
+class HX_SaveVideo(io.ComfyNode):
     """保存视频 — 官方 Create Video + Save Video 的组合套皮。"""
 
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="XB_SaveVideo",
+            node_id="HX_SaveVideo",
             search_aliases=["save video", "保存视频", "导出视频", "create video"],
             display_name="HX-BOX - 🎬 保存视频",
             category="HX_ToolBox/Video",
@@ -119,7 +119,7 @@ class XB_SaveVideo(io.ComfyNode):
     @classmethod
     def execute(cls, images, filename_prefix="video/ComfyUI", fps=30.0,
                 bit_depth="auto", color_space="sRGB", format="auto", autoplay=True, audio=None):
-        # autoplay 只给前端播放器用（js/xb_save_video.js），后端无需处理
+        # autoplay 只给前端播放器用（js/hx_save_video.js），后端无需处理
         # 与官方 Create Video 一致：auto → sRGB 用 8bit、HDR / HDR PQ 用 10bit
         if bit_depth == "auto":
             bit_depth = 10 if color_space in ("HDR", "HDR PQ") else 8

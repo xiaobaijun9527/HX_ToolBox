@@ -1,5 +1,5 @@
 """
-XB CosyVoice3 Dialog TTS Node
+HX CosyVoice3 Dialog TTS Node
 Multi-speaker dialog synthesis with voice cloning
 """
 
@@ -30,7 +30,7 @@ except (ImportError, ValueError):
 import comfy.utils
 
 
-class XB_CosyVoice3_Dialog:
+class HX_CosyVoice3_Dialog:
     """
     Multi-speaker dialog TTS using CosyVoice voice cloning.
     Accepts dialog text with speaker labels and generates audio using separate voice prompts.
@@ -40,7 +40,7 @@ class XB_CosyVoice3_Dialog:
     RETURN_NAMES = ("dialog_audio", "speaker_a_audio", "speaker_b_audio",
                     "speaker_c_audio", "speaker_d_audio", "message")
     FUNCTION = "generate_dialog"
-    CATEGORY = "🔊XB CosyVoice3/Synthesis"
+    CATEGORY = "🔊HX CosyVoice3/Synthesis"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -129,7 +129,7 @@ class XB_CosyVoice3_Dialog:
             temp_file_list.append(temp_file)
 
             # Transcribe the reference audio
-            print(f"[XB CosyVoice3 Dialog] Transcribing Speaker {speaker_id} reference audio...")
+            print(f"[HX CosyVoice3 Dialog] Transcribing Speaker {speaker_id} reference audio...")
             transcript = transcribe_audio(temp_file)
 
             if transcript:
@@ -138,11 +138,11 @@ class XB_CosyVoice3_Dialog:
                     transcripts[speaker_id] = f"You are a helpful assistant.<|endofprompt|>{transcript}"
                 else:
                     transcripts[speaker_id] = transcript
-                print(f"[XB CosyVoice3 Dialog] Speaker {speaker_id} transcript: '{transcript[:50]}{'...' if len(transcript) > 50 else ''}'")
+                print(f"[HX CosyVoice3 Dialog] Speaker {speaker_id} transcript: '{transcript[:50]}{'...' if len(transcript) > 50 else ''}'")
             else:
                 # Empty transcript - will fall back to cross-lingual
                 transcripts[speaker_id] = None
-                print(f"[XB CosyVoice3 Dialog] Speaker {speaker_id}: No transcript (will use cross-lingual mode)")
+                print(f"[HX CosyVoice3 Dialog] Speaker {speaker_id}: No transcript (will use cross-lingual mode)")
 
         return temp_files, transcripts, temp_file_list
 
@@ -187,8 +187,8 @@ class XB_CosyVoice3_Dialog:
         Generate multi-speaker dialog audio.
         """
         print(f"\n{'='*60}")
-        print(f"[XB CosyVoice3 Dialog] Starting dialog generation...")
-        print(f"[XB CosyVoice3 Dialog] Speed: {speed}x")
+        print(f"[HX CosyVoice3 Dialog] Starting dialog generation...")
+        print(f"[HX CosyVoice3 Dialog] Speed: {speed}x")
         print(f"{'='*60}\n")
 
         temp_file_list = []
@@ -209,7 +209,7 @@ class XB_CosyVoice3_Dialog:
             is_v3 = model.get("is_cosyvoice3", False) or is_cosyvoice3_model(model)
 
             # Validate audio durations
-            print(f"[XB CosyVoice3 Dialog] Validating speaker audio durations...")
+            print(f"[HX CosyVoice3 Dialog] Validating speaker audio durations...")
             self._validate_audio_duration(speaker_A_Audio, "A")
             self._validate_audio_duration(speaker_B_Audio, "B")
             if speaker_C_Audio is not None:
@@ -237,10 +237,10 @@ class XB_CosyVoice3_Dialog:
                     if speaker_id in temp_files:
                         valid_lines.append((speaker_id, content))
                     else:
-                        print(f"[XB CosyVoice3 Dialog] Skipping line for Speaker {speaker_id}: no audio reference provided")
+                        print(f"[HX CosyVoice3 Dialog] Skipping line for Speaker {speaker_id}: no audio reference provided")
 
             if not valid_lines:
-                print(f"[XB CosyVoice3 Dialog] No valid dialog lines found!")
+                print(f"[HX CosyVoice3 Dialog] No valid dialog lines found!")
                 empty_audio = {"waveform": torch.zeros(1, 1, sample_rate), "sample_rate": sample_rate}
                 return (empty_audio, empty_audio, empty_audio, empty_audio, empty_audio,
                         "No valid dialog lines found. Use format: SPEAKER A: text")
@@ -255,7 +255,7 @@ class XB_CosyVoice3_Dialog:
             combined_waveforms = []
 
             for i, (speaker_id, content) in enumerate(valid_lines):
-                print(f"[XB CosyVoice3 Dialog] Generating line {i+1}/{len(valid_lines)}: Speaker {speaker_id}")
+                print(f"[HX CosyVoice3 Dialog] Generating line {i+1}/{len(valid_lines)}: Speaker {speaker_id}")
 
                 temp_file = temp_files[speaker_id]
                 transcript = transcripts.get(speaker_id)
@@ -335,8 +335,8 @@ class XB_CosyVoice3_Dialog:
             message = f"Dialog synthesized successfully! Duration: {duration:.2f}s, Lines: {len(valid_lines)}"
 
             print(f"\n{'='*60}")
-            print(f"[XB CosyVoice3 Dialog] {message}")
-            print(f"[XB CosyVoice3 Dialog] Sample rate: {sample_rate} Hz")
+            print(f"[HX CosyVoice3 Dialog] {message}")
+            print(f"[HX CosyVoice3 Dialog] Sample rate: {sample_rate} Hz")
             print(f"{'='*60}\n")
 
             return (dialog_audio, speaker_a_audio, speaker_b_audio,
@@ -345,10 +345,10 @@ class XB_CosyVoice3_Dialog:
         except Exception as e:
             if isinstance(e, ValueError):
                 error_msg = str(e)
-                print(f"\n[XB CosyVoice3 Dialog] [!] {error_msg}")
+                print(f"\n[HX CosyVoice3 Dialog] [!] {error_msg}")
             else:
                 error_msg = f"对话生成失败: {str(e)}"
-                print(f"\n[XB CosyVoice3 Dialog] [!] {error_msg}")
+                print(f"\n[HX CosyVoice3 Dialog] [!] {error_msg}")
 
             # 返回空音频，不阻塞工作流
             empty_audio = {"waveform": torch.zeros(1, 1, 22050), "sample_rate": 22050}

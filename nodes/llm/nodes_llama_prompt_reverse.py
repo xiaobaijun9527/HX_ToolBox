@@ -1,23 +1,23 @@
 """
-XB-llama - ✨ 提示词增强反推（一体化融合节点）
+HX-llama - ✨ 提示词增强反推（一体化融合节点）
 ================================================
 把原先需要 5 个节点串联的链路融合成 1 个节点：
 
-    XB-llama - 📦 模型加载器    ┐
-    XB-llama - ⚙️ 推理参数      ├─ 节点内配置（前端面板 → manager_settings JSON，不再需要连线）
+    HX-llama - 📦 模型加载器    ┐
+    HX-llama - ⚙️ 推理参数      ├─ 节点内配置（前端面板 → manager_settings JSON，不再需要连线）
     HX - 🌐 LLM-API 设置      ┘   （API 字段直接内嵌在节点弹窗里；配置存 ComfyUI user 目录，Key 不明文进工作流）
-    XB-llama - ✨ 提示词增强预设  ── 节点表面「增强预设」下拉（同时作为 system_prompt 输出）
-    XB-llama - 💬 指令推理        ── 执行体（图/文 → 提示词 反推），直接复用其 process()
+    HX-llama - ✨ 提示词增强预设  ── 节点表面「增强预设」下拉（同时作为 system_prompt 输出）
+    HX-llama - 💬 指令推理        ── 执行体（图/文 → 提示词 反推），直接复用其 process()
 
 设计要点
 --------
-* **零逻辑复制**：真正干活仍走 `XB_llamaInstruct.process()`（本地 llama-cpp / 在线 API 双后端、
+* **零逻辑复制**：真正干活仍走 `HX_llamaInstruct.process()`（本地 llama-cpp / 在线 API 双后端、
   one by one / images / video 三种推理模式、对话状态、打断响应全部继承），本节点只负责
   「收集配置 → 组装 system_prompt → 调 process → 输出」。
 * **五个旧节点全部保留**：本节点只是融合，不影响任何既有工作流。
 * 输入端口只保留「提示词」（text）与「图像」（images）；输出为「提示词全量 / 提示词列表 / 提示词设定」。
 
-CATEGORY: XB-llama
+CATEGORY: HX-llama
 """
 
 import json
@@ -31,8 +31,8 @@ from server import PromptServer
 
 from .nodes_llama import (
     LLAMA_CPP_STORAGE,
-    XB_llamaInstruct,
-    XB_llamaPromptEnhancer,
+    HX_llamaInstruct,
+    HX_llamaPromptEnhancer,
     preset_tags,
 )
 
@@ -56,7 +56,7 @@ def _api_settings_file():
         base = folder_paths.get_user_directory()
     except Exception:
         base = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    return os.path.join(base, "xb_toolbox_llm_api.json")
+    return os.path.join(base, "hx_toolbox_llm_api.json")
 
 
 def read_api_settings():
@@ -77,7 +77,7 @@ def write_api_settings(data):
             json.dump(data, f, ensure_ascii=False, indent=2)
         return data
     except Exception as e:
-        print(f"[XB-llama] API 设置保存失败: {e}")
+        print(f"[HX-llama] API 设置保存失败: {e}")
         return {}
 
 
@@ -95,8 +95,8 @@ def build_api_config():
     }
 
 
-@PromptServer.instance.routes.get("/xb_toolbox/llm_api_settings")
-async def _xb_llm_api_settings_get(request):
+@PromptServer.instance.routes.get("/hx_toolbox/llm_api_settings")
+async def _hx_llm_api_settings_get(request):
     return web.json_response({
         "ok": True,
         "settings": read_api_settings(),
@@ -104,8 +104,8 @@ async def _xb_llm_api_settings_get(request):
     })
 
 
-@PromptServer.instance.routes.post("/xb_toolbox/llm_api_settings")
-async def _xb_llm_api_settings_post(request):
+@PromptServer.instance.routes.post("/hx_toolbox/llm_api_settings")
+async def _hx_llm_api_settings_post(request):
     try:
         payload = await request.json()
     except Exception:
@@ -348,10 +348,10 @@ def parse_settings(raw):
 #  节点
 # ═══════════════════════════════════════════════════════════════
 
-class XB_llamaPromptReverse:
+class HX_llamaPromptReverse:
     """提示词增强反推 — 模型加载器 + 推理参数 + LLM-API 设置 + 提示词增强预设 + 指令推理 五合一"""
 
-    _PRESETS = XB_llamaPromptEnhancer.INPUT_TYPES()["required"]["preset"][0]
+    _PRESETS = HX_llamaPromptEnhancer.INPUT_TYPES()["required"]["preset"][0]
     _DEFAULT_PRESET = "Z-Image Turbo [ZH]" if "Z-Image Turbo [ZH]" in _PRESETS else _PRESETS[0]
     _DEFAULT_TASK = "Normal - 描述 [ZH]" if "Normal - 描述 [ZH]" in preset_tags else preset_tags[0]
 
@@ -405,7 +405,7 @@ class XB_llamaPromptReverse:
     RETURN_NAMES = ("提示词全量", "提示词列表", "提示词设定")
     OUTPUT_IS_LIST = (False, True, False)
     FUNCTION = "execute"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     @classmethod
     def IS_CHANGED(cls, manager_settings="", backend="", **kwargs):
@@ -417,7 +417,7 @@ class XB_llamaPromptReverse:
 
     # ── 内部：提示词设定（system prompt）= 增强预设 + 输出语言 + 追加设定 ──
     def _build_system_prompt(self, preset, extra, output_lang):
-        parts = [XB_llamaPromptEnhancer().main(preset)[0] or ""]
+        parts = [HX_llamaPromptEnhancer().main(preset)[0] or ""]
         parts.append(_LANG_HINT.get(output_lang, _LANG_HINT[_OUTPUT_LANGS[0]]))
         extra = (extra or "").strip()
         if extra:
@@ -430,7 +430,7 @@ class XB_llamaPromptReverse:
         md = cfg["model"]
         if not md["model"]:
             raise ValueError(
-                "[XB-llama] 未选择本地模型\n"
+                "[HX-llama] 未选择本地模型\n"
                 "请点节点上的「🤖 大语言模型配置」→ 选好「模型」后保存（或在「LLM 后端」里切到在线API）"
             )
         return {
@@ -458,18 +458,18 @@ class XB_llamaPromptReverse:
             api_cfg = build_api_config()
             if not api_cfg["model"]:
                 raise ValueError(
-                    "[XB-llama] 在线 API 未填写模型名\n"
+                    "[HX-llama] 在线 API 未填写模型名\n"
                     "请点节点上的「🤖 大语言模型配置」→ LLM 后端选「在线API [api]」→ 在「模型」里填写"
                 )
-            print(f"[XB-llama] 提示词增强反推 → 在线 API: {api_cfg['provider']} / {api_cfg['model']}")
+            print(f"[HX-llama] 提示词增强反推 → 在线 API: {api_cfg['provider']} / {api_cfg['model']}")
             model_or_api = json.dumps(api_cfg, ensure_ascii=False)
         else:
             local_cfg = self._local_model_config(cfg)
             if not LLAMA_CPP_STORAGE.llm or LLAMA_CPP_STORAGE.current_config != local_cfg:
-                print("[XB-llama] 提示词增强反推 → 加载本地模型...")
+                print("[HX-llama] 提示词增强反推 → 加载本地模型...")
                 LLAMA_CPP_STORAGE.load_model(local_cfg)
             else:
-                print(f"[XB-llama] 提示词增强反推 → 本地模型: {local_cfg['model']}")
+                print(f"[HX-llama] 提示词增强反推 → 本地模型: {local_cfg['model']}")
             model_or_api = local_cfg
 
         # ④ 参数（原「⚙️ 推理参数」）+ 生成后控制（本次用当前种子，回写下一次）
@@ -486,7 +486,7 @@ class XB_llamaPromptReverse:
         # fixed 模式：不回写（保持锁定）
 
         # ⑤ 执行（复用「💬 指令推理」的全部推理逻辑）
-        out1, out2, _uid = XB_llamaInstruct().process(
+        out1, out2, _uid = HX_llamaInstruct().process(
             llama_model=model_or_api,
             preset_prompt=task_preset,
             custom_prompt=user_text,
@@ -514,9 +514,9 @@ class XB_llamaPromptReverse:
 
 
 NODE_CLASS_MAPPINGS = {
-    "XB_llamaPromptReverse": XB_llamaPromptReverse,
+    "HX_llamaPromptReverse": HX_llamaPromptReverse,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_llamaPromptReverse": "XB-llama - ✨ 提示词增强反推",
+    "HX_llamaPromptReverse": "HX-llama - ✨ 提示词增强反推",
 }

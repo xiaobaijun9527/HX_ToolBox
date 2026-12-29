@@ -3,8 +3,8 @@ HX-BOX 三连 LoRA 加载
 =====================
 两个节点，都是「三个官方 LoRA 加载节点串联」的套皮：
 
-· XB_TripleLoraLoader            —— 串联三个官方 Load LoRA (Model and CLIP)：输入 model + clip，输出 MODEL + CLIP
-· XB_TripleLoraLoaderModelOnly   —— 串联三个官方 Load LoRA（仅模型）：输入 model，输出 MODEL
+· HX_TripleLoraLoader            —— 串联三个官方 Load LoRA (Model and CLIP)：输入 model + clip，输出 MODEL + CLIP
+· HX_TripleLoraLoaderModelOnly   —— 串联三个官方 Load LoRA（仅模型）：输入 model，输出 MODEL
 
 每个槽位的 LoRA 下拉都多一个「关闭」选项：选中即跳过该槽位（不加载、不改变模型）。
 前者每个槽位的强度同时作用于 MODEL 与 CLIP（strength_model = strength_clip）。
@@ -18,7 +18,7 @@ import nodes
 _OFF = "关闭"
 
 
-class XB_TripleLoraLoader:
+class HX_TripleLoraLoader:
     """三连 LoRA — 三个官方 Load LoRA 串联，任一槽位可选「关闭」跳过。"""
 
     def __init__(self):
@@ -71,7 +71,7 @@ class XB_TripleLoraLoader:
         return (model, clip)
 
 
-class XB_TripleLoraLoaderModelOnly:
+class HX_TripleLoraLoaderModelOnly:
     """三连 LoRA（仅模型）— 三个官方 Load LoRA（仅模型）串联，任一槽位可选「关闭」跳过。"""
 
     def __init__(self):

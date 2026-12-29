@@ -1,5 +1,5 @@
 """
-XB-ToolBox 批量图像节点
+HX-ToolBox 批量图像节点
 =========================
 复刻官方 BatchImagesNode，所有图片输入可选。
 上游被 mute/跳过的图片自动忽略，顺延读取后续有效图片。
@@ -39,7 +39,7 @@ def batch_images(images: list) -> torch.Tensor:
     return torch.cat(resized, dim=0)
 
 
-class XB_BatchImages:
+class HX_BatchImages:
     """批量图像 — 所有图片可选，自动跳过 mute/空输入。"""
 
     @classmethod

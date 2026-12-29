@@ -1,5 +1,5 @@
 """
-XB-ToolBox 批量缩放图像节点
+HX-ToolBox 批量缩放图像节点
 =============================
 复刻官方 ImageScale，支持动态输入/输出（最多9张）。
 N进N出，共享缩放参数，每张独立处理，互不干扰。
@@ -13,7 +13,7 @@ from ..core.nodes_reference_any import FlexibleOptionalInputType
 MAX_IMAGES = 9
 
 
-class XB_ImageScale:
+class HX_ImageScale:
     """批量缩放图像 — 动态输入/输出，N进N出。"""
 
     upscale_methods = ["nearest-exact", "bilinear", "area", "bicubic", "lanczos"]
@@ -67,7 +67,7 @@ class XB_ImageScale:
         return tuple(results)
 
 
-class XB_ImageScalePixels:
+class HX_ImageScalePixels:
     """批量缩放图像（像素）— 按总像素数缩放，动态输入/输出，N进N出。"""
 
     upscale_methods = ["nearest-exact", "bilinear", "area", "bicubic", "lanczos"]

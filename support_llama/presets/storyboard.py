@@ -1,7 +1,7 @@
 """
 分镜增强预设 — 模块化动态拼装 System Prompt
 ==========================================
-节点 XB_llamaStoryboardEnhancer 的后台零件库。
+节点 HX_llamaStoryboardEnhancer 的后台零件库。
 
 架构: Skeleton (骨架) + Modules (零件) → Python str.format() 拼装 → 最终 System Prompt
 每个下拉选项对应一段预编写的模块文本, 选择后注入到骨架的 {变量} 占位符中。

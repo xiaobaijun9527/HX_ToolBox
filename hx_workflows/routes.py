@@ -34,15 +34,15 @@ ROOT = Path(__file__).resolve().parent / "workflows"
 # 面板静态资源（图标 / 样式）：由本模块单独托管，绕开 /extensions 的 24h 强缓存
 WEB_DIR = Path(__file__).resolve().parent / "web"
 WEB_ASSETS = (
-    "xb_icon_dark.png",
-    "xb_icon_light.png",
-    "xb_workflow_gallery.css",
+    "hx_icon_dark.png",
+    "hx_icon_light.png",
+    "hx_workflow_gallery.css",
 )
 
 # 「提示词」页的文案来源：与「生图提示词预设」节点共用同一批 .txt
 PROMPT_DIRS = {
-    "zh": Path(__file__).resolve().parent.parent / "xb_skill" / "XB_ImagePromptPreset" / "ZH",
-    "en": Path(__file__).resolve().parent.parent / "xb_skill" / "XB_ImagePromptPreset" / "EN",
+    "zh": Path(__file__).resolve().parent.parent / "hx_skill" / "HX_ImagePromptPreset" / "ZH",
+    "en": Path(__file__).resolve().parent.parent / "hx_skill" / "HX_ImagePromptPreset" / "EN",
 }
 
 # 清单文件名（英文 / 中文）
@@ -174,7 +174,7 @@ def _check_update() -> None:
 
 
 def _start_update_check() -> None:
-    threading.Thread(target=_check_update, name="xb-update-check", daemon=True).start()
+    threading.Thread(target=_check_update, name="hx-update-check", daemon=True).start()
 
 
 def _update_state() -> dict:
@@ -308,7 +308,7 @@ def register_routes():
 
     routes = PromptServer.instance.routes
 
-    @routes.get("/xb_toolbox/templates/{filename}")
+    @routes.get("/hx_toolbox/templates/{filename}")
     async def get_template_manifest(request):
         """两个清单本身（index.json / index.zh.json）。"""
         filename = request.match_info.get("filename", "")
@@ -326,7 +326,7 @@ def register_routes():
         }
         return web.FileResponse(target, headers=headers)
 
-    @routes.get("/xb_toolbox/templates/{folder}/{filename}")
+    @routes.get("/hx_toolbox/templates/{folder}/{filename}")
     async def get_template_asset(request):
         folder = request.match_info.get("folder", "")
         filename = request.match_info.get("filename", "")
@@ -344,7 +344,7 @@ def register_routes():
         }
         return web.FileResponse(target, headers=headers)
 
-    @routes.get("/xb_toolbox/version")
+    @routes.get("/hx_toolbox/version")
     async def get_version(request):
         """面板页签行显示的插件版本号。"""
         return web.json_response(
@@ -352,7 +352,7 @@ def register_routes():
             headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff"},
         )
 
-    @routes.get("/xb_toolbox/update")
+    @routes.get("/hx_toolbox/update")
     async def get_update(request):
         """启动时那次检测的结果（只读缓存，不再联网）。"""
         return web.json_response(
@@ -360,7 +360,7 @@ def register_routes():
             headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
         )
 
-    @routes.get("/xb_toolbox/assets/{name}")
+    @routes.get("/hx_toolbox/assets/{name}")
     async def get_web_asset(request):
         """面板静态资源（图标 / 样式）单独托管。
 
@@ -378,9 +378,9 @@ def register_routes():
             headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff"},
         )
 
-    @routes.get("/xb_toolbox/prompts/{locale}")
+    @routes.get("/hx_toolbox/prompts/{locale}")
     async def get_prompts(request):
-        """「提示词」页数据：直接读 xb_skill/XB_ImagePromptPreset 下的 .txt。"""
+        """「提示词」页数据：直接读 hx_skill/HX_ImagePromptPreset 下的 .txt。"""
         locale = request.match_info.get("locale", "")
         if locale not in PROMPT_DIRS:
             raise web.HTTPNotFound()
@@ -389,7 +389,7 @@ def register_routes():
             headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff"},
         )
 
-    @routes.get("/xb_toolbox/prompts/{locale}/{filename}")
+    @routes.get("/hx_toolbox/prompts/{locale}/{filename}")
     async def get_prompt_image(request):
         """提示词效果图：只放行与某个 .txt 同名（含 preview/ 下）的图片。"""
         locale = request.match_info.get("locale", "")
@@ -404,7 +404,7 @@ def register_routes():
             headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff"},
         )
 
-    @routes.post("/xb_toolbox/dev/save/{folder}/{filename}")
+    @routes.post("/hx_toolbox/dev/save/{folder}/{filename}")
     async def save_template(request):
         """开发者模式：把面板里打开的工作流覆盖回内置文件。
 
@@ -437,5 +437,5 @@ def register_routes():
             headers={"Cache-Control": "no-store"},
         )
 
-    # ComfyUI 启动时就在后台问一次 GitHub，结果由 /xb_toolbox/update 读取
+    # ComfyUI 启动时就在后台问一次 GitHub，结果由 /hx_toolbox/update 读取
     _start_update_check()

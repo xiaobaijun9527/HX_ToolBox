@@ -41,9 +41,9 @@ def _encode_vae(vae, pixels, tile_size):
         return vae.encode_tiled(p, tile_x=tile_size, tile_y=tile_size, overlap=32, tile_t=32, overlap_t=16)
 
 # ============================================================
-# XB_WanImageToVideo — Wan 图生视频
+# HX_WanImageToVideo — Wan 图生视频
 # ============================================================
-class XB_WanImageToVideo:
+class HX_WanImageToVideo:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -96,9 +96,9 @@ class XB_WanImageToVideo:
 
 
 # ============================================================
-# XB_WanFirstLastFrameToVideo — Wan 首尾帧转视频
+# HX_WanFirstLastFrameToVideo — Wan 首尾帧转视频
 # ============================================================
-class XB_WanFirstLastFrameToVideo:
+class HX_WanFirstLastFrameToVideo:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -172,9 +172,9 @@ class XB_WanFirstLastFrameToVideo:
 
 
 # ============================================================
-# XB_WanFunControlToVideo — Wan FunControl 转视频
+# HX_WanFunControlToVideo — Wan FunControl 转视频
 # ============================================================
-class XB_WanFunControlToVideo:
+class HX_WanFunControlToVideo:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -233,9 +233,9 @@ class XB_WanFunControlToVideo:
 
 
 # ============================================================
-# XB_WanVaceToVideo — Wan VACE 视频编辑
+# HX_WanVaceToVideo — Wan VACE 视频编辑
 # ============================================================
-class XB_WanVaceToVideo:
+class HX_WanVaceToVideo:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -328,9 +328,9 @@ class XB_WanVaceToVideo:
 
 
 # ============================================================
-# XB_Wan22FunControlToVideo — Wan 2.2 FunControl 转视频
+# HX_Wan22FunControlToVideo — Wan 2.2 FunControl 转视频
 # ============================================================
-class XB_Wan22FunControlToVideo:
+class HX_Wan22FunControlToVideo:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -451,7 +451,7 @@ def get_audio_embed_bucket_fps(audio_embed, fps=16, batch_frames=81, m=0, video_
     batch_audio_eb = torch.cat([c.unsqueeze(0) for c in batch_audio_eb], dim=0)
     return batch_audio_eb, min_batch_num
 
-def xb_wan_sound_to_video(positive, negative, vae, width, height, length, batch_size, vae_tile_size, frame_offset=0, ref_image=None, audio_encoder_output=None, control_video=None, ref_motion=None, ref_motion_latent=None, scale_method="lanczos", crop_mode="center"):
+def hx_wan_sound_to_video(positive, negative, vae, width, height, length, batch_size, vae_tile_size, frame_offset=0, ref_image=None, audio_encoder_output=None, control_video=None, ref_motion=None, ref_motion_latent=None, scale_method="lanczos", crop_mode="center"):
     latent_t = ((length - 1) // 4) + 1
     if audio_encoder_output is not None:
         feat = torch.cat(audio_encoder_output["encoded_audio_all_layers"])
@@ -509,9 +509,9 @@ def xb_wan_sound_to_video(positive, negative, vae, width, height, length, batch_
     return positive, negative, out_latent, frame_offset
 
 # ============================================================
-# XB_WanSoundImageToVideo — Wan 音频+图像转视频
+# HX_WanSoundImageToVideo — Wan 音频+图像转视频
 # ============================================================
-class XB_WanSoundImageToVideo:
+class HX_WanSoundImageToVideo:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -541,7 +541,7 @@ class XB_WanSoundImageToVideo:
     CATEGORY = "HX_ToolBox/Pipeline"
 
     def process(self, positive, negative, vae, width, height, length, batch_size, vae_tile_size, ref_image=None, audio_encoder_output=None, control_video=None, ref_motion=None, scale_method="lanczos", crop_mode="center"):
-        positive, negative, out_latent, frame_offset = xb_wan_sound_to_video(
+        positive, negative, out_latent, frame_offset = hx_wan_sound_to_video(
             positive, negative, vae, width, height, length, batch_size, vae_tile_size, 
             ref_image=ref_image, audio_encoder_output=audio_encoder_output,
             control_video=control_video, ref_motion=ref_motion,
@@ -692,9 +692,9 @@ def _process_infinite_talk_audio(model, model_patch, positive, negative, vae, wi
 
 
 # ============================================================
-# XB_WanInfiniteTalkToVideo_Single — Wan 单人语音转视频
+# HX_WanInfiniteTalkToVideo_Single — Wan 单人语音转视频
 # ============================================================
-class XB_WanInfiniteTalkToVideo_Single:
+class HX_WanInfiniteTalkToVideo_Single:
     """单人语音转视频分块 -- 对应 WanInfiniteTalkToVideo (single_speaker) + VAE tiling"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -741,9 +741,9 @@ class XB_WanInfiniteTalkToVideo_Single:
 
 
 # ============================================================
-# XB_WanInfiniteTalkToVideo_Dual — Wan 双人语音转视频
+# HX_WanInfiniteTalkToVideo_Dual — Wan 双人语音转视频
 # ============================================================
-class XB_WanInfiniteTalkToVideo_Dual:
+class HX_WanInfiniteTalkToVideo_Dual:
     """双人语音转视频分块 --对应 WanInfiniteTalkToVideo (two_speakers) + VAE tiling"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -796,12 +796,12 @@ class XB_WanInfiniteTalkToVideo_Dual:
             scale_method=scale_method, crop_mode=crop_mode)
 
 # ==============================================================================
-# 保留旧的 XB_WanInfiniteTalkToVideo 兼容别名（单人/双人 mode 选择器）
+# 保留旧的 HX_WanInfiniteTalkToVideo 兼容别名（单人/双人 mode 选择器）
 # ==============================================================================
 # ============================================================
-# XB_WanInfiniteTalkToVideo — Wan 语音转视频分块
+# HX_WanInfiniteTalkToVideo — Wan 语音转视频分块
 # ============================================================
-class XB_WanInfiniteTalkToVideo:
+class HX_WanInfiniteTalkToVideo:
     """兼容旧工作流 --通过 mode 切换单人/双人"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -863,9 +863,9 @@ class XB_WanInfiniteTalkToVideo:
     """Wan FunInpaint to Video with VAE tiling"""
 # ==============================================================================
 # ============================================================
-# XB_WanFunInpaintToVideo — Wan FunInpaint 转视频
+# HX_WanFunInpaintToVideo — Wan FunInpaint 转视频
 # ============================================================
-class XB_WanFunInpaintToVideo:
+class HX_WanFunInpaintToVideo:
     """Wan FunInpaint to Video with VAE tiling"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -897,7 +897,7 @@ class XB_WanFunInpaintToVideo:
     def process(self, positive, negative, vae, width, height, length, batch_size, vae_tile_size,
                 start_image=None, end_image=None, clip_vision_output=None,
                 scale_method="lanczos", crop_mode="center"):
-        flfv = XB_WanFirstLastFrameToVideo()
+        flfv = HX_WanFirstLastFrameToVideo()
         return flfv.process(positive, negative, vae, width, height, length, batch_size, vae_tile_size,
                            start_image=start_image, end_image=end_image,
                            clip_vision_start_image=clip_vision_output,
@@ -907,9 +907,9 @@ class XB_WanFunInpaintToVideo:
     """Wan Camera Control to Video with VAE tiling"""
 # ==============================================================================
 # ============================================================
-# XB_WanCameraImageToVideo — Wan 相机运镜图生视频
+# HX_WanCameraImageToVideo — Wan 相机运镜图生视频
 # ============================================================
-class XB_WanCameraImageToVideo:
+class HX_WanCameraImageToVideo:
     """Wan Camera Control to Video with VAE tiling"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -970,9 +970,9 @@ class XB_WanCameraImageToVideo:
     """Wan Phantom Subject to Video with VAE tiling"""
 # ==============================================================================
 # ============================================================
-# XB_WanPhantomSubjectToVideo — Wan Phantom 主体转视频
+# HX_WanPhantomSubjectToVideo — Wan Phantom 主体转视频
 # ============================================================
-class XB_WanPhantomSubjectToVideo:
+class HX_WanPhantomSubjectToVideo:
     """Wan Phantom Subject to Video with VAE tiling"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -1039,9 +1039,9 @@ def _get_audio_emb_window(audio_emb, frame_num, frame0_idx, audio_shift=2):
     return audio_emb_wind, ed - audio_shift
 
 # ============================================================
-# XB_WanHuMoImageToVideo — Wan HuMo 图生视频
+# HX_WanHuMoImageToVideo — Wan HuMo 图生视频
 # ============================================================
-class XB_WanHuMoImageToVideo:
+class HX_WanHuMoImageToVideo:
     """Wan HuMo to Video with VAE tiling"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -1111,9 +1111,9 @@ class XB_WanHuMoImageToVideo:
 # 7.5.5 🎬 Wan22 ImageToVideo Latent 分块
 # ==============================================================================
 # ============================================================
-# XB_Wan22ImageToVideoLatent — Wan 2.2 图生视频 Latent
+# HX_Wan22ImageToVideoLatent — Wan 2.2 图生视频 Latent
 # ============================================================
-class XB_Wan22ImageToVideoLatent:
+class HX_Wan22ImageToVideoLatent:
     """Wan 2.2 Image to Video Latent with VAE tiling"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -1160,9 +1160,9 @@ class XB_Wan22ImageToVideoLatent:
 # 7.5.6 🎬 Wan SoundImage Extend 分块
 # ==============================================================================
 # ============================================================
-# XB_WanSoundImageToVideoExtend — Wan 音频+图像扩展视频
+# HX_WanSoundImageToVideoExtend — Wan 音频+图像扩展视频
 # ============================================================
-class XB_WanSoundImageToVideoExtend:
+class HX_WanSoundImageToVideoExtend:
     """Wan Sound Extend to Video with VAE tiling"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -1197,7 +1197,7 @@ class XB_WanSoundImageToVideoExtend:
         height = video_latent_data.shape[-2] * 8
         batch_size = video_latent_data.shape[0]
         frame_offset = video_latent_data.shape[-3] * 4
-        positive, negative, out_latent, frame_offset = xb_wan_sound_to_video(
+        positive, negative, out_latent, frame_offset = hx_wan_sound_to_video(
             positive, negative, vae, width, height, length, batch_size, vae_tile_size,
             frame_offset=frame_offset, ref_image=ref_image,
             audio_encoder_output=audio_encoder_output,
@@ -1209,9 +1209,9 @@ class XB_WanSoundImageToVideoExtend:
     """Wan SCAIL Pose to Video with VAE tiling"""
 # ==============================================================================
 # ============================================================
-# XB_WanSCAILToVideo — Wan SCAIL 转视频
+# HX_WanSCAILToVideo — Wan SCAIL 转视频
 # ============================================================
-class XB_WanSCAILToVideo:
+class HX_WanSCAILToVideo:
     """Wan SCAIL Pose to Video with VAE tiling"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -1306,9 +1306,9 @@ def _scail_extract_mask_to_28ch(rgb_video):
 # 7.5.7 Pro 🎬 Wan SCAIL-2 (pose) 转视频分块 — 完整版
 # ==============================================================================
 # ============================================================
-# XB_WanSCAILToVideoPro — Wan SCAIL Pro 转视频
+# HX_WanSCAILToVideoPro — Wan SCAIL Pro 转视频
 # ============================================================
-class XB_WanSCAILToVideoPro:
+class HX_WanSCAILToVideoPro:
     """Wan SCAIL-2 Pose to Video Pro — exact port from ComfyUI core nodes_scail.py with VAE tiling"""
     @classmethod
     def INPUT_TYPES(cls):
@@ -1444,9 +1444,9 @@ class XB_WanSCAILToVideoPro:
 # 7.6 🎬 WanDancerVideo — Wan Dancer 音视频生成 (VAE 分块版)
 # ==============================================================================
 # ============================================================
-# XB_WanDancerVideo — Wan Dancer 转视频 (VAE 分块)
+# HX_WanDancerVideo — Wan Dancer 转视频 (VAE 分块)
 # ============================================================
-class XB_WanDancerVideo:
+class HX_WanDancerVideo:
     """Wan Dancer Video with VAE tiling —— 完全复刻官方 WanDancerVideo 逻辑，
     仅将 vae.encode() 替换为 _encode_vae() 以支持空间/时间分块。"""
     @classmethod
@@ -1537,9 +1537,9 @@ class XB_WanDancerVideo:
         return (positive, negative, out_latent)
 
 # ============================================================
-# XB_WanDanceSwitcher — Wan 舞蹈切换器
+# HX_WanDanceSwitcher — Wan 舞蹈切换器
 # ============================================================
-class XB_WanDanceSwitcher:
+class HX_WanDanceSwitcher:
     """Wan 舞蹈切换器 — 选择舞蹈类型和动作幅度，输出对应提示词。
     
     替换原工作流中 CustomCombo + RegexExtract + StringReplace + StringConcatenate 节点组，
@@ -1582,16 +1582,16 @@ class XB_WanDanceSwitcher:
         return (dance_style, full_prompt)
 
 # ============================================================
-# XB_WanDancerCombo — Wan Dancer 综合输入 (音频切片 + 特征提取 + 舞蹈选择)
+# HX_WanDancerCombo — Wan Dancer 综合输入 (音频切片 + 特征提取 + 舞蹈选择)
 # ============================================================
 import os as _os
 import folder_paths as _folder_paths
 
-class XB_WanDancerCombo:
+class HX_WanDancerCombo:
     """Wan Dancer 综合输入节点 —— 融合音频切片 + 音频特征提取 + 舞蹈切换器。
 
     界面照抄 AudioSlicerV1，内部集成了 WanDancerEncodeAudio 的全套音频特征提取
-    和 XB_WanDanceSwitcher 的舞蹈类型/动作幅度选择。
+    和 HX_WanDanceSwitcher 的舞蹈类型/动作幅度选择。
 
     输入: 音频文件 + 起止时间 + 视频帧数 + 注入比例 + 舞蹈类型 + 动作幅度
     输出: 切片音频 + 舞蹈风格提示词(含FPS) + 整体描述提示词
@@ -1665,7 +1665,7 @@ class XB_WanDancerCombo:
             import torchaudio as _torchaudio
         except ImportError:
             raise ImportError(
-                "\n❌ XB_WanDancerCombo 需要 torchaudio 库。\n"
+                "\n❌ HX_WanDancerCombo 需要 torchaudio 库。\n"
                 "   请运行: pip install torchaudio"
             )
         try:
@@ -1677,7 +1677,7 @@ class XB_WanDancerCombo:
             )
         except ImportError as e:
             raise ImportError(
-                "\n❌ XB_WanDancerCombo 需要 ComfyUI 内置的 WanDancer 模块\n"
+                "\n❌ HX_WanDancerCombo 需要 ComfyUI 内置的 WanDancer 模块\n"
                 "   (comfy_extras.nodes_wandancer)，但当前版本未找到。\n"
                 "   请升级 ComfyUI 到 0.28.0 或更新版本！\n"
                 f"   原始错误: {e}"
@@ -1687,7 +1687,7 @@ class XB_WanDancerCombo:
             import scipy.signal, scipy.ndimage, scipy.fft, scipy.sparse  # noqa: F401  WanDancer 特征提取依赖
         except ImportError:
             raise ImportError(
-                "\n❌ XB_WanDancerCombo 需要 scipy 库。\n"
+                "\n❌ HX_WanDancerCombo 需要 scipy 库。\n"
                 "   请运行: pip install scipy"
             )
 
@@ -1744,7 +1744,7 @@ class XB_WanDancerCombo:
         return (audio_out, full_prompt, dance_prompt)
 
 # ============================================================
-# XB_BerniniConditioning - Bernini VAE分块编码
+# HX_BerniniConditioning - Bernini VAE分块编码
 # ============================================================
 
 def _resize_long_edge(image, max_size, stride=16, method="area"):
@@ -1755,7 +1755,7 @@ def _resize_long_edge(image, max_size, stride=16, method="area"):
     return comfy.utils.common_upscale(image[:, :, :, :3].movedim(-1, 1), nw, nh, method, "disabled").movedim(1, -1)
 
 
-class XB_BerniniConditioning:
+class HX_BerniniConditioning:
     @classmethod
     def INPUT_TYPES(cls):
         return {

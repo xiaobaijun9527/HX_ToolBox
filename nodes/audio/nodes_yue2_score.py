@@ -39,7 +39,7 @@ except ImportError:  # 以文件方式直接加载时的兜底
     )
 
 
-# ── 工作台：操作（值即界面文案；改文案要同步 js/xb_yue2_score.js）──
+# ── 工作台：操作（值即界面文案；改文案要同步 js/hx_yue2_score.js）──
 OP_INSPECT = "只查看 / Inspect"
 OP_STRIP = "去掉和弦 / Strip Chords"
 OP_MOVE = "人声移到器乐轨 / Vocal to Ins"
@@ -107,7 +107,7 @@ def _silence_other_voice(text: str, keep_voice: str) -> str:
     return output
 
 
-class XB_YuE2ScoreWorkbench:
+class HX_YuE2ScoreWorkbench:
     """YuE2 乐谱工作台 — 查看 / 去和弦 / 移轨 / 校验编辑框"""
 
     @classmethod
@@ -247,7 +247,7 @@ class XB_YuE2ScoreWorkbench:
             return (source, _error_report("处理谱面", error))
 
 
-class XB_YuE2CoverPrep:
+class HX_YuE2CoverPrep:
     """YuE2 翻唱准备 — 保留声部 × 和声处理 → 翻唱条件"""
 
     @classmethod

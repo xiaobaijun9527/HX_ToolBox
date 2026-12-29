@@ -1,5 +1,5 @@
 """
-XB-ToolBox LTX-2.3 IS2V Infinite Relay Node
+HX-ToolBox LTX-2.3 IS2V Infinite Relay Node
 =============================================
 单次采样 (8步) + 302工作流 AddGuide 拼接
 """
@@ -9,7 +9,7 @@ import torch, nodes, comfy.utils, folder_paths, comfy.model_management as mm
 from .nodes_pipeline import _safe_video_accumulate, _apply_progressive_color_correction, _refresh_models, _match_color_to_ref
 
 
-class XB_LTX23_InfiniteStreamer:
+class HX_LTX23_InfiniteStreamer:
 
     @classmethod
     def INPUT_TYPES(cls):

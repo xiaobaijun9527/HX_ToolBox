@@ -92,7 +92,7 @@
     },
     {
       "id": 41,
-      "type": "XB_YuE2Lyrics",
+      "type": "HX_YuE2Lyrics",
       "pos": [
         -100,
         -370
@@ -138,7 +138,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "22b7ff67fed067d45a55680bd7ef7f2c6d65180e",
-        "Node name for S&R": "XB_YuE2Lyrics"
+        "Node name for S&R": "HX_YuE2Lyrics"
       },
       "widgets_values": [
         "➕ 添加元素",
@@ -155,7 +155,7 @@
     },
     {
       "id": 43,
-      "type": "XB_YuE2StylePrompt",
+      "type": "HX_YuE2StylePrompt",
       "pos": [
         -500,
         -370
@@ -372,7 +372,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "22b7ff67fed067d45a55680bd7ef7f2c6d65180e",
-        "Node name for S&R": "XB_YuE2StylePrompt"
+        "Node name for S&R": "HX_YuE2StylePrompt"
       },
       "widgets_values": [
         "自定义 / Custom",
@@ -558,7 +558,7 @@
     },
     {
       "id": 82,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         -520,
         -660
@@ -579,7 +579,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 167,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -593,14 +593,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 83,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         670,
         -470
@@ -621,7 +621,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "91f7a7e585e71f49bb9005e8ea4b0c8e3b8d518e",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 33,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -635,7 +635,7 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
@@ -1114,7 +1114,7 @@
           },
           {
             "id": 60,
-            "type": "XB_SageAttentionAccelerator",
+            "type": "HX_SageAttentionAccelerator",
             "pos": [
               2370,
               1190
@@ -1156,7 +1156,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "22b7ff67fed067d45a55680bd7ef7f2c6d65180e",
-              "Node name for S&R": "XB_SageAttentionAccelerator"
+              "Node name for S&R": "HX_SageAttentionAccelerator"
             },
             "widgets_values": [
               "comfy kitchen attention"
@@ -1169,7 +1169,7 @@
           },
           {
             "id": 72,
-            "type": "XB_YuE2ScoreWorkbench",
+            "type": "HX_YuE2ScoreWorkbench",
             "pos": [
               3070,
               1030
@@ -1245,7 +1245,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "22b7ff67fed067d45a55680bd7ef7f2c6d65180e",
-              "Node name for S&R": "XB_YuE2ScoreWorkbench"
+              "Node name for S&R": "HX_YuE2ScoreWorkbench"
             },
             "widgets_values": [
               "只查看 / Inspect",

@@ -43,7 +43,7 @@ def _get_onnx_providers():
         return ['CPUExecutionProvider']
 
 _ONNX_PROVIDERS = _get_onnx_providers()
-print(f"[XB CosyVoice3 Frontend] ONNX providers: {_ONNX_PROVIDERS}")
+print(f"[HX CosyVoice3 Frontend] ONNX providers: {_ONNX_PROVIDERS}")
 # 本地环境不使用阿里内部 ttsfrd，直接用 wetext
 from wetext import Normalizer as ZhNormalizer
 from wetext import Normalizer as EnNormalizer

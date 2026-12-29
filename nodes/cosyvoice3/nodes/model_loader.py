@@ -1,5 +1,5 @@
 """
-XB CosyVoice3 Model Loader Node
+HX CosyVoice3 Model Loader Node
 Downloads and loads CosyVoice models with automatic weight management
 """
 
@@ -20,7 +20,7 @@ except (ImportError, ValueError):
     from utils.model_manager import get_cached_model, MODEL_CONFIGS
 
 
-class XB_CosyVoice3_ModelLoader:
+class HX_CosyVoice3_ModelLoader:
     """
     Load CosyVoice models with automatic downloading and caching
     """
@@ -28,7 +28,7 @@ class XB_CosyVoice3_ModelLoader:
     RETURN_TYPES = ("COSYVOICE_MODEL",)
     RETURN_NAMES = ("model",)
     FUNCTION = "load_model"
-    CATEGORY = "🔊XB CosyVoice3/Loaders"
+    CATEGORY = "🔊HX CosyVoice3/Loaders"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -81,10 +81,10 @@ class XB_CosyVoice3_ModelLoader:
             Tuple containing model info dict
         """
         print(f"\n{'='*60}")
-        print(f"[XB CosyVoice3 ModelLoader] Loading model...")
-        print(f"[XB CosyVoice3 ModelLoader] Version: {model_version}")
-        print(f"[XB CosyVoice3 ModelLoader] Source: {download_source}")
-        print(f"[XB CosyVoice3 ModelLoader] Device: {device}")
+        print(f"[HX CosyVoice3 ModelLoader] Loading model...")
+        print(f"[HX CosyVoice3 ModelLoader] Version: {model_version}")
+        print(f"[HX CosyVoice3 ModelLoader] Source: {download_source}")
+        print(f"[HX CosyVoice3 ModelLoader] Device: {device}")
         print(f"{'='*60}\n")
 
         try:
@@ -105,15 +105,15 @@ class XB_CosyVoice3_ModelLoader:
             )
 
             print(f"\n{'='*60}")
-            print(f"[XB CosyVoice3 ModelLoader] Model loaded successfully!")
-            print(f"[XB CosyVoice3 ModelLoader] Model: {model_info['model_name']}")
-            print(f"[XB CosyVoice3 ModelLoader] Device: {model_info['device']}")
-            print(f"[XB CosyVoice3 ModelLoader] Path: {model_info['model_path']}")
+            print(f"[HX CosyVoice3 ModelLoader] Model loaded successfully!")
+            print(f"[HX CosyVoice3 ModelLoader] Model: {model_info['model_name']}")
+            print(f"[HX CosyVoice3 ModelLoader] Device: {model_info['device']}")
+            print(f"[HX CosyVoice3 ModelLoader] Path: {model_info['model_path']}")
             print(f"{'='*60}\n")
 
             return (model_info,)
 
         except Exception as e:
             error_msg = f"模型加载失败: {str(e)}"
-            print(f"[XB CosyVoice3 ModelLoader] [!] {error_msg}")
+            print(f"[HX CosyVoice3 ModelLoader] [!] {error_msg}")
             raise RuntimeError(error_msg)

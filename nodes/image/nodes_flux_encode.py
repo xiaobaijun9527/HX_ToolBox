@@ -1,5 +1,5 @@
 """
-XB-ToolBox FLUX多图编码节点
+HX-ToolBox FLUX多图编码节点
 ============================
 套壳官方的 ResizeImagesByLongerEdge + VAEEncode + ReferenceLatent 串联。
 图片输入动态增加：默认1个，接入后自动新增（最多9个）。
@@ -11,7 +11,7 @@ from comfy_extras.nodes_dataset import ResizeImagesByLongerEdgeNode
 from ..core.nodes_reference_any import FlexibleOptionalInputType
 
 
-class XB_FluxMultiImageEncode:
+class HX_FluxMultiImageEncode:
     """FLUX多图编码 — 缩放→VAE编码→ReferenceLatent串联。
     图片输入动态扩展（最多9张），其他逻辑不变。"""
 

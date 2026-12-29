@@ -1,7 +1,7 @@
 """
 HX-BOX - 🖼️ 生图提示词预设Pro
 =================================
-融合「HX-BOX - 🖼️ 生图提示词预设」与「XB-llama - ✨ 提示词增强反推」两个节点：
+融合「HX-BOX - 🖼️ 生图提示词预设」与「HX-llama - ✨ 提示词增强反推」两个节点：
 
 ① 生图预设（原节点全部能力）
    · latent类型（9 种主流模型，逐字段对齐官方 latent_format）
@@ -9,7 +9,7 @@ HX-BOX - 🖼️ 生图提示词预设Pro
        - 设定词既作为 LLM 的**增强参考**，也（启用 LLM 时）被**原封不动**加在最终提示词最顶端；
        - 用户改过的设定词按「模式 + 语言」存在本节点里，换模式 / 换语言都不会丢。
    · 画幅比例 / 宽度 / 高度 / 生成数量（步长按模型官方最小步长 8/16/32 + 比例联动）
-   · 元素面板提示词拼装（8 大类词表，前端 js/xb_image_prompt_preset_pro.js）
+   · 元素面板提示词拼装（8 大类词表，前端 js/hx_image_prompt_preset_pro.js）
 
 ② 提示词增强反推（原节点全部能力）
    · LLM 后端：本地 llama-cpp-python / 在线 API（配置存 ComfyUI user 目录，Key 不进工作流）
@@ -40,8 +40,8 @@ import comfy.model_management
 
 from ..llm.nodes_llama import (
     LLAMA_CPP_STORAGE,
-    XB_llamaInstruct,
-    XB_llamaPromptEnhancer,
+    HX_llamaInstruct,
+    HX_llamaPromptEnhancer,
     preset_tags,
 )
 from ..llm.nodes_llama_prompt_reverse import (
@@ -54,10 +54,10 @@ from ..llm.nodes_llama_prompt_reverse import (
     strip_reasoning,
 )
 
-from ...libs import xb_presets
+from ...libs import hx_presets
 
-# SKILL（技能文件 = LLM 的 system prompt，放 xb_skill/skills）
-from ...libs.xb_skills import SKILL_NONE, skill_list, skill_sig, skill_text
+# SKILL（技能文件 = LLM 的 system prompt，放 hx_skill/skills）
+from ...libs.hx_skills import SKILL_NONE, skill_list, skill_sig, skill_text
 
 # ════════════════════════════════════════════════════════════════════════════
 #  本节点自带副本（精简版）：预设模式 / 预设文本 / 空latent 规格 / SKILL 三态
@@ -65,7 +65,7 @@ from ...libs.xb_skills import SKILL_NONE, skill_list, skill_sig, skill_text
 #     这里只有 4 档模式（无预设 + 三·四·五视图）、固定文生图、不含任何图生图档位与条款。
 #     改这里不会影响任何别的节点（也不受别的节点影响）。
 # ════════════════════════════════════════════════════════════════════════════
-# ── 画幅比例（与本包 XB_ImageParamsMaster 完全一致的选项顺序） ──────────────
+# ── 画幅比例（与本包 HX_ImageParamsMaster 完全一致的选项顺序） ──────────────
 ASPECT_RATIO_OPTIONS = ["Free", "1:1", "16:9", "9:16", "4:3", "3:4", "21:9", "2:3", "3:2"]
 ASPECT_RATIO_MAP = {"1:1": 1.0, "16:9": 16 / 9, "9:16": 9 / 16,
                     "4:3": 4 / 3, "3:4": 3 / 4, "21:9": 21 / 9, "2:3": 2 / 3, "3:2": 3 / 2}
@@ -76,10 +76,10 @@ MAX_RESOLUTION = int(getattr(nodes, "MAX_RESOLUTION", 16384) or 16384)
 
 OUTPUT_LANGS = ["中文 [ZH]", "英文 [EN]"]
 
-# ── 预设模式（无预设 + xb_skill 预设文件；本节点**固定文生图**）────────────────
+# ── 预设模式（无预设 + hx_skill 预设文件；本节点**固定文生图**）────────────────
 # 选项与「🖼️ 生图提示词预设」完全同步（同一批 txt），文件缺失时回落到内置档位名。
 # ⚠️ 这里的字符串就是工作流里的存储值，改名必须同步 MODE_ALIASES
-PRESET_NODE_NAME = "XB_ImagePromptPreset"
+PRESET_NODE_NAME = "HX_ImagePromptPreset"
 _BUILTIN_PRESET_MODES = [
     "无预设", "人物三视图", "人物四视图", "人物五视图", "背景纯透明",
     "图文版面", "信息图", "多格分镜", "广告分镜板",
@@ -89,13 +89,13 @@ _BUILTIN_PRESET_MODES = [
 
 def preset_lang_folder(output_lang=None):
     """「输出语言」下拉值 → 预设文件语言目录（中文 [ZH] → ZH，其余 → EN）"""
-    return xb_presets.ZH if output_lang == LANG_ZH else xb_presets.EN
+    return hx_presets.ZH if output_lang == LANG_ZH else hx_presets.EN
 
 
 def preset_modes():
     """「预设模式」下拉选项：无预设 + 预设文件里的全部选项（与基础节点同一批 txt）"""
     try:
-        labels = xb_presets.preset_labels(PRESET_NODE_NAME)
+        labels = hx_presets.preset_labels(PRESET_NODE_NAME)
     except Exception:
         labels = []
     return ["无预设"] + (labels if labels else _BUILTIN_PRESET_MODES[1:])
@@ -191,7 +191,7 @@ def effective_skill_text(skill_mode, skill_name, preset_mode, use_default_templa
     name = effective_skill_name(skill_mode, skill_name, preset_mode)
     if not name or name == SKILL_NONE:
         return ""
-    return skill_text(name, "[XB-生图预设Pro]")
+    return skill_text(name, "[HX-生图预设Pro]")
 
 
 def safe_print(msg):
@@ -326,7 +326,7 @@ def _norm_combo(value, options, default):
 
 
 # ============================================================================
-# 画幅比例 + 步长联动（与 XB_ImageParamsMaster.process 逐行等价）
+# 画幅比例 + 步长联动（与 HX_ImageParamsMaster.process 逐行等价）
 # ============================================================================
 def _round_step(value, step=SIZE_STEP, min_size=SIZE_MIN, max_size=MAX_RESOLUTION):
     """按 step 四舍五入并钳制上下限。
@@ -373,7 +373,7 @@ def normalize_size(aspect_ratio, width, height, step=SIZE_STEP,
                    min_size=SIZE_MIN, max_size=MAX_RESOLUTION):
     """按画幅比例归一宽高：Free 只做步长锁定；固定比例以「输入中较大的一边」为基准反算另一边。
 
-    与前端 js/xb_image_prompt_preset.js 的 snapFromWidth/snapFromHeight 结果一致（幂等）：
+    与前端 js/hx_image_prompt_preset.js 的 snapFromWidth/snapFromHeight 结果一致（幂等）：
     前端负责「按你正在改的那一边为基准」即时联动，后端只做无方向归一，两者对已联动过的
     数值不产生二次改动。step/min/max 由当前空 latent 类型决定（官方各节点步长并不相同）。
     """
@@ -422,13 +422,13 @@ def build_empty_latent(latent_kind, width, height, batch_size=1):
 
 
 def preset_text_for(preset_mode, output_lang=None):
-    """某预设模式的**默认**设定词（先读 xb_skill 预设文件；无预设 → 永远 ""）"""
+    """某预设模式的**默认**设定词（先读 hx_skill 预设文件；无预设 → 永远 ""）"""
     mode = normalize_mode(preset_mode)
     lg = output_lang if output_lang in OUTPUT_LANGS else LANG_ZH
     if not mode or mode == MODE_TEXT2IMG:
         return ""
     try:
-        txt = xb_presets.preset_text(PRESET_NODE_NAME, mode, preset_lang_folder(lg))
+        txt = hx_presets.preset_text(PRESET_NODE_NAME, mode, preset_lang_folder(lg))
     except Exception:
         txt = ""
     if txt:
@@ -464,7 +464,7 @@ def all_default_texts(preset_mode):
                 if t and t not in out:
                     out.append(t)
         try:
-            for by_lang in xb_presets.all_preset_texts(PRESET_NODE_NAME).values():
+            for by_lang in hx_presets.all_preset_texts(PRESET_NODE_NAME).values():
                 for t in (by_lang or {}).values():
                     t = _as_str(t).strip()
                     if t and t not in out:
@@ -537,7 +537,7 @@ _REVERSE_SOURCES = ("skill", "preset")
 
 def _reverse_section(manager_settings):
     """「提示词增强 → 设定词来源」（llm.reverse）：
-    · skill  = 技能文档（xb_skill/skills）整段当系统提示词
+    · skill  = 技能文档（hx_skill/skills）整段当系统提示词
     · preset = 预设词（用「增强预设 + 反推预设」两个下拉）
     缺失 / 非法一律回落 skill（老工作流行为不变）。
     """
@@ -581,30 +581,30 @@ def _llm_ready(backend, llm):
 
 # ── 增强预设 / 反推预设 的文件化编辑 ────────────────────────────────────────
 # 面板上「编辑增强预设 / 编辑反推预设」与「编辑预设」共用同一套 txt 目录约定：
-#   xb_skill/XB_LLMEnhancerPreset/{ZH,EN}/*.txt   → 「增强预设」下拉可选项
-#   xb_skill/XB_LLMTaskPreset/{ZH,EN}/*.txt       → 「反推预设」下拉可选项
+#   hx_skill/HX_LLMEnhancerPreset/{ZH,EN}/*.txt   → 「增强预设」下拉可选项
+#   hx_skill/HX_LLMTaskPreset/{ZH,EN}/*.txt       → 「反推预设」下拉可选项
 # 同名文件优先于内置文案（内置只读，文件可随意改 / 新增 / 删除）。
-LLM_ENHANCER_NODE = "XB_LLMEnhancerPreset"
-LLM_TASK_NODE = "XB_LLMTaskPreset"
+LLM_ENHANCER_NODE = "HX_LLMEnhancerPreset"
+LLM_TASK_NODE = "HX_LLMTaskPreset"
 
 
 def _file_preset_labels(node_name):
     try:
-        return list(xb_presets.preset_labels(node_name))
+        return list(hx_presets.preset_labels(node_name))
     except Exception:
         return []
 
 
 def _file_preset_text(node_name, label, output_lang):
     try:
-        return xb_presets.preset_text(node_name, label, preset_lang_folder(output_lang)) or ""
+        return hx_presets.preset_text(node_name, label, preset_lang_folder(output_lang)) or ""
     except Exception:
         return ""
 
 
 def enhancer_options():
-    """「增强预设」下拉选项：内置 + xb_skill/XB_LLMEnhancerPreset 里的文件"""
-    base = list(XB_llamaPromptEnhancer.INPUT_TYPES()["required"]["preset"][0])
+    """「增强预设」下拉选项：内置 + hx_skill/HX_LLMEnhancerPreset 里的文件"""
+    base = list(HX_llamaPromptEnhancer.INPUT_TYPES()["required"]["preset"][0])
     for lb in _file_preset_labels(LLM_ENHANCER_NODE):
         if lb not in base:
             base.append(lb)
@@ -612,7 +612,7 @@ def enhancer_options():
 
 
 def task_options():
-    """「反推预设」下拉选项：内置 + xb_skill/XB_LLMTaskPreset 里的文件"""
+    """「反推预设」下拉选项：内置 + hx_skill/HX_LLMTaskPreset 里的文件"""
     base = list(preset_tags)
     for lb in _file_preset_labels(LLM_TASK_NODE):
         if lb not in base:
@@ -628,7 +628,7 @@ def enhancer_text(label, output_lang=None):
     if txt:
         return txt
     try:
-        return XB_llamaPromptEnhancer().main(label)[0] or ""
+        return HX_llamaPromptEnhancer().main(label)[0] or ""
     except Exception:
         return ""
 
@@ -719,7 +719,7 @@ def _build_system_prompt(preset, extra, output_lang, preset_text="", task_hint="
     `skill_text` 放**最前面**当角色与总规则（设定词来源 = skill 时的技能文件）；
     技能文件自带语言决策与输出契约 → 此时**不再叠加**节点的语言提示，避免互相打架。
     `preset` = 增强预设（设定词来源 = 预设词时用；skill 模式传空串 → 不叠加）。
-              先读 xb_skill 里的同名预设文件，没有才用内置文案。
+              先读 hx_skill 里的同名预设文件，没有才用内置文案。
     `task_hint`（看图 / 改图任务）放**最末**，优先级最高——决定“先识图再改”还是“纯看图”。
     """
     skill = (skill_text or "").strip()
@@ -754,10 +754,10 @@ def _preset_text_of(preset_mode, output_lang, three_view_text):
     return str(three_view_text or "").strip() or defaults.get(lang, "") or ""
 
 
-class XB_ImagePromptPresetPro:
+class HX_ImagePromptPresetPro:
     """生图提示词预设Pro = 生图预设（提示词拼装 + 空latent）+ LLM 提示词增强反推。"""
 
-    _PRESETS = XB_llamaPromptEnhancer.INPUT_TYPES()["required"]["preset"][0]
+    _PRESETS = HX_llamaPromptEnhancer.INPUT_TYPES()["required"]["preset"][0]
     _DEFAULT_PRESET = "Z-Image Turbo [ZH]" if "Z-Image Turbo [ZH]" in _PRESETS else _PRESETS[0]
     _DEFAULT_TASK = "Normal - 描述 [ZH]" if "Normal - 描述 [ZH]" in preset_tags else preset_tags[0]
 
@@ -777,7 +777,7 @@ class XB_ImagePromptPresetPro:
                 "preset_mode": (preset_modes(), {
                     "default": MODE_TEXT2IMG,
                     "tooltip": "预设模式：无预设=不前置任何设定词，只输出正文；"
-                               "其余档位把该档设定词置顶到最终提示词最顶端（选项与「🖼️ 生图提示词预设」同步，来自 xb_skill 预设 txt）",
+                               "其余档位把该档设定词置顶到最终提示词最顶端（选项与「🖼️ 生图提示词预设」同步，来自 hx_skill 预设 txt）",
                 }),
                 "three_view_text": ("STRING", {
                     "default": THREE_VIEW_TEXT[DEFAULT_LANG], "multiline": True,
@@ -792,7 +792,7 @@ class XB_ImagePromptPresetPro:
                 }),
                 "skill_name": (skill_list(), {
                     "default": SKILL_NONE,
-                    "tooltip": "SKILL选择：xb_skill/skills 里的 txt，整段作为 LLM 反推的 system prompt（放在最前面当角色与总规则）；"
+                    "tooltip": "SKILL选择：hx_skill/skills 里的 txt，整段作为 LLM 反推的 system prompt（放在最前面当角色与总规则）；"
                                "面板上是「不使用 skill / 选文档」二选一；技能文件自带语言与输出契约，选中后不再叠加节点的语言提示",
                 }),
                 "aspect_ratio": (list(ASPECT_RATIO_OPTIONS), {
@@ -825,12 +825,12 @@ class XB_ImagePromptPresetPro:
                 "preset": (enhancer_options(), {
                     "default": ("Z-Image Turbo [ZH]" if "Z-Image Turbo [ZH]" in enhancer_options()
                                 else (enhancer_options()[0] if enhancer_options() else "")),
-                    "tooltip": "增强预设（= 提示词设定 / system prompt）：可点面板下方「编辑增强预设」改 txt（xb_skill/XB_LLMEnhancerPreset）",
+                    "tooltip": "增强预设（= 提示词设定 / system prompt）：可点面板下方「编辑增强预设」改 txt（hx_skill/HX_LLMEnhancerPreset）",
                 }),
                 "task_preset": (task_options(), {
                     "default": ("Normal - 描述 [ZH]" if "Normal - 描述 [ZH]" in task_options()
                                 else (task_options()[0] if task_options() else "")),
-                    "tooltip": "反推预设（任务模板）；可点面板下方「编辑反推预设」改 txt（xb_skill/XB_LLMTaskPreset）。带 * 的预设里 * 是必填占位符",
+                    "tooltip": "反推预设（任务模板）；可点面板下方「编辑反推预设」改 txt（hx_skill/HX_LLMTaskPreset）。带 * 的预设里 * 是必填占位符",
                 }),
                 "open_api_settings": ("BOOLEAN", {
                     "default": False,
@@ -968,7 +968,7 @@ class XB_ImagePromptPresetPro:
         if use_llm and not _llm_ready(backend, llm):
             # LLM 没配置好：不抛长报错（以前会甩一整段 ValueError，用户反馈「报错太离谱」），
             # 只打一行警告并退回「不启用 LLM」的正常输出。
-            safe_print("[XB-生图预设Pro] ⚠️ 警告：LLM模型尚未配置正确！已跳过 LLM 反推，只输出拼装好的提示词。"
+            safe_print("[HX-生图预设Pro] ⚠️ 警告：LLM模型尚未配置正确！已跳过 LLM 反推，只输出拼装好的提示词。"
                        "（需要反推请点「🤖 大语言模型配置」选好模型/填好 API，或关闭「启用 LLM 反推」）")
             use_llm = False
 
@@ -976,7 +976,7 @@ class XB_ImagePromptPresetPro:
             # ④ 后端选择（与「✨ 提示词增强反推」一致）
             if backend == "在线 API":
                 api_cfg = build_api_config()
-                print(f"[XB-生图预设Pro] LLM 反推 → 在线 API: {api_cfg['provider']} / {api_cfg['model']}")
+                print(f"[HX-生图预设Pro] LLM 反推 → 在线 API: {api_cfg['provider']} / {api_cfg['model']}")
                 model_or_api = json.dumps(api_cfg, ensure_ascii=False)
             else:
                 md = llm["model"]
@@ -986,7 +986,7 @@ class XB_ImagePromptPresetPro:
                     "image_min_tokens": md["image_min_tokens"], "image_max_tokens": md["image_max_tokens"],
                 }
                 if not LLAMA_CPP_STORAGE.llm or LLAMA_CPP_STORAGE.current_config != local_cfg:
-                    print("[XB-生图预设Pro] LLM 反推 → 加载本地模型...")
+                    print("[HX-生图预设Pro] LLM 反推 → 加载本地模型...")
                     LLAMA_CPP_STORAGE.load_model(local_cfg)
                 model_or_api = local_cfg
 
@@ -999,7 +999,7 @@ class XB_ImagePromptPresetPro:
                 user_text = body_in or _USER_TEXT_EMPTY_HINT
             def _ask(custom_prompt, seed_shift=0):
                 """调一次 LLM（重试时用 seed_shift 换种子，避免拿到同一份输出）"""
-                o1, _o2, _u = XB_llamaInstruct().process(
+                o1, _o2, _u = HX_llamaInstruct().process(
                     llama_model=model_or_api,
                     preset_prompt=task_preset_used,
                     custom_prompt=custom_prompt,
@@ -1024,17 +1024,17 @@ class XB_ImagePromptPresetPro:
             raw_out = _ask(user_text)
             body_out = _clean(raw_out)
             if body_out != raw_out.strip():
-                safe_print(f"[XB-生图预设Pro] 🧠 已过滤思考过程：{len(raw_out)} 字 → {len(body_out)} 字")
+                safe_print(f"[HX-生图预设Pro] 🧠 已过滤思考过程：{len(raw_out)} 字 → {len(body_out)} 字")
 
             # ④c2 看图改图：若仍写成「原本…被替换为…」的对比式说明 → 自动重试一次
             if has_img and body_in and _leaks_modification_talk(body_out):
-                safe_print("[XB-生图预设Pro] ⚠️ 输出含对比式修改说明，自动重试一次…")
+                safe_print("[HX-生图预设Pro] ⚠️ 输出含对比式修改说明，自动重试一次…")
                 cand = _clean(_ask(user_text + _RETRY_REMINDER, seed_shift=1))
                 if cand.strip() and not _leaks_modification_talk(cand):
                     body_out = cand
-                    safe_print("[XB-生图预设Pro] ✅ 重试后已得到直接的最终画面描述")
+                    safe_print("[HX-生图预设Pro] ✅ 重试后已得到直接的最终画面描述")
                 else:
-                    safe_print("[XB-生图预设Pro] ⚠️ 重试仍不合格，保留本次输出")
+                    safe_print("[HX-生图预设Pro] ⚠️ 重试仍不合格，保留本次输出")
 
             # ④d 设定词**原封不动**加在增强结果最顶端（与未启用 LLM 时的成句规则完全一致）
             final_prompt = build_prompt(output_lang, preset_mode, preset_eff, body_out)
@@ -1048,7 +1048,7 @@ class XB_ImagePromptPresetPro:
             shape = tuple(latent.get("samples").shape)
         except Exception:
             shape = ()
-        print(f"[XB-生图预设Pro] {spec['label']} 丨 {w}x{h}（{aspect_ratio}·步长 {spec['step']}）"
+        print(f"[HX-生图预设Pro] {spec['label']} 丨 {w}x{h}（{aspect_ratio}·步长 {spec['step']}）"
               f"丨数量 {shape[0] if shape else batch_size}丨空latent {shape}"
               f"丨模式 {preset_mode}丨设定词 {'自定义' if (preset_eff and str(three_view_text or '').strip()) else ('默认' if preset_eff else '无')}"
               f"丨语言 {output_lang}丨任务 {'看图改图' if (has_img and body_in) else ('看图反推' if has_img else '文生文')}"
@@ -1067,11 +1067,11 @@ class XB_ImagePromptPresetPro:
 
 
 NODE_CLASS_MAPPINGS = {
-    "XB_ImagePromptPresetPro": XB_ImagePromptPresetPro,
+    "HX_ImagePromptPresetPro": HX_ImagePromptPresetPro,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_ImagePromptPresetPro": "HX-BOX - 🖼️ 文生图提示词预设（LLM）",
+    "HX_ImagePromptPresetPro": "HX-BOX - 🖼️ 文生图提示词预设（LLM）",
 }
 
 
@@ -1082,8 +1082,8 @@ try:
     from server import PromptServer  # type: ignore
     from aiohttp import web  # type: ignore
 
-    @PromptServer.instance.routes.get("/xb_toolbox/llm_presets")
-    async def xb_llm_presets(request):  # noqa: ANN001
+    @PromptServer.instance.routes.get("/hx_toolbox/llm_presets")
+    async def hx_llm_presets(request):  # noqa: ANN001
         kind = str(request.rel_url.query.get("kind") or "enhancer").strip().lower()
         lang = str(request.rel_url.query.get("lang") or "")
         if kind == "task":
@@ -1099,7 +1099,7 @@ try:
         return web.json_response({"ok": True, "kind": kind, "labels": labels,
                                   "texts": texts,
                                   "lang": preset_lang_folder(lang),
-                                  "dir": xb_presets.node_dir(node_name, preset_lang_folder(lang)),
-                                  "backup_dir": xb_presets.backup_dir(preset_lang_folder(lang), node_name)})
+                                  "dir": hx_presets.node_dir(node_name, preset_lang_folder(lang)),
+                                  "backup_dir": hx_presets.backup_dir(preset_lang_folder(lang), node_name)})
 except Exception:  # pragma: no cover - 仅在没有运行中的 ComfyUI 时走到
     pass

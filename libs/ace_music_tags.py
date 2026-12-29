@@ -1,4 +1,4 @@
-"""ACE Music Flash 提示词词库与 20 条配方（XB/ACE 节点的单一数据源）
+"""ACE Music Flash 提示词词库与 20 条配方（HX/ACE 节点的单一数据源）
 
 官方规范（docs/PROMPTING.md）：
     caption = 曲风 + 人声 + 乐器 + 情绪 + 制作 + 速度提示，一段英文描述；

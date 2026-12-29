@@ -1,7 +1,7 @@
 """
-XB-ToolBox Wan 视频节点 (ROCm 优化版)
+HX-ToolBox Wan 视频节点 (ROCm 优化版)
 =====================================
-完全独立：XB_WanAnimateToVideo / CompileSettings / BlockSwap 零依赖。
+完全独立：HX_WanAnimateToVideo / CompileSettings / BlockSwap 零依赖。
 ModelLoader / Sampler / VAELoader / Decode / TextEncode 需要 ComfyUI-WanVideoWrapper。
 """
 import torch
@@ -26,7 +26,7 @@ if not hasattr(torch.cuda, "get_device_capability"):
 if not hasattr(torch.cuda, "reset_peak_memory_stats"):
     torch.cuda.reset_peak_memory_stats = lambda d=None: None
 
-_PKG_NAME = "_xb_wanwrapper"
+_PKG_NAME = "_hx_wanwrapper"
 _wan_loaded = False
 
 
@@ -40,7 +40,7 @@ def _find_wan_root():
     raise RuntimeError(
         "ComfyUI-WanVideoWrapper 未安装。\n"
         "此节点依赖它作为模型架构库。\n"
-        "XB_WanAnimateToVideo/XB_WanCompileSettings 不需要。"
+        "HX_WanAnimateToVideo/HX_WanCompileSettings 不需要。"
     )
 
 
@@ -73,9 +73,9 @@ def _wan_import(rel_path: str):
 
 
 # ============================================================
-# XB_WanCompileSettings — Wan 编译设置
+# HX_WanCompileSettings — Wan 编译设置
 # ============================================================
-class XB_WanCompileSettings:
+class HX_WanCompileSettings:
     @classmethod
     def INPUT_TYPES(s):
         return {"required": {
@@ -96,9 +96,9 @@ class XB_WanCompileSettings:
 
 
 # ============================================================
-# XB_WanAnimateToVideo — Wan 动画转视频
+# HX_WanAnimateToVideo — Wan 动画转视频
 # ============================================================
-class XB_WanAnimateToVideo:
+class HX_WanAnimateToVideo:
     @classmethod
     def INPUT_TYPES(s):
         return {
@@ -214,5 +214,5 @@ class XB_WanAnimateToVideo:
 
 
 __all__ = [
-    "XB_WanCompileSettings", "XB_WanAnimateToVideo",
+    "HX_WanCompileSettings", "HX_WanAnimateToVideo",
 ]

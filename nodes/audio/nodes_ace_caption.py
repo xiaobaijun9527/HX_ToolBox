@@ -11,7 +11,7 @@
 
 输出只有一路 caption，直接接官方 Generate ABC / Generate Music 的 caption 输入。
 
-CATEGORY: XB/ACE
+CATEGORY: HX/ACE
 """
 
 try:
@@ -36,7 +36,7 @@ TAG_TIP = ("选项只保留官方文档 / 官方 200 条语料里出现过的英
            "⚠️ 出处可信 ≠ 模型一定照做。")
 
 
-class XB_AceCaption:
+class HX_AceCaption:
     """ACE 风格描述 — 维度下拉 → 英文 caption 段落"""
 
     @classmethod
@@ -100,7 +100,7 @@ class XB_AceCaption:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("caption",)
     FUNCTION = "build"
-    CATEGORY = "XB/ACE"
+    CATEGORY = "HX/ACE"
 
     def build(self, 配方, 曲风, 细分风格, 融合曲风, 人声编制, 主奏乐器, 辅助乐器,
               情绪氛围, 制作质感, BPM数值, 自定义补充):
@@ -114,5 +114,5 @@ class XB_AceCaption:
         return (caption,)
 
 
-NODE_CLASS_MAPPINGS = {"XB_AceCaption": XB_AceCaption}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceCaption": "HX-BOX - 🎵 ACE 风格描述"}
+NODE_CLASS_MAPPINGS = {"HX_AceCaption": HX_AceCaption}
+NODE_DISPLAY_NAME_MAPPINGS = {"HX_AceCaption": "HX-BOX - 🎵 ACE 风格描述"}

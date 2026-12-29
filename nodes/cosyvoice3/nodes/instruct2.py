@@ -1,5 +1,5 @@
 """
-XB CosyVoice3 Instruct2 Node
+HX CosyVoice3 Instruct2 Node
 Zero-shot voice cloning with instruct text to control speaking style and tone
 """
 
@@ -51,7 +51,7 @@ def _ensure_ffmpeg():
     for exe in candidates:
         try:
             subprocess.run([exe, "-version"], capture_output=True, timeout=5, check=True)
-            print(f"[XB CosyVoice3 Instruct2] ffmpeg ready: {exe}")
+            print(f"[HX CosyVoice3 Instruct2] ffmpeg ready: {exe}")
             return exe
         except Exception:
             continue
@@ -79,7 +79,7 @@ def _patch_whisper():
                 args = ffmpeg + args[5:]
             super().__init__(args, **kwargs)
     subprocess.Popen = _FfmpegPopen
-    print(f"[XB CosyVoice3 Instruct2] Whisper patched to use: {ffmpeg}")
+    print(f"[HX CosyVoice3 Instruct2] Whisper patched to use: {ffmpeg}")
 
 def get_whisper_model():
     """Get cached Whisper model for transcription"""
@@ -88,11 +88,11 @@ def get_whisper_model():
         try:
             _patch_whisper()
             import whisper
-            print("[XB CosyVoice3 Instruct2] Loading Whisper model for auto-transcription...")
+            print("[HX CosyVoice3 Instruct2] Loading Whisper model for auto-transcription...")
             _whisper_model = whisper.load_model("base")
-            print("[XB CosyVoice3 Instruct2] Whisper model loaded successfully")
+            print("[HX CosyVoice3 Instruct2] Whisper model loaded successfully")
         except Exception as e:
-            print(f"[XB CosyVoice3 Instruct2] Failed to load Whisper: {e}")
+            print(f"[HX CosyVoice3 Instruct2] Failed to load Whisper: {e}")
             return None
     return _whisper_model
 
@@ -114,10 +114,10 @@ def transcribe_audio(audio_path: str) -> str:
         result = model.transcribe(audio_path, language=None)  # Auto-detect language
         transcript = result["text"].strip()
         detected_lang = result.get("language", "unknown")
-        print(f"[XB CosyVoice3 Instruct2] Whisper detected language: {detected_lang}")
+        print(f"[HX CosyVoice3 Instruct2] Whisper detected language: {detected_lang}")
         return transcript
     except Exception as e:
-        print(f"[XB CosyVoice3 Instruct2] Whisper transcription failed: {e}")
+        print(f"[HX CosyVoice3 Instruct2] Whisper transcription failed: {e}")
         return ""
 
 def is_cosyvoice3_model(model_info: Dict[str, Any]) -> bool:
@@ -126,7 +126,7 @@ def is_cosyvoice3_model(model_info: Dict[str, Any]) -> bool:
     return "cosyvoice3" in version or "fun-cosyvoice3" in version
 
 
-class XB_CosyVoice3_Instruct2:
+class HX_CosyVoice3_Instruct2:
     """
     Instruct-based TTS with zero-shot voice cloning.
     Clone a reference voice and control speaking style/tone using instruct text.
@@ -136,7 +136,7 @@ class XB_CosyVoice3_Instruct2:
     RETURN_TYPES = ("AUDIO",)
     RETURN_NAMES = ("audio",)
     FUNCTION = "generate_with_instruct"
-    CATEGORY = "🔊XB CosyVoice3/Synthesis"
+    CATEGORY = "🔊HX CosyVoice3/Synthesis"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -209,10 +209,10 @@ class XB_CosyVoice3_Instruct2:
             Tuple containing audio dict
         """
         print(f"\n{'='*60}")
-        print(f"[XB CosyVoice3 Instruct2] Generating instructed speech...")
-        print(f"[XB CosyVoice3 Instruct2] Text: {text[:50]}{'...' if len(text) > 50 else ''}")
-        print(f"[XB CosyVoice3 Instruct2] Instruct: {instruct_text[:80]}{'...' if len(instruct_text) > 80 else ''}")
-        print(f"[XB CosyVoice3 Instruct2] Speed: {speed}x")
+        print(f"[HX CosyVoice3 Instruct2] Generating instructed speech...")
+        print(f"[HX CosyVoice3 Instruct2] Text: {text[:50]}{'...' if len(text) > 50 else ''}")
+        print(f"[HX CosyVoice3 Instruct2] Instruct: {instruct_text[:80]}{'...' if len(instruct_text) > 80 else ''}")
+        print(f"[HX CosyVoice3 Instruct2] Speed: {speed}x")
         print(f"{'='*60}\n")
 
         # Validate inputs
@@ -249,9 +249,9 @@ class XB_CosyVoice3_Instruct2:
             # Detect model version
             is_v3 = model.get("is_cosyvoice3", False) or is_cosyvoice3_model(model)
 
-            print(f"[XB CosyVoice3 Instruct2] Model sample rate: {sample_rate} Hz")
-            print(f"[XB CosyVoice3 Instruct2] Is CosyVoice3: {is_v3}")
-            print(f"[XB CosyVoice3 Instruct2] Reference audio duration: {ref_duration:.1f}s")
+            print(f"[HX CosyVoice3 Instruct2] Model sample rate: {sample_rate} Hz")
+            print(f"[HX CosyVoice3 Instruct2] Is CosyVoice3: {is_v3}")
+            print(f"[HX CosyVoice3 Instruct2] Reference audio duration: {ref_duration:.1f}s")
 
             # Check that inference_instruct2 is available (CosyVoice2 / CosyVoice3 only)
             if not hasattr(cosyvoice_model, 'inference_instruct2'):
@@ -265,7 +265,7 @@ class XB_CosyVoice3_Instruct2:
             pbar = comfy.utils.ProgressBar(4)
 
             # Step 1: Save reference audio to temp file
-            print(f"[XB CosyVoice3 Instruct2] Saving reference audio...")
+            print(f"[HX CosyVoice3 Instruct2] Saving reference audio...")
             pbar.update_absolute(0, 4)
             temp_file = save_raw_audio_to_tempfile(reference_audio)
 
@@ -289,19 +289,19 @@ class XB_CosyVoice3_Instruct2:
             if is_v3:
                 # CosyVoice3: prepend system prompt and append <|endofprompt|>
                 formatted_instruct = SYSTEM_PROMPT + "\n" + raw_instruct + ENDOFPROMPT
-                print(f"[XB CosyVoice3 Instruct2] Using CosyVoice3 instruct mode")
-                print(f"[XB CosyVoice3 Instruct2] Formatted instruct: {formatted_instruct[:100]}")
+                print(f"[HX CosyVoice3 Instruct2] Using CosyVoice3 instruct mode")
+                print(f"[HX CosyVoice3 Instruct2] Formatted instruct: {formatted_instruct[:100]}")
             else:
                 # CosyVoice2: only append <|endofprompt|>, no system prompt
                 formatted_instruct = f"{raw_instruct}{ENDOFPROMPT}"
-                print(f"[XB CosyVoice3 Instruct2] Using CosyVoice2 instruct mode")
-                print(f"[XB CosyVoice3 Instruct2] Formatted instruct: {formatted_instruct[:100]}")
+                print(f"[HX CosyVoice3 Instruct2] Using CosyVoice2 instruct mode")
+                print(f"[HX CosyVoice3 Instruct2] Formatted instruct: {formatted_instruct[:100]}")
 
             pbar.update_absolute(2, 4)
 
             # Step 3: Run inference_instruct2
             # inference_instruct2(tts_text, instruct_text, prompt_wav, zero_shot_spk_id, stream, speed, text_frontend)
-            print(f"[XB CosyVoice3 Instruct2] Running instruct inference...")
+            print(f"[HX CosyVoice3 Instruct2] Running instruct inference...")
 
             output = cosyvoice_model.inference_instruct2(
                 tts_text=text,
@@ -319,7 +319,7 @@ class XB_CosyVoice3_Instruct2:
             for chunk in output:
                 chunk_count += 1
                 all_speech.append(chunk['tts_speech'])
-                print(f"[XB CosyVoice3 Instruct2] Processed chunk {chunk_count}")
+                print(f"[HX CosyVoice3 Instruct2] Processed chunk {chunk_count}")
 
             if not all_speech:
                 raise RuntimeError("No audio was generated. Check model and inputs.")
@@ -327,7 +327,7 @@ class XB_CosyVoice3_Instruct2:
             # Concatenate all chunks
             if len(all_speech) > 1:
                 waveform = torch.cat(all_speech, dim=-1)
-                print(f"[XB CosyVoice3 Instruct2] Combined {len(all_speech)} chunks")
+                print(f"[HX CosyVoice3 Instruct2] Combined {len(all_speech)} chunks")
             else:
                 waveform = all_speech[0]
 
@@ -344,16 +344,16 @@ class XB_CosyVoice3_Instruct2:
             pbar.update_absolute(4, 4)
 
             print(f"\n{'='*60}")
-            print(f"[XB CosyVoice3 Instruct2] Speech generated successfully!")
-            print(f"[XB CosyVoice3 Instruct2] Duration: {duration:.2f} seconds")
-            print(f"[XB CosyVoice3 Instruct2] Sample rate: {sample_rate} Hz")
+            print(f"[HX CosyVoice3 Instruct2] Speech generated successfully!")
+            print(f"[HX CosyVoice3 Instruct2] Duration: {duration:.2f} seconds")
+            print(f"[HX CosyVoice3 Instruct2] Sample rate: {sample_rate} Hz")
             print(f"{'='*60}\n")
 
             return (audio,)
 
         except Exception as e:
             error_msg = f"指令合成失败: {str(e)}"
-            print(f"[XB CosyVoice3 Instruct2] [!] {error_msg}")
+            print(f"[HX CosyVoice3 Instruct2] [!] {error_msg}")
             empty_audio = {"waveform": torch.zeros(1, 1, 22050), "sample_rate": 22050}
             return (empty_audio,)
 

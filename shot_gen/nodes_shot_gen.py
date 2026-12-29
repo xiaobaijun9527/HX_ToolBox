@@ -211,7 +211,7 @@ def _asset_settings_file():
         base = folder_paths.get_user_directory()
     except Exception:
         base = os.path.dirname(os.path.abspath(__file__))
-    return os.path.join(base, "xb_shot_assets.json")
+    return os.path.join(base, "hx_shot_assets.json")
 
 
 def _read_asset_settings():
@@ -422,7 +422,7 @@ def _manager_settings_file():
         base = folder_paths.get_user_directory()
     except Exception:
         base = os.path.dirname(os.path.abspath(__file__))
-    return os.path.join(base, "xb_shot_gen.json")
+    return os.path.join(base, "hx_shot_gen.json")
 
 
 def _merge_manager_settings(data):
@@ -4285,10 +4285,10 @@ def _load_video(path):
 
 
 # ══════════════════════════════════════════════════════════════════════
-#  XB-🎞️ 分镜图生成（独立节点，复制自「HX - 🤖 MiniMax-H3短剧创作」）
+#  HX-🎞️ 分镜图生成（独立节点，复制自「HX - 🤖 MiniMax-H3短剧创作」）
 # ══════════════════════════════════════════════════════════════════════
 
-BATCH_IMAGES_TYPE = "XB_BATCH_IMAGES"
+BATCH_IMAGES_TYPE = "HX_BATCH_IMAGES"
 BATCH_IMAGE_KEYS = tuple(f"ref_image_{i}" for i in range(9))
 SHOT_GEN_MODES = ["全自动处理分镜", "手写分镜提示词"]
 SHOT_GEN_MODE_AUTO = "全自动处理分镜"
@@ -4497,7 +4497,7 @@ def _parse_storyboard_shots(text):
         line = raw.strip()
         if not line:
             continue
-        if re.match(r'^\[(?:XB-|HX|llama|错误|API)', line):
+        if re.match(r'^\[(?:HX-|HX|llama|错误|API)', line):
             continue
         if prefix_re.match(line):
             if buf:
@@ -4627,7 +4627,7 @@ def _parse_plan_slots(text, slot_meta, expect=0, source_texts=None):
     result = []
     for raw in t.splitlines():
         line = _norm_plan_line(raw)
-        if not line or re.match(r'^\[(?:XB-|HX|llama|错误|API)', line):
+        if not line or re.match(r'^\[(?:HX-|HX|llama|错误|API)', line):
             continue
         if not _PLAN_PREFIX_RE.match(line):
             continue
@@ -4908,8 +4908,8 @@ def _run_storyboard_final(manager, enhance, skill_text, skill_name, blocks, seed
     return prompts, None
 
 
-class XB_ShotGen(io.ComfyNode):
-    """XB-🎞️ 分镜图生成。
+class HX_ShotGen(io.ComfyNode):
+    """HX-🎞️ 分镜图生成。
 
     独立复制自「HX - 🤖 MiniMax-H3短剧创作」，去掉视频生成/采样解码/参考视频音频链路，
     只保留 LLM 分镜提示词生成与「按提示词智能调度参考图片」两大能力：
@@ -4923,8 +4923,8 @@ class XB_ShotGen(io.ComfyNode):
     def define_schema(cls):
         story_styles = _story_style_options()
         return io.Schema(
-            node_id="XB_ShotGen",
-            display_name="XB-🎞️ 分镜图生成",
+            node_id="HX_ShotGen",
+            display_name="HX-🎞️ 分镜图生成",
             category="HX-BOX",
             description=("分镜生成：全自动处理分镜（单提示词，LLM 判定段数与素材）/ 手写分镜提示词"
                          "（9 宫格卡片，逐卡按 skill 增强）。输出批量文本 + 批量图片（场景第一，"
@@ -4953,7 +4953,7 @@ class XB_ShotGen(io.ComfyNode):
                 io.Custom(BATCH_IMAGES_TYPE).Output("batch_images", display_name="批量图片",
                     is_output_list=True,
                     tooltip="每个分镜一份图片包（ref_image_0~8：场景排第一位，其后角色/道具），"
-                            "与「批量文本」按索引一一对应；下游用「XB-📦 批量图片（解包）」拆成 9 张图"),
+                            "与「批量文本」按索引一一对应；下游用「HX-📦 批量图片（解包）」拆成 9 张图"),
                 io.String.Output("batch_text", display_name="批量文本",
                     is_output_list=True,
                     tooltip="每个分镜的提示词列表（与「批量图片」一一对应）"),
@@ -4996,7 +4996,7 @@ class XB_ShotGen(io.ComfyNode):
         if not passthrough:
             _mode_skill_text, _mode_skill_name = _load_mode_skill_text(manager, lang="zh")
             if not _mode_skill_text:
-                print("[XB-分镜图生成] ⚠️ 未找到内置/自定义 skill → 退回旧的分段处理器链路")
+                print("[HX-分镜图生成] ⚠️ 未找到内置/自定义 skill → 退回旧的分段处理器链路")
         _use_static = (not passthrough) and bool(_mode_skill_text)
 
         def _finish_static(plan_entries, prompts):
@@ -5116,5 +5116,5 @@ class XB_ShotGen(io.ComfyNode):
             return io.NodeOutput([], [], block_execution="⚠️ 没有生成任何分镜提示词")
 
         _src_label = "主界面文本" if passthrough else f"skill={_mode_skill_name or '未知'}"
-        print(f"[XB-分镜图生成] 完成：{len(texts)} 段（{gen_mode}｜{_src_label}）")
+        print(f"[HX-分镜图生成] 完成：{len(texts)} 段（{gen_mode}｜{_src_label}）")
         return io.NodeOutput(buses, texts, ui={"shot_gen_count": [str(len(texts))]})

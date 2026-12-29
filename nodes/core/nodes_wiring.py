@@ -6,9 +6,9 @@ class AnyType(str):
 anyType = AnyType("*")
 
 # ============================================================
-# XB_UNetNameBroadcaster — UNet 名称广播器
+# HX_UNetNameBroadcaster — UNet 名称广播器
 # ============================================================
-class XB_UNetNameBroadcaster:
+class HX_UNetNameBroadcaster:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -26,9 +26,9 @@ class XB_UNetNameBroadcaster:
         return (unet_name,)
 
 # ============================================================
-# XB_CLIPNameBroadcaster — CLIP 名称广播器
+# HX_CLIPNameBroadcaster — CLIP 名称广播器
 # ============================================================
-class XB_CLIPNameBroadcaster:
+class HX_CLIPNameBroadcaster:
     @classmethod
     def INPUT_TYPES(cls):
         return {

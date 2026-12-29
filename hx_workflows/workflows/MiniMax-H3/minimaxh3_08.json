@@ -255,7 +255,7 @@
     },
     {
       "id": 2795,
-      "type": "XB_BatchVideoMerge",
+      "type": "HX_BatchVideoMerge",
       "pos": [
         -1480,
         4630
@@ -339,8 +339,8 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "440f315a1567d25b2836ccec91f62a5388f73419",
-        "Node name for S&R": "XB_BatchVideoMerge",
-        "xbPinnedSize": [
+        "Node name for S&R": "HX_BatchVideoMerge",
+        "hxPinnedSize": [
           1480,
           1430
         ]
@@ -511,7 +511,7 @@
     },
     {
       "id": 2802,
-      "type": "XB_LoadVideo",
+      "type": "HX_LoadVideo",
       "pos": [
         -2800,
         5150
@@ -647,8 +647,8 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "21eb17f086bbb64708a0716e2efeb03fa25bfba2",
-        "Node name for S&R": "XB_LoadVideo",
-        "xbPinnedSize": [
+        "Node name for S&R": "HX_LoadVideo",
+        "hxPinnedSize": [
           600,
           910
         ]
@@ -680,7 +680,7 @@
     },
     {
       "id": 2806,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         -2840,
         4160
@@ -701,7 +701,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 295,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -715,14 +715,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 2808,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         -850,
         4490
@@ -743,7 +743,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "75a7af8c69a8f7e1b98e265539bd0bb0a56fd95d",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 66,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -757,7 +757,7 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
@@ -1332,7 +1332,7 @@
           },
           {
             "id": 2679,
-            "type": "XB_SageAttentionAccelerator",
+            "type": "HX_SageAttentionAccelerator",
             "pos": [
               -690,
               2850
@@ -1374,7 +1374,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "076caf2a585f8b656f58cf8b0bcae47d31d4e0f0",
-              "Node name for S&R": "XB_SageAttentionAccelerator"
+              "Node name for S&R": "HX_SageAttentionAccelerator"
             },
             "widgets_values": [
               "关闭"
@@ -1387,7 +1387,7 @@
           },
           {
             "id": 2774,
-            "type": "XB_TripleLoraLoaderModelOnly",
+            "type": "HX_TripleLoraLoaderModelOnly",
             "pos": [
               -1000,
               2570
@@ -1474,7 +1474,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "35a6c6388058434d0b3a5cb64b39677726a729d5",
-              "Node name for S&R": "XB_TripleLoraLoaderModelOnly"
+              "Node name for S&R": "HX_TripleLoraLoaderModelOnly"
             },
             "widgets_values": [
               "MiniMax-H3\\minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",

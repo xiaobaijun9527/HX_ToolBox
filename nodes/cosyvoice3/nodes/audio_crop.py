@@ -1,5 +1,5 @@
 """
-XB CosyVoice3 Audio Crop Node
+HX CosyVoice3 Audio Crop Node
 Crop/trim audio to specific start and end times
 """
 
@@ -56,7 +56,7 @@ def parse_time_string(time_str: str) -> float:
         raise ValueError(f"Invalid time format: '{time_str}'. Use MM:SS (e.g., 0:05) or HH:MM:SS (e.g., 0:01:30)")
 
 
-class XB_CosyVoice3_AudioCrop:
+class HX_CosyVoice3_AudioCrop:
     """
     Crop (trim) audio to a specific start and end time.
     Useful for trimming reference audio to the recommended 3-10 second range.
@@ -65,7 +65,7 @@ class XB_CosyVoice3_AudioCrop:
     RETURN_TYPES = ("AUDIO",)
     RETURN_NAMES = ("audio",)
     FUNCTION = "crop_audio"
-    CATEGORY = "🔊XB CosyVoice3/Audio"
+    CATEGORY = "🔊HX CosyVoice3/Audio"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -121,7 +121,7 @@ class XB_CosyVoice3_AudioCrop:
         end_frame = max(start_frame + 1, min(end_frame, total_frames))
 
         if start_frame >= end_frame:
-            print(f"[XB CosyVoice3 AudioCrop] Warning: Invalid time range, returning original audio")
+            print(f"[HX CosyVoice3 AudioCrop] Warning: Invalid time range, returning original audio")
             return (audio,)
 
         # Crop waveform
@@ -133,6 +133,6 @@ class XB_CosyVoice3_AudioCrop:
         }
 
         duration = (end_frame - start_frame) / sample_rate
-        print(f"[XB CosyVoice3 AudioCrop] Cropped: {start_time} - {end_time} (duration: {duration:.2f}s)")
+        print(f"[HX CosyVoice3 AudioCrop] Cropped: {start_time} - {end_time} (duration: {duration:.2f}s)")
 
         return (cropped_audio,)

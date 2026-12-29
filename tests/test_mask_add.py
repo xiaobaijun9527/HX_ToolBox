@@ -1,4 +1,4 @@
-"""CPU regression tests for XB_MaskAdd / XB_MaskMerge; no ComfyUI installation needed.
+"""CPU regression tests for HX_MaskAdd / HX_MaskMerge; no ComfyUI installation needed.
 
 Run: python -m unittest discover -s tests -p 'test_mask_add.py' -v
 Requires torch only (the node module deliberately avoids ComfyUI imports).
@@ -13,7 +13,7 @@ import torch
 
 def load_module():
     path = Path(__file__).resolve().parents[1] / 'nodes' / 'image' / 'nodes_mask_add.py'
-    spec = importlib.util.spec_from_file_location('xb_mask_add', path)
+    spec = importlib.util.spec_from_file_location('hx_mask_add', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -164,7 +164,7 @@ class RenderTests(unittest.TestCase):
                       fill_color="#ff0000", paint="",
                       crop_to_mask=False, removal_tint=False, image=self.orig)
         kwargs.update(kw)
-        return MASK.XB_MaskAdd().render(**kwargs)["result"]
+        return MASK.HX_MaskAdd().render(**kwargs)["result"]
 
     def test_six_outputs_and_sizes(self):
         paint_json = json.dumps({"mode": "box", "boxes": [[0.375, 0.375, 0.25, 0.25]]})
@@ -249,7 +249,7 @@ class RenderTests(unittest.TestCase):
         self.assertGreater(float(mask[0, h // 2, w // 2]), 0.9)
 
     def test_missing_image_is_tolerated(self):
-        res = MASK.XB_MaskAdd().render(upscale_method="area", megapixels=1.0,
+        res = MASK.HX_MaskAdd().render(upscale_method="area", megapixels=1.0,
                                        resolution_steps=16,
                                        fill_color="#ff0000", paint="", image=None)
         img, mask, seam, w, h, empty = res["result"]
@@ -264,7 +264,7 @@ class MergeTests(unittest.TestCase):
         ramp = torch.linspace(0.2, 0.8, 256).view(1, 1, 256, 1).expand(1, 256, 256, 3).clone()
         self.orig = ramp
         self.paint = json.dumps({"mode": "box", "boxes": [[0.375, 0.375, 0.25, 0.25]]})
-        self.img, self.mask, self.seam, _, _, _ = MASK.XB_MaskAdd().render(
+        self.img, self.mask, self.seam, _, _, _ = MASK.HX_MaskAdd().render(
             upscale_method="bicubic", megapixels=0.0625, resolution_steps=16,
             fill_color="#ff0000", paint=self.paint,
             crop_to_mask=True, removal_tint=False, image=self.orig)["result"]
@@ -272,7 +272,7 @@ class MergeTests(unittest.TestCase):
     def merged(self, gen, **kw):
         kwargs = dict(color_match=0.0, feather=0)
         kwargs.update(kw)
-        return MASK.XB_MaskMerge().merge(gen, self.seam, **kwargs)
+        return MASK.HX_MaskMerge().merge(gen, self.seam, **kwargs)
 
     def test_output_is_the_original_resolution(self):
         gen = torch.full_like(self.img, 0.25)
@@ -316,7 +316,7 @@ class MergeTests(unittest.TestCase):
 
     def test_legacy_seam_without_original_is_tolerated(self):
         gen = torch.full_like(self.img, 0.2)
-        out, mask = MASK.XB_MaskMerge().merge(gen, {"v": 1}, color_match=0.5)
+        out, mask = MASK.HX_MaskMerge().merge(gen, {"v": 1}, color_match=0.5)
         self.assertEqual(tuple(out.shape), tuple(gen.shape))
         self.assertEqual(float(mask.max()), 0.0)
 

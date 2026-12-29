@@ -1,17 +1,17 @@
 """
-XB-ToolBox Llama 节点
+HX-ToolBox Llama 节点
 ====================
 基于 ComfyUI-llama-cpp_vlm 适配，提供 LLM/VLM 本地推理支持。
 
 节点列表：
-- XB_llamaModelLoader     : Llama 模型加载器
-- XB_llamaInstruct        : Llama 指令推理
-- XB_llamaParameters      : Llama 推理参数
-- XB_llamaUnloadModel     : Llama 卸载模型
-- XB_llamaCleanStates     : Llama 清理状态
-- XB_llamaBBoxes2BBox     : BBoxes 转 BBox
-- XB_llamaUnpackCodeBlock : 解包代码块
-- XB_llamaPromptEnhancer  : 提示词增强预设
+- HX_llamaModelLoader     : Llama 模型加载器
+- HX_llamaInstruct        : Llama 指令推理
+- HX_llamaParameters      : Llama 推理参数
+- HX_llamaUnloadModel     : Llama 卸载模型
+- HX_llamaCleanStates     : Llama 清理状态
+- HX_llamaBBoxes2BBox     : BBoxes 转 BBox
+- HX_llamaUnpackCodeBlock : 解包代码块
+- HX_llamaPromptEnhancer  : 提示词增强预设
 
 A卡适配项 (相比原版):
 - 自动检测 AMD/NVIDIA GPU 并调整显存计算
@@ -52,7 +52,7 @@ try:
     _HAS_LLAMA_CPP = True
 except Exception as _e:
     # 未安装 llama-cpp-python：本地 LLM 推理不可用，其余节点照常加载
-    print(f"[XB-llama] llama-cpp-python 未安装（本地模型不可用，其余节点正常）：{_e}")
+    print(f"[HX-llama] llama-cpp-python 未安装（本地模型不可用，其余节点正常）：{_e}")
     Llama = None
     Llava15ChatHandler = Llava16ChatHandler = MoondreamChatHandler = None
     NanoLlavaChatHandler = Llama3VisionAlphaChatHandler = MiniCPMv26ChatHandler = None
@@ -157,7 +157,7 @@ def print_gpu_info():
     arch = get_amd_arch() if is_rocm() else ""
     factor = get_vram_factor()
     arch_str = f", arch={arch}" if arch else ""
-    print(f"[XB-llama] GPU 检测: {gpu_type}, {gpu_name}, VRAM={vram:.1f}GB{arch_str}, factor={factor}")
+    print(f"[HX-llama] GPU 检测: {gpu_type}, {gpu_name}, VRAM={vram:.1f}GB{arch_str}, factor={factor}")
 
 
 # =============================================================================
@@ -397,7 +397,7 @@ class LLAMA_CPP_STORAGE:
                 mmproj_size = os.path.getsize(mmproj_path) * vram_factor / (1024 ** 3)
                 n_gpu_layers = max(1, int((vram_limit - mmproj_size) / gguf_layer_size))
 
-            print(f"[XB-llama] 加载视觉模块: {mmproj}")
+            print(f"[HX-llama] 加载视觉模块: {mmproj}")
 
             think_mode = "Thinking" in chat_handler
             kwargs = {"clip_model_path": mmproj_path, "verbose": False}
@@ -429,8 +429,8 @@ class LLAMA_CPP_STORAGE:
             else:
                 cls.chat_handler = None
 
-        print(f"[XB-llama] 加载模型: {model}")
-        print(f"[XB-llama] n_gpu_layers = {n_gpu_layers} (0=仅CPU, -1=全部GPU)")
+        print(f"[HX-llama] 加载模型: {model}")
+        print(f"[HX-llama] n_gpu_layers = {n_gpu_layers} (0=仅CPU, -1=全部GPU)")
         cls.llm = Llama(
             model_path,
             chat_handler=cls.chat_handler,
@@ -452,7 +452,7 @@ if not hasattr(mm, "unload_all_models_backup"):
         return result
 
     mm.unload_all_models = patched_unload_all_models
-    print("[XB-llama] 模型卸载钩子已注册!")
+    print("[HX-llama] 模型卸载钩子已注册!")
 
 # LLM 模型文件夹注册
 llm_extensions = ['.ckpt', '.pt', '.bin', '.pth', '.safetensors', '.gguf']
@@ -580,7 +580,7 @@ def draw_bbox(image, json_data, mode):
 # 节点定义
 # =============================================================================
 
-class XB_llamaModelLoader:
+class HX_llamaModelLoader:
     """Llama 模型加载器 - 支持 N卡/A卡"""
 
     @classmethod
@@ -610,7 +610,7 @@ class XB_llamaModelLoader:
     RETURN_TYPES = ("LLAMACPPMODEL",)
     RETURN_NAMES = ("llama_model",)
     FUNCTION = "loadmodel"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def loadmodel(self, model, mmproj, chat_handler, n_ctx, vram_limit, image_min_tokens, image_max_tokens):
         custom_config = {
@@ -623,7 +623,7 @@ class XB_llamaModelLoader:
             "image_max_tokens": image_max_tokens
         }
         if not LLAMA_CPP_STORAGE.llm or LLAMA_CPP_STORAGE.current_config != custom_config:
-            print("[XB-llama] 开始加载模型...")
+            print("[HX-llama] 开始加载模型...")
             LLAMA_CPP_STORAGE.load_model(custom_config)
         return (custom_config,)
 
@@ -802,7 +802,7 @@ def api_chat_completion(cfg, messages):
     max_tokens = 8192 if max_tokens is None else max_tokens
     if not model:
         raise ValueError(
-            "[XB-llama] API 配置缺少模型名\n"
+            "[HX-llama] API 配置缺少模型名\n"
             "请在「HX - 🌐 LLM-API 设置」弹窗中填写模型并保存"
         )
     if "Anthropic" in provider:
@@ -812,7 +812,7 @@ def api_chat_completion(cfg, messages):
     return _api_call_openai(base_url, api_key, model, messages, temperature, max_tokens, cfg.get("thinking"))
 
 
-class XB_llamaInstruct:
+class HX_llamaInstruct:
     """Llama 指令推理节点 (本地模型 / 在线 API 双后端)"""
 
     @classmethod
@@ -822,7 +822,7 @@ class XB_llamaInstruct:
                 # 用 "*" (any) 而不是 "LLAMACPPMODEL,STRING" + forceInput:
                 # forceInput 会让前端往 widgets_values 里多塞一个占位值, 导致节点参数整体错位一格
                 "llama_model": (any_type, {
-                    "tooltip": "接「XB-llama - 📦 模型加载器」→ 本地模型\n"
+                    "tooltip": "接「HX-llama - 📦 模型加载器」→ 本地模型\n"
                                "接「HX - 🌐 LLM-API 设置」→ 在线 API\n"
                                "两种后端随时切换，插哪边用哪边"
                 }),
@@ -865,7 +865,7 @@ class XB_llamaInstruct:
     RETURN_NAMES = ("output", "output_list", "state_uid")
     OUTPUT_IS_LIST = (False, True, False)
     FUNCTION = "process"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def sanitize_messages(self, messages):
         clean_messages = messages.copy()
@@ -874,7 +874,7 @@ class XB_llamaInstruct:
             if isinstance(content, list):
                 for item in content:
                     if isinstance(item, dict) and item.get("type") == "image_url":
-                        item["image_url"]["url"] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAADElEQVQImWP4//8/AAX+Av5Y8msOAAAAAElFTkSuQmCC"
+                        item["image_url"]["url"] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACHXIWXMAAAsTAAALEwEAmpwYAAAADElEQVQImWP4//8/AAX+Av5Y8msOAAAAAElFTkSuQmCC"
         return clean_messages
 
     @staticmethod
@@ -890,7 +890,7 @@ class XB_llamaInstruct:
         except Exception:
             tokens = 0
         tps = tokens / elapsed if elapsed > 0 else 0
-        print(f"[XB-llama] {label} → {tokens} tokens / {elapsed:.2f}s = {tps:.1f} T/s")
+        print(f"[HX-llama] {label} → {tokens} tokens / {elapsed:.2f}s = {tps:.1f} T/s")
         return output
 
     @staticmethod
@@ -901,7 +901,7 @@ class XB_llamaInstruct:
         text = api_chat_completion(api_cfg, messages)
         elapsed = time.perf_counter() - t0
         model = api_cfg.get("model", "")
-        print(f"[XB-llama] {label} (在线API: {model}) → {elapsed:.2f}s")
+        print(f"[HX-llama] {label} (在线API: {model}) → {elapsed:.2f}s")
         return {"choices": [{"message": {"content": text}}]}
 
     def process(self, llama_model, preset_prompt, custom_prompt, system_prompt, inference_mode, max_frames, max_size, seed, force_offload, save_states, unique_id, parameters=None, images=None, queue_handler=None):
@@ -910,12 +910,12 @@ class XB_llamaInstruct:
         is_api = api_cfg is not None
 
         if is_api:
-            print(f"[XB-llama] 在线 API 后端: {api_cfg.get('provider', '')} / {api_cfg.get('model', '')}")
+            print(f"[HX-llama] 在线 API 后端: {api_cfg.get('provider', '')} / {api_cfg.get('model', '')}")
         else:
             if not isinstance(llama_model, (dict, list)):
                 raise ValueError(
-                    "[XB-llama] 「llama模型」输入无法识别!\n"
-                    "  接「XB-llama - 📦 模型加载器」= 本地模型\n"
+                    "[HX-llama] 「llama模型」输入无法识别!\n"
+                    "  接「HX-llama - 📦 模型加载器」= 本地模型\n"
                     "  接「HX - 🌐 LLM-API 设置」= 在线 API"
                 )
             if not LLAMA_CPP_STORAGE.llm:
@@ -944,7 +944,7 @@ class XB_llamaInstruct:
         else:
             if save_states:
                 try:
-                    print(f"[XB-llama] 加载状态和历史 id={uid}...")
+                    print(f"[HX-llama] 加载状态和历史 id={uid}...")
                     messages = LLAMA_CPP_STORAGE.messages.get(f"{uid}", [])
                 except Exception:
                     messages = []
@@ -973,7 +973,7 @@ class XB_llamaInstruct:
                     image_content = {"type": "image_url", "image_url": {"url": ""}}
                     user_content.append(image_content)
                     messages.append({"role": "user", "content": user_content})
-                    print(f"[XB-llama] 开始处理 {len(frames)} 张图像 (在线API)")
+                    print(f"[HX-llama] 开始处理 {len(frames)} 张图像 (在线API)")
 
                     for i, image in enumerate(cqdm(frames)):
                         if mm.processing_interrupted():
@@ -1028,7 +1028,7 @@ class XB_llamaInstruct:
                     image_content = {"type": "image_url", "image_url": {"url": ""}}
                     user_content.append(image_content)
                     messages.append({"role": "user", "content": user_content})
-                    print(f"[XB-llama] 开始处理 {len(frames)} 张图像")
+                    print(f"[HX-llama] 开始处理 {len(frames)} 张图像")
 
                     import time
                     _total_tokens = 0
@@ -1053,7 +1053,7 @@ class XB_llamaInstruct:
                             pass
                     _elapsed = time.perf_counter() - _t0
                     _tps = _total_tokens / _elapsed if _elapsed > 0 else 0
-                    print(f"[XB-llama] one by one 完成 → {_total_tokens} tokens / {_elapsed:.2f}s = {_tps:.1f} T/s")
+                    print(f"[HX-llama] one by one 完成 → {_total_tokens} tokens / {_elapsed:.2f}s = {_tps:.1f} T/s")
 
                     out1 = "\n\n".join(tmp_list)
                 else:
@@ -1079,7 +1079,7 @@ class XB_llamaInstruct:
             out2 = [line for line in out1.split('\n') if line.strip()]
 
         if save_states:
-            print(f"[XB-llama] 保存状态 id={uid}...")
+            print(f"[HX-llama] 保存状态 id={uid}...")
             messages.append({"role": "assistant", "content": out1})
             clear_message = self.sanitize_messages(messages)
             LLAMA_CPP_STORAGE.messages[f"{uid}"] = clear_message
@@ -1102,7 +1102,7 @@ class XB_llamaInstruct:
         return (out1, out2, uid)
 
 
-class XB_llamaParameters:
+class HX_llamaParameters:
     """Llama 推理参数"""
 
     @classmethod
@@ -1134,16 +1134,16 @@ class XB_llamaParameters:
     RETURN_TYPES = ("LLAMACPPARAMS",)
     RETURN_NAMES = ("parameters",)
     FUNCTION = "process"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def process(self, **kwargs):
         return (kwargs,)
 
 
-class XB_llamaModelLoaderPro:
+class HX_llamaModelLoaderPro:
     """Llama 模型加载器 Pro — 模型选择 + 全部推理参数合并，支持折叠高级选项
 
-    =「XB-llama - 📦 模型加载器」+「XB-llama - ⚙️ 推理参数」二合一（复刻自 HX - 🚀 模型加载Pro）。
+    =「HX-llama - 📦 模型加载器」+「HX-llama - ⚙️ 推理参数」二合一（复刻自 HX - 🚀 模型加载Pro）。
     惰性加载：本节点只产出配置，真正加载由下游推理节点在需要时执行，
     这样切换到「在线 API」时彻底不加载本地模型（不占显存、不打本地加载日志）。
     """
@@ -1202,12 +1202,12 @@ class XB_llamaModelLoaderPro:
                     "tooltip": ("本地推理后端。\n"
                                 "llama-cpp-python：进程内后端（HX_ToolBox 当前实现，默认）\n"
                                 "llama-server：子进程后端，需额外的服务端运行环境；"
-                                "当前 XB 后端尚未接入，选它不会改变实际推理方式（仅记录到配置里）")
+                                "当前 HX 后端尚未接入，选它不会改变实际推理方式（仅记录到配置里）")
                 }),
                 "gpu_device": (["auto", "0", "1", "2", "3"], {
                     "default": "auto",
                     "tooltip": ("GPU 设备索引（仅 llama-server 子进程后端使用）。\n"
-                                "auto = 自动跟随 ComfyUI 当前显卡；当前 XB 进程内后端始终自动跟随 ComfyUI")
+                                "auto = 自动跟随 ComfyUI 当前显卡；当前 HX 进程内后端始终自动跟随 ComfyUI")
                 }),
             }
         }
@@ -1215,7 +1215,7 @@ class XB_llamaModelLoaderPro:
     RETURN_TYPES = ("LLAMACPPMODEL", "LLAMACPPARAMS")
     RETURN_NAMES = ("llama_model", "parameters")
     FUNCTION = "loadmodel"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def loadmodel(self, model, mmproj, chat_handler, advanced_settings,
                   n_ctx, vram_limit, image_min_tokens, image_max_tokens,
@@ -1255,7 +1255,7 @@ class XB_llamaModelLoaderPro:
         return (custom_config, parameters)
 
 
-class XB_llamaCleanStates:
+class HX_llamaCleanStates:
     """清理对话状态"""
 
     @classmethod
@@ -1273,15 +1273,15 @@ class XB_llamaCleanStates:
     RETURN_TYPES = (any_type,)
     RETURN_NAMES = ("any",)
     FUNCTION = "process"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def process(self, any, state_uid):
-        print(f"[XB-llama] 清理状态 state_uid={state_uid}...")
+        print(f"[HX-llama] 清理状态 state_uid={state_uid}...")
         LLAMA_CPP_STORAGE.clean_state(state_uid)
         return (any,)
 
 
-class XB_llamaUnloadModel:
+class HX_llamaUnloadModel:
     """卸载 Llama 模型"""
 
     @classmethod
@@ -1291,10 +1291,10 @@ class XB_llamaUnloadModel:
     RETURN_TYPES = (any_type,)
     RETURN_NAMES = ("any",)
     FUNCTION = "process"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def process(self, any):
-        print("[XB-llama] 卸载 Llama 模型...")
+        print("[HX-llama] 卸载 Llama 模型...")
         LLAMA_CPP_STORAGE.clean()
         return (any,)
 
@@ -1311,7 +1311,7 @@ class SEG:
         self.control_net_wrapper = control_net_wrapper
 
 
-class XB_llamaBBoxes2BBox:
+class HX_llamaBBoxes2BBox:
     """从 BBoxes 中提取单个 BBox"""
 
     @classmethod
@@ -1330,7 +1330,7 @@ class XB_llamaBBoxes2BBox:
     RETURN_TYPES = ("BBOX",)
     RETURN_NAMES = ("bbox",)
     FUNCTION = "process"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def process(self, bboxes, image_index, bbox_index):
         if bbox_index != 999:
@@ -1353,7 +1353,7 @@ def get_nested_value(data, dotted_key, default=None):
     return data
 
 
-class XB_llamaUnpackCodeBlock:
+class HX_llamaUnpackCodeBlock:
     """解包代码块"""
 
     @classmethod
@@ -1370,7 +1370,7 @@ class XB_llamaUnpackCodeBlock:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("output",)
     FUNCTION = "process"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def process(self, input, label=None):
         if isinstance(input, str):
@@ -1385,7 +1385,7 @@ class XB_llamaUnpackCodeBlock:
         return (output,)
 
 
-class XB_llamaPromptEnhancer:
+class HX_llamaPromptEnhancer:
     """提示词增强预设"""
 
     @classmethod
@@ -1419,7 +1419,7 @@ class XB_llamaPromptEnhancer:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("system_prompt",)
     FUNCTION = "main"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def main(self, preset):
         match preset:
@@ -1503,7 +1503,7 @@ class XB_llamaPromptEnhancer:
                 raise ValueError(f'未知预设: "{preset}"')
 
 
-class XB_llamaMiniMaxPreset:
+class HX_llamaMiniMaxPreset:
     """MiniMax H3 提示词预设 — T2VA/I2VA/FL2VA/L2VA + 动态参数注入"""
 
     _STYLES = [
@@ -1688,7 +1688,7 @@ class XB_llamaMiniMaxPreset:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("system_prompt",)
     FUNCTION = "build"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def build(self, 预设模式, 视频时长, 视觉风格, 音乐风格, 画面比例, 切镜次数):
         preset = 预设模式
@@ -1781,7 +1781,7 @@ class XB_llamaMiniMaxPreset:
         return (result,)
 
 
-class XB_llamaMiniMaxRef2vaPreset:
+class HX_llamaMiniMaxRef2vaPreset:
     """MiniMax H3 Ref2VA 全引用模式专用 — 多模态参考 + 风格策略"""
 
     _STYLES = [
@@ -1796,11 +1796,11 @@ class XB_llamaMiniMaxRef2vaPreset:
         "多种风格转换 / Style Transformation": "STYLE TRANSFORMATION — the ENTIRE frame undergoes a smooth, visible transition from one visual style to another over the course of the video. Examples: live-action gradually becomes 2D-animated; claymation transforms into origami; watercolor washes over a realistic scene. ALL shapes, proportions, and spatial relationships must be preserved during the transformation — only the rendering style changes. The transformation must be smooth and continuous, not an abrupt switch.",
     }
 
-    _CUTS = XB_llamaMiniMaxPreset._CUTS
-    _MUSIC = XB_llamaMiniMaxPreset._MUSIC
-    _MUSIC_HINTS = XB_llamaMiniMaxPreset._MUSIC_HINTS
-    _ASPECTS = XB_llamaMiniMaxPreset._ASPECTS
-    _ASPECT_HINTS = XB_llamaMiniMaxPreset._ASPECT_HINTS
+    _CUTS = HX_llamaMiniMaxPreset._CUTS
+    _MUSIC = HX_llamaMiniMaxPreset._MUSIC
+    _MUSIC_HINTS = HX_llamaMiniMaxPreset._MUSIC_HINTS
+    _ASPECTS = HX_llamaMiniMaxPreset._ASPECTS
+    _ASPECT_HINTS = HX_llamaMiniMaxPreset._ASPECT_HINTS
 
     @classmethod
     def INPUT_TYPES(s):
@@ -1828,7 +1828,7 @@ class XB_llamaMiniMaxRef2vaPreset:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("system_prompt",)
     FUNCTION = "build"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def build(self, 预设模式, 参考图片介绍, 参考视频介绍, 参考音频介绍, 视频时长, 视觉风格, 音乐风格, 画面比例, 切镜次数):
         preset = 预设模式
@@ -1921,7 +1921,7 @@ class XB_llamaMiniMaxRef2vaPreset:
         return (result,)
 
 
-class XB_llamaStoryboardEnhancer:
+class HX_llamaStoryboardEnhancer:
     """分镜增强预设 — 模块化动态拼装 System Prompt"""
 
     _MODEL_KEYS = list(MODEL_RULES.keys())
@@ -1970,7 +1970,7 @@ class XB_llamaStoryboardEnhancer:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("system_prompt",)
     FUNCTION = "main"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def main(self, model_target, story_style, camera_logic, character_anchor, frame_count, language, user_story):
         if not user_story.strip():
@@ -1988,7 +1988,7 @@ class XB_llamaStoryboardEnhancer:
         return (final_prompt,)
 
 
-class XB_llamaStoryboardInstruct:
+class HX_llamaStoryboardInstruct:
     """分镜推理 — 融合分镜增强与指令推理的一体化节点"""
 
     # 仅分镜推理节点使用的简化模型列表
@@ -2071,7 +2071,7 @@ class XB_llamaStoryboardInstruct:
     RETURN_NAMES = ("output", "output_list")
     OUTPUT_IS_LIST = (False, True)
     FUNCTION = "process"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     # ── 故事模式 System Prompt (增强版) ──
     STORY_MODE_SKELETON = '''# Role: 短篇故事作家 & 视觉叙事大师
@@ -2114,7 +2114,7 @@ You are a master storyteller who crafts immersive short stories. Your task is to
         except Exception:
             tokens = 0
         tps = tokens / elapsed if elapsed > 0 else 0
-        print(f"[XB-llama] {label} → {tokens} tokens / {elapsed:.2f}s = {tps:.1f} T/s")
+        print(f"[HX-llama] {label} → {tokens} tokens / {elapsed:.2f}s = {tps:.1f} T/s")
         return output
 
     def _build_system_prompt(self, preset_mode, model_target, story_style, camera_logic,
@@ -2231,7 +2231,7 @@ You are a master storyteller who crafts immersive short stories. Your task is to
                 image_content = {"type": "image_url", "image_url": {"url": ""}}
                 user_content.append(image_content)
                 messages.append({"role": "user", "content": user_content})
-                print(f"[XB-llama] 开始处理 {len(frames)} 张图像 (one by one)")
+                print(f"[HX-llama] 开始处理 {len(frames)} 张图像 (one by one)")
 
                 import time
                 _total_tokens = 0
@@ -2258,7 +2258,7 @@ You are a master storyteller who crafts immersive short stories. Your task is to
                         pass
                 _elapsed = time.perf_counter() - _t0
                 _tps = _total_tokens / _elapsed if _elapsed > 0 else 0
-                print(f"[XB-llama] one by one 完成 → {_total_tokens} tokens / {_elapsed:.2f}s = {_tps:.1f} T/s")
+                print(f"[HX-llama] one by one 完成 → {_total_tokens} tokens / {_elapsed:.2f}s = {_tps:.1f} T/s")
                 out1 = "\n\n".join(tmp_list)
             else:
                 for image in frames:
@@ -2338,7 +2338,7 @@ def _merge_frame_lines(text: str) -> str:
     return '\n'.join(merged)
 
 
-class XB_llamaStoryboardProcessor:
+class HX_llamaStoryboardProcessor:
     """分镜词处理器 — Show Text 显示 + 抽卡模式切换 + 分镜范围选择"""
 
     _cached_text = ""
@@ -2381,19 +2381,19 @@ class XB_llamaStoryboardProcessor:
     RETURN_NAMES = ("output_list",)
     OUTPUT_IS_LIST = (True,)
     FUNCTION = "process"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     def process(self, draw_mode, draw_range, text_input=None):
         # ── 缓存 & 显示文本 ──
         if text_input:
             frames = self._parse_frames(text_input)
             if frames:
-                XB_llamaStoryboardProcessor._cached_frames = frames
-                XB_llamaStoryboardProcessor._cached_text = text_input
+                HX_llamaStoryboardProcessor._cached_frames = frames
+                HX_llamaStoryboardProcessor._cached_text = text_input
             display_text = text_input
         else:
             # 上游被 mute 时无新输入, 使用缓存文本保持预览
-            display_text = XB_llamaStoryboardProcessor._cached_text or ""
+            display_text = HX_llamaStoryboardProcessor._cached_text or ""
 
         if not draw_mode:
             # 关闭模式: text_input → 逐行列表输出
@@ -2403,14 +2403,14 @@ class XB_llamaStoryboardProcessor:
             return {"ui": {"text": [display_text]}, "result": (lines,)}
 
         # 开启模式: 绕过上游, 从缓存中按 draw_range 取词
-        if not XB_llamaStoryboardProcessor._cached_frames:
+        if not HX_llamaStoryboardProcessor._cached_frames:
             return {"ui": {"text": [display_text]}, "result": (["[抽卡] 暂无缓存, 请先关闭抽卡模式运行一次"],)}
 
         if draw_range == "全部":
-            result = [prompt for _, prompt in XB_llamaStoryboardProcessor._cached_frames]
+            result = [prompt for _, prompt in HX_llamaStoryboardProcessor._cached_frames]
         else:
             result = []
-            for name, prompt in XB_llamaStoryboardProcessor._cached_frames:
+            for name, prompt in HX_llamaStoryboardProcessor._cached_frames:
                 if name == draw_range:
                     result.append(prompt)
                     break
@@ -2419,7 +2419,7 @@ class XB_llamaStoryboardProcessor:
         return {"ui": {"text": [display_text]}, "result": (result,)}
 
 
-class XB_llamaStoryboardProcessorPro:
+class HX_llamaStoryboardProcessorPro:
     """分镜词处理器Pro — 完全复刻原版 + 背景/角色嗅探输出"""
 
     _cached_text = ""
@@ -2462,7 +2462,7 @@ class XB_llamaStoryboardProcessorPro:
     RETURN_NAMES = ("output_list", "背景", "角色_1", "角色_2", "角色_3")
     OUTPUT_IS_LIST = (True, False, False, False, False)
     FUNCTION = "process"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     @staticmethod
     def _sniff_all(prompt, pattern):
@@ -2480,24 +2480,24 @@ class XB_llamaStoryboardProcessorPro:
         if text_input:
             frames = self._parse_frames(text_input)
             if frames:
-                XB_llamaStoryboardProcessorPro._cached_frames = frames
-                XB_llamaStoryboardProcessorPro._cached_text = text_input
+                HX_llamaStoryboardProcessorPro._cached_frames = frames
+                HX_llamaStoryboardProcessorPro._cached_text = text_input
             display_text = text_input
         else:
-            display_text = XB_llamaStoryboardProcessorPro._cached_text or ""
+            display_text = HX_llamaStoryboardProcessorPro._cached_text or ""
 
         if not draw_mode:
             lines = [line for line in display_text.split('\n') if line.strip()]
             if not lines:
                 lines = ["[等待输入...]"]
             result = lines
-        elif not XB_llamaStoryboardProcessorPro._cached_frames:
+        elif not HX_llamaStoryboardProcessorPro._cached_frames:
             result = ["[抽卡] 暂无缓存, 请先关闭抽卡模式运行一次"]
         elif draw_range == "全部":
-            result = [prompt for _, prompt in XB_llamaStoryboardProcessorPro._cached_frames]
+            result = [prompt for _, prompt in HX_llamaStoryboardProcessorPro._cached_frames]
         else:
             result = []
-            for name, prompt in XB_llamaStoryboardProcessorPro._cached_frames:
+            for name, prompt in HX_llamaStoryboardProcessorPro._cached_frames:
                 if name == draw_range:
                     result.append(prompt)
                     break
@@ -2508,8 +2508,8 @@ class XB_llamaStoryboardProcessorPro:
         target_prompt = result[0] if result else ""
         import re as _re2
         target_prompt = _re2.sub(r'(背景|角色)\s+([A-E])', r'\1\2', target_prompt)
-        bg_matches = self._sniff_all(target_prompt, XB_llamaStoryboardProcessorPro._RE_BG)
-        ch_raw     = self._sniff_all(target_prompt, XB_llamaStoryboardProcessorPro._RE_CH)
+        bg_matches = self._sniff_all(target_prompt, HX_llamaStoryboardProcessorPro._RE_BG)
+        ch_raw     = self._sniff_all(target_prompt, HX_llamaStoryboardProcessorPro._RE_CH)
 
         # 去重: 只保留首次出现的角色 (如 角色A/角色C/角色A → 角色A/角色C)
         seen = set()
@@ -2554,7 +2554,7 @@ class _FlexibleInputType(dict):
         return True
 
 
-class XB_RoleSceneDispatcher:
+class HX_RoleSceneDispatcher:
     """角色场景调度器 — 逐帧配对提示词+背景+角色, ComfyUI Zip 对齐"""
 
     _cached_text = ""
@@ -2611,7 +2611,7 @@ class XB_RoleSceneDispatcher:
     RETURN_NAMES = ("提示词", "背景图", "角色01", "角色02", "角色03", "角色04")
     OUTPUT_IS_LIST = (True, True, True, True, True, True)
     FUNCTION = "execute"
-    CATEGORY = "XB-llama"
+    CATEGORY = "HX-llama"
 
     @staticmethod
     def _normalize(text):
@@ -2628,18 +2628,18 @@ class XB_RoleSceneDispatcher:
         if text_input:
             frames = self._parse_frames(text_input)
             if frames:
-                XB_RoleSceneDispatcher._cached_frames = frames
-                XB_RoleSceneDispatcher._cached_text = text_input
+                HX_RoleSceneDispatcher._cached_frames = frames
+                HX_RoleSceneDispatcher._cached_text = text_input
 
         if not draw_mode:
             prompts = [line for line in text_input.split('\n') if line.strip()]
-        elif not XB_RoleSceneDispatcher._cached_frames:
+        elif not HX_RoleSceneDispatcher._cached_frames:
             prompts = ["[抽卡] 暂无缓存, 请先关闭抽卡模式运行一次"]
         elif draw_range == "全部":
-            prompts = [p for _, p in XB_RoleSceneDispatcher._cached_frames]
+            prompts = [p for _, p in HX_RoleSceneDispatcher._cached_frames]
         else:
             prompts = []
-            for name, p in XB_RoleSceneDispatcher._cached_frames:
+            for name, p in HX_RoleSceneDispatcher._cached_frames:
                 if name == draw_range:
                     prompts.append(p)
                     break
@@ -2681,7 +2681,7 @@ class XB_RoleSceneDispatcher:
             c3_out.append(ch_tensors[2] if len(ch_tensors) > 2 else empty_image)
             c4_out.append(ch_tensors[3] if len(ch_tensors) > 3 else empty_image)
 
-        display_text = text_input or XB_RoleSceneDispatcher._cached_text or ""
+        display_text = text_input or HX_RoleSceneDispatcher._cached_text or ""
         return {"ui": {"text": [display_text]}, "result": (prompts, bg_out, c1_out, c2_out, c3_out, c4_out)}
 
 
@@ -2690,37 +2690,37 @@ class XB_RoleSceneDispatcher:
 # =============================================================================
 
 NODE_CLASS_MAPPINGS = {
-    "XB_llamaModelLoader": XB_llamaModelLoader,
-    "XB_llamaInstruct": XB_llamaInstruct,
-    "XB_llamaParameters": XB_llamaParameters,
-    "XB_llamaUnloadModel": XB_llamaUnloadModel,
-    "XB_llamaCleanStates": XB_llamaCleanStates,
-    "XB_llamaBBoxes2BBox": XB_llamaBBoxes2BBox,
-    "XB_llamaUnpackCodeBlock": XB_llamaUnpackCodeBlock,
-    "XB_llamaPromptEnhancer": XB_llamaPromptEnhancer,
-    "XB_llamaMiniMaxPreset": XB_llamaMiniMaxPreset,
-    "XB_llamaMiniMaxRef2va": XB_llamaMiniMaxRef2vaPreset,
-    "XB_llamaStoryboardEnhancer": XB_llamaStoryboardEnhancer,
-    "XB_llamaStoryboardInstruct": XB_llamaStoryboardInstruct,
-    "XB_llamaStoryboardProcessor": XB_llamaStoryboardProcessor,
-    "XB_llamaStoryboardProcessorPro": XB_llamaStoryboardProcessorPro,
-    "XB_RoleSceneDispatcher": XB_RoleSceneDispatcher,
+    "HX_llamaModelLoader": HX_llamaModelLoader,
+    "HX_llamaInstruct": HX_llamaInstruct,
+    "HX_llamaParameters": HX_llamaParameters,
+    "HX_llamaUnloadModel": HX_llamaUnloadModel,
+    "HX_llamaCleanStates": HX_llamaCleanStates,
+    "HX_llamaBBoxes2BBox": HX_llamaBBoxes2BBox,
+    "HX_llamaUnpackCodeBlock": HX_llamaUnpackCodeBlock,
+    "HX_llamaPromptEnhancer": HX_llamaPromptEnhancer,
+    "HX_llamaMiniMaxPreset": HX_llamaMiniMaxPreset,
+    "HX_llamaMiniMaxRef2va": HX_llamaMiniMaxRef2vaPreset,
+    "HX_llamaStoryboardEnhancer": HX_llamaStoryboardEnhancer,
+    "HX_llamaStoryboardInstruct": HX_llamaStoryboardInstruct,
+    "HX_llamaStoryboardProcessor": HX_llamaStoryboardProcessor,
+    "HX_llamaStoryboardProcessorPro": HX_llamaStoryboardProcessorPro,
+    "HX_RoleSceneDispatcher": HX_RoleSceneDispatcher,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_llamaModelLoader": "XB-llama - 📦 模型加载器",
-    "XB_llamaInstruct": "XB-llama - 💬 指令推理",
-    "XB_llamaParameters": "XB-llama - ⚙️ 推理参数",
-    "XB_llamaUnloadModel": "XB-llama - 🗑️ 卸载模型",
-    "XB_llamaCleanStates": "XB-llama - 🧹 清理状态",
-    "XB_llamaBBoxes2BBox": "XB-llama - 🔍 BBoxes取BBox",
-    "XB_llamaUnpackCodeBlock": "XB-llama - 📝 解包代码块",
-    "XB_llamaPromptEnhancer": "XB-llama - ✨ 提示词增强预设",
-    "XB_llamaMiniMaxPreset": "XB-llama - ✨ MiniMax-fl2va提示词预设",
-    "XB_llamaMiniMaxRef2va": "XB-llama - ✨ MiniMax-ref2va提示词预设",
-    "XB_llamaStoryboardEnhancer": "XB-llama - ✨ 分镜增强预设",
-    "XB_llamaStoryboardInstruct": "XB-llama - 💬 分镜推理",
-    "XB_llamaStoryboardProcessor": "XB-llama - 🎞️ 分镜词处理器",
-    "XB_llamaStoryboardProcessorPro": "XB-llama - 🎞️ 分镜词处理器Pro",
-    "XB_RoleSceneDispatcher": "XB-llama - 🎬 角色场景调度器",
+    "HX_llamaModelLoader": "HX-llama - 📦 模型加载器",
+    "HX_llamaInstruct": "HX-llama - 💬 指令推理",
+    "HX_llamaParameters": "HX-llama - ⚙️ 推理参数",
+    "HX_llamaUnloadModel": "HX-llama - 🗑️ 卸载模型",
+    "HX_llamaCleanStates": "HX-llama - 🧹 清理状态",
+    "HX_llamaBBoxes2BBox": "HX-llama - 🔍 BBoxes取BBox",
+    "HX_llamaUnpackCodeBlock": "HX-llama - 📝 解包代码块",
+    "HX_llamaPromptEnhancer": "HX-llama - ✨ 提示词增强预设",
+    "HX_llamaMiniMaxPreset": "HX-llama - ✨ MiniMax-fl2va提示词预设",
+    "HX_llamaMiniMaxRef2va": "HX-llama - ✨ MiniMax-ref2va提示词预设",
+    "HX_llamaStoryboardEnhancer": "HX-llama - ✨ 分镜增强预设",
+    "HX_llamaStoryboardInstruct": "HX-llama - 💬 分镜推理",
+    "HX_llamaStoryboardProcessor": "HX-llama - 🎞️ 分镜词处理器",
+    "HX_llamaStoryboardProcessorPro": "HX-llama - 🎞️ 分镜词处理器Pro",
+    "HX_RoleSceneDispatcher": "HX-llama - 🎬 角色场景调度器",
 }

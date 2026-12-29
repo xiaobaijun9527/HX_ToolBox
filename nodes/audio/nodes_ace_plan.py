@@ -14,7 +14,7 @@
 
 「自动」模式输出空字符串：核心会把空计划当成"模型自己写"，是安全的。
 
-CATEGORY: XB/ACE
+CATEGORY: HX/ACE
 """
 
 try:
@@ -30,7 +30,7 @@ KEY_OPTIONS = [AUTO] + list(KEY_TONICS)
 METER_OPTIONS = [AUTO] + list(TIMESIGNATURES)
 
 
-class XB_AcePlan:
+class HX_AcePlan:
     """ACE 计划 — 下拉写官方 YAML 计划"""
 
     @classmethod
@@ -75,7 +75,7 @@ class XB_AcePlan:
     RETURN_NAMES = ("plan",)
     OUTPUT_NODE = True
     FUNCTION = "build"
-    CATEGORY = "XB/ACE"
+    CATEGORY = "HX/ACE"
 
     def build(self, 模式, BPM数值, 调性, 调式, 拍号, 语言):
         if 模式 == AUTO:
@@ -97,5 +97,5 @@ class XB_AcePlan:
         return {"ui": {"text": ["\n".join(lines)]}, "result": (plan,)}
 
 
-NODE_CLASS_MAPPINGS = {"XB_AcePlan": XB_AcePlan}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_AcePlan": "HX-BOX - 🎵 ACE 计划"}
+NODE_CLASS_MAPPINGS = {"HX_AcePlan": HX_AcePlan}
+NODE_DISPLAY_NAME_MAPPINGS = {"HX_AcePlan": "HX-BOX - 🎵 ACE 计划"}

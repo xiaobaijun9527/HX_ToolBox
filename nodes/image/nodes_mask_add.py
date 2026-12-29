@@ -56,7 +56,7 @@ TINT_ALPHA = 0.4                              # 移除着色不透明度
 DEFAULT_MASK_COLOR = "#ff3c3c"                # 遮罩默认颜色（红）
 PAINT_VERSION = 1
 SEAM_VERSION = 2                              # 参数结构版本（v2 = 带裁剪 + 原图）
-SEAM_TYPE = "XB_MASK_SEAM"                    # 自定义类型：遮罩添加 → 遮罩融合
+SEAM_TYPE = "HX_MASK_SEAM"                    # 自定义类型：遮罩添加 → 遮罩融合
 PREVIEW_MAX_SIDE = 640                        # 预览临时图的长边上限
 BRUSH_MIN, BRUSH_MAX = 0.0008, 0.5            # 笔刷半径（相对图宽）的合法范围
 MAX_STROKES = 4000                            # 手绘笔画点上限（超过就丢新点，防脏数据卡死）
@@ -485,16 +485,16 @@ def _mask_preview_payload(out_mask, color):
             rgba[..., 3] = alpha
             pil = Image.fromarray(rgba)
             pil.thumbnail((PREVIEW_MAX_SIDE, PREVIEW_MAX_SIDE))
-            name = f"xb_maskadd_mask_{int(time.time() * 1000)}.png"
+            name = f"hx_maskadd_mask_{int(time.time() * 1000)}.png"
             pil.save(os.path.join(folder_paths.get_temp_directory(), name), compress_level=1)
-            ui["xb_maskadd_mask"] = [{"filename": name, "subfolder": "", "type": "temp"}]
+            ui["hx_maskadd_mask"] = [{"filename": name, "subfolder": "", "type": "temp"}]
     except Exception:
         return {}
     return ui
 
 
 # ── 节点 ────────────────────────────────────────────────────────────────────
-class XB_MaskAdd:
+class HX_MaskAdd:
     """🖼️ 遮罩添加 —— 手绘遮罩 → 裁剪到遮罩 → 缩放到采样尺寸，输出采样图 + 遮罩 + 参数。"""
 
     @classmethod
@@ -788,7 +788,7 @@ def color_match_adjust(gen_t, ref_t, mask_t, strength):
     return torch.from_numpy(out.astype(np.float32))
 
 
-class XB_MaskMerge:
+class HX_MaskMerge:
     """🖼️ 遮罩融合 —— 生成图缩回裁剪原像素，按遮罩贴回原图（输出 = 原图分辨率）。"""
 
     @classmethod
@@ -983,10 +983,10 @@ def _dither_transition(mixed, gen_part, base, m, x0, y0):
 
 
 NODE_CLASS_MAPPINGS = {
-    "XB_MaskAdd": XB_MaskAdd,
-    "XB_MaskMerge": XB_MaskMerge,
+    "HX_MaskAdd": HX_MaskAdd,
+    "HX_MaskMerge": HX_MaskMerge,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_MaskAdd": "HX-BOX - 🖼️ 遮罩添加",
-    "XB_MaskMerge": "HX-BOX - 🖼️ 遮罩融合",
+    "HX_MaskAdd": "HX-BOX - 🖼️ 遮罩添加",
+    "HX_MaskMerge": "HX-BOX - 🖼️ 遮罩融合",
 }

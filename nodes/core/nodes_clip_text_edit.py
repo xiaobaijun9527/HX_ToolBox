@@ -1,5 +1,5 @@
 """
-XB-ToolBox CLIP 文本编辑节点
+HX-ToolBox CLIP 文本编辑节点
 ============================
 套皮官方 CLIP Text Encode (Prompt) + Conditioning Zero Out 两个节点：
 输入一次提示词，同时输出正向条件与零化后负面条件。
@@ -28,7 +28,7 @@ def _zero_out(conditioning):
     return results
 
 
-class XB_CLIPTextEdit:
+class HX_CLIPTextEdit:
     """CLIP 文本编辑 — 官方 CLIP Text Encode (Prompt) + Conditioning Zero Out 二合一。
 
     输入端口 clip 等同于 CLIP Text Encode (Prompt) 的 clip 输入。

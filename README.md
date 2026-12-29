@@ -33,7 +33,7 @@ The primary goal of **HX_ToolBox** is to help AI beginners new to ComfyUI quickl
 | 🎬 Long-form video relays | 19 | InfiniteTalk / SCAIL / Wan Animate infinite relays, LTX-2.3 streamer, Video Merger, Storyboard Slicer, Digital-Human params |
 | 🎥 Wan node family | 24 | I2V, first/last frame, VACE, Fun, Camera, Phantom, HuMo, SCAIL, Dancer, Sound, InfiniteTalk — all with VAE tiling |
 | 🎵 Audio & speech | 16 | Audio Slicer ×4, CosyVoice3 ×10, Play Sound, Audio Spectrum Pro |
-| 🧠 Local LLM (XB-llama) | 17 | Loaders, instruct, parameters, prompt enhance / reverse, storyboard, MiniMax H3 presets |
+| 🧠 Local LLM (HX-llama) | 17 | Loaders, instruct, parameters, prompt enhance / reverse, storyboard, MiniMax H3 presets |
 | 🖼️ Image presets | 4 | Image Prompt Preset / Pro, Qwen2.1 preset, ShenBi board |
 | 🖼️ Model-specific encoders | 3 | FLUX multi-image, Qwen image-edit (+ Plus) |
 | 🎨 Super routers | 2 | Bernini prompt router, K2 style router |
@@ -90,7 +90,7 @@ A two-minute talking-head clip will OOM in a single pass on almost any GPU. Thes
 
 Re-implementations of the Wan video nodes with **VAE tiling** built in (spatial + temporal chunking to flatten the decode peak): `ImageToVideo`, `FirstLastFrameToVideo`, `VaceToVideo`, `FunControl` / `FunInpaint`, `Camera`, `PhantomSubject`, `HuMo`, `SoundImageToVideo` (+ Extend), `SCAIL` (+ Pro), `Dancer` (+ Dance Switcher and Dancer Combo), `InfiniteTalkToVideo` (single / dual / legacy mode switch), `Wan22ImageToVideoLatent`.
 
-> These are graph members only — the Wan **model / sampler / VAE / text-encode** nodes come from [ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper). `XB_WanAnimateToVideo` and `XB_WanCompileSettings` are fully self-contained.
+> These are graph members only — the Wan **model / sampler / VAE / text-encode** nodes come from [ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper). `HX_WanAnimateToVideo` and `HX_WanCompileSettings` are fully self-contained.
 
 #### 6. 🎵 Audio & Speech (16)
 
@@ -99,7 +99,7 @@ Re-implementations of the Wan video nodes with **VAE tiling** built in (spatial 
 - **🔊 CosyVoice3 ×10** — model loader (auto-download + cache), zero-shot cloning, cross-lingual synthesis, instruct-style control, speaker-preset save / clone, voice conversion, multi-speaker dialog, audio crop. Presets are stored as CosyVoice-compatible `.pt` files, so you never re-upload the reference clip.
 - **🔊 Play Sound** — play a notification when a workflow finishes.
 
-#### 7. 🧠 Local LLM Prompt Suite (XB-llama, 17)
+#### 7. 🧠 Local LLM Prompt Suite (HX-llama, 17)
 
 Local LLM/VLM inference for prompt work: model loader (+ Pro, which folds every inference parameter into one panel), instruct, reasoning parameters, unload / clean-state, bbox extraction, code-block unpacking, prompt **enhancer**, prompt **reverse** (a five-in-one node: loader + parameters + API settings + preset + instruct), storyboard enhancer / instruct / processor (+ Pro), MiniMax H3 prompt presets (`fl2va`, `ref2va`) and the role/scene dispatcher.
 
@@ -111,7 +111,7 @@ Both a **local model** and an **online API** backend are supported; API keys liv
 - **🖼️ Image Prompt Preset Pro** — the same, plus built-in LLM prompt enhancement / reverse.
 - **🖼️ Qwen2.1 Prompt Preset** — preset + element panel, wired to the official Load CLIP + Generate Text chain.
 - **🖌️ ShenBi** — an input-less paint board (create / edit modes) that outputs a strictly on-resolution image.
-  > The preview window reads files from **this server's** `input` dir (boards live in `input/xb_shenbi/`).
+  > The preview window reads files from **this server's** `input` dir (boards live in `input/hx_shenbi/`).
   > A workflow only stores the file name, so after copying it to another machine (local ↔ cloud) the window
   > falls back to a blank canvas and explains why in the badge / browser console. The window itself needs a
   > recent ComfyUI frontend (DOM widgets).
@@ -136,7 +136,7 @@ Batch folder / batch images (muted inputs are skipped), batch image scale (N-in 
 
 #### 13. 📊 Hardware Dashboard (1)
 
-**XB 📊 Memory Visualization** — a live panel for VRAM / RAM / CPU / GPU / disk / pagefile, with a per-model VRAM breakdown, an aimdo page-residency heatmap, history graphs, themes, and a docked mini-bar that pins to the ComfyUI top bar. Full guide: [docs/XB_MemoryVisualization_manual.md](docs/XB_MemoryVisualization_manual.md).
+**HX 📊 Memory Visualization** — a live panel for VRAM / RAM / CPU / GPU / disk / pagefile, with a per-model VRAM breakdown, an aimdo page-residency heatmap, history graphs, themes, and a docked mini-bar that pins to the ComfyUI top bar. Full guide: [docs/HX_MemoryVisualization_manual.md](docs/HX_MemoryVisualization_manual.md).
 
 #### 14. 🎵 YuE2 Music
 
@@ -170,7 +170,7 @@ Handy official behaviours the nodes surface for you: `off` mode is automatic whe
 
 #### 15. 🎵 ACE Music Flash
 
-ACE Music Flash is a four-stage pipeline: the language model writes a **plan** (BPM, key, metre, language), optionally a **score** in ABC notation, then the music tokens; a DiT renders those tokens to 48 kHz stereo. Generation stays in the official `ACE Music Flash Generate ABC` / `Generate Music` nodes — the five nodes here only write the two texts and pre-flight them. Full manual: [docs/XB_ACE_Music_Flash_手册.md](docs/XB_ACE_Music_Flash_手册.md).
+ACE Music Flash is a four-stage pipeline: the language model writes a **plan** (BPM, key, metre, language), optionally a **score** in ABC notation, then the music tokens; a DiT renders those tokens to 48 kHz stereo. Generation stays in the official `ACE Music Flash Generate ABC` / `Generate Music` nodes — the five nodes here only write the two texts and pre-flight them. Full manual: [docs/HX_ACE_Music_Flash_手册.md](docs/HX_ACE_Music_Flash_手册.md).
 
 - **🎵 ACE Caption**: 28 genre families + the 88 official styles + **20 recipes** (Pop Rock, Gospel, Synthpop, Punk Rock, Hard Rock, Disco, Synthwave, R&B, Cinematic…) → one English caption, output only `caption`.
 - **🎵 ACE Lyrics**: section-tag picker plus **arrangement-note presets** (the official `[Chorus - Full Band, Stacked Harmonies]` style: 85% of the 2189 tags in the 200 official examples carry one). Three insert modes (tag only / tag + note / note only), font-size and panel-size controls in the toolbar; output only `lyrics`.
@@ -212,7 +212,7 @@ pip install -r requirements.txt
 | Comic text detection | `easyocr`, `opencv-python` |
 | Human segmentation | `onnxruntime` (on AMD use `onnxruntime-directml`) |
 | Hardware dashboard | `psutil`, `pythonnet` (bundles `LibreHardwareMonitorLib.dll`) |
-| Local LLM (XB-llama) | `diskcache`, `gguf`, and **`llama-cpp-python`** — install that one manually to match your GPU |
+| Local LLM (HX-llama) | `diskcache`, `gguf`, and **`llama-cpp-python`** — install that one manually to match your GPU |
 | CosyVoice3 | `modelscope`, `huggingface_hub`, `transformers`, `librosa`, `soundfile`, `HyperPyYAML`, `omegaconf`, `hydra-core`, `conformer`, `openai-whisper`, `tiktoken`, `scipy`, `einops`, … |
 | Audio waveform endpoint | `aiohttp` |
 
@@ -241,15 +241,15 @@ HX_ToolBox/
 │  ├─ image/                prompt presets / encoders / scale / segmentation / comic
 │  ├─ video/                Wan / LTX / Hailuo / digital human / video I-O
 │  ├─ audio/                audio slicer / YuE2 / play sound
-│  ├─ llm/                  XB-llama / GGUF loaders
+│  ├─ llm/                  HX-llama / GGUF loaders
 │  ├─ hardware/             VRAM & memory monitoring
 │  └─ cosyvoice3/           CosyVoice3 node package
-├─ libs/                    node-free logic (xb_paths / xb_presets / xb_gallery / xb_skills / yue2_* …)
+├─ libs/                    node-free logic (hx_paths / hx_presets / hx_gallery / hx_skills / yue2_* …)
 ├─ hx_workflows/           "HX Workflows" (data + routes + icon/style)
 ├─ web/                     frontend assets (formerly js/)
 ├─ locales/ docs/ tests/    i18n / docs / tests
 ├─ tools/                   one-off dev scripts (not used at runtime)
-├─ support_llama/ xb_skill/ video_formats/    data folders
+├─ support_llama/ hx_skill/ video_formats/    data folders
 └─ LibreHardwareMonitorLib.dll
 ```
 
@@ -270,7 +270,7 @@ like the official Templates browser:
 - **Prompts**: 14 built-in structured prompts shown as a 3-column card grid, filterable by type
   (text-to-image / image edit / text-to-video / image-to-video / video edit); hover a card for a
   large preview and the read-only full text, click “Copy” to copy. Effect images go next to the
-  `.txt` files under `xb_skill/XB_ImagePromptPreset/<locale>/` with the same base name
+  `.txt` files under `hx_skill/HX_ImagePromptPreset/<locale>/` with the same base name
 - **About**: usage notes, FAQ and links
 
 A card click opens the workflow in a new tab as an independent clean copy. `Esc` / backdrop click /
@@ -291,10 +291,10 @@ HX_ToolBox/
         anima_01-1.webp          preview image; a placeholder card is shown if missing
       Ace-Music/ …     one folder per category (folder name = the index `title`)
     web/
-      xb_workflow_gallery.css
-      xb_icon_dark.png / xb_icon_light.png
+      hx_workflow_gallery.css
+      hx_icon_dark.png / hx_icon_light.png
   web/hx_workflows/
-    xb_workflow_gallery.js       panel script (must stay under web/ to be loaded)
+    hx_workflow_gallery.js       panel script (must stay under web/ to be loaded)
 ```
 
 To add a workflow: drop the JSON into `hx_workflows/workflows/<category>/` (ASCII file name), add
@@ -331,7 +331,7 @@ avoiding the rate-limited API):
 - When a newer release exists the label turns into `v0.11.23 · New version available v0.12.0`
   and a small red dot appears on the “HX” sidebar icon
 - Clicking the label opens the GitHub releases page — nothing is downloaded or overwritten for you
-- The result lives in memory only and `GET /xb_toolbox/update` just reads it; offline or blocked
+- The result lives in memory only and `GET /hx_toolbox/update` just reads it; offline or blocked
   networks are skipped silently
 
 #### 🛠 Developer mode
@@ -341,7 +341,7 @@ then press `Ctrl+S` (or click “Save to bundle” in the orange banner) to writ
 **straight back** over `hx_workflows/workflows/<category>/<name>.json` — handy for tweaking bundled parameters.
 
 - The overwrite is **direct — no backup is kept**, so keep a local copy first if unsure
-- `POST /xb_toolbox/dev/save/<category>/<name>.json` only accepts workflows listed in the index; `index*.json` is read-only
+- `POST /hx_toolbox/dev/save/<category>/<name>.json` only accepts workflows listed in the index; `index*.json` is read-only
 - Writes go through a temp file + atomic replace, so a half-written file can't happen
 - Closing the panel exits the mode; if the panel auto-closed because you opened a card, the mode
   stays on so you can keep editing and saving
@@ -354,14 +354,14 @@ then press `Ctrl+S` (or click “Save to bundle” in the orange banner) to writ
 HX_ToolBox stands on the shoulders of the ComfyUI ecosystem. Several nodes are ports, wrappers or adaptations — thanks to their authors:
 
 - **VideoHelperSuite (VHS)** — the video loader/combine and audio-slicing logic derive from VHS.
-- **rgthree-comfy** — `XB_ReferenceAny` fuses Fast Muter + Any Switch.
-- **ComfyUI-KJNodes** — `XB_StringMerge` is reworked from `JoinStringMulti`; the SageAttention node keeps the original KJNodes design.
-- **ComfyUI-Custom-Scripts (pysssss)** — `XB_PlaySound` is an independent re-implementation.
+- **rgthree-comfy** — `HX_ReferenceAny` fuses Fast Muter + Any Switch.
+- **ComfyUI-KJNodes** — `HX_StringMerge` is reworked from `JoinStringMulti`; the SageAttention node keeps the original KJNodes design.
+- **ComfyUI-Custom-Scripts (pysssss)** — `HX_PlaySound` is an independent re-implementation.
 - **ComfyUI-GGUF (city96)** — the GGUF loaders wrap its official nodes.
 - **ComfyUI-WanVideoWrapper (kijai)** — companion extension for the Wan family.
 - **ComfyUI-MemoryVisualization (kijai)** — the hardware panel started from this project and has since grown its own themes, docking and metrics.
-- **ComfyUI-llama-cpp_vlm** — the `XB-llama` nodes are adapted from it.
-- `XB_KSampler` and friends call the **official ComfyUI nodes** verbatim and only add cache cleanup.
+- **ComfyUI-llama-cpp_vlm** — the `HX-llama` nodes are adapted from it.
+- `HX_KSampler` and friends call the **official ComfyUI nodes** verbatim and only add cache cleanup.
 
 ---
 

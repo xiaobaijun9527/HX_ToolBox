@@ -12,7 +12,7 @@ try:
 except ImportError:
     torchaudio = None
     print("⚠️ [HX-BOX] torchaudio 未安装！音频重采样功能将不可用。请运行: pip install torchaudio")
-from .nodes_wan_vae import XB_WanFirstLastFrameToVideo, XB_WanImageToVideo, XB_WanInfiniteTalkToVideo_Single
+from .nodes_wan_vae import HX_WanFirstLastFrameToVideo, HX_WanImageToVideo, HX_WanInfiniteTalkToVideo_Single
 
 
 # VRAM 保护阈值：累积视频超过总显存此比例时自动迁移至 CPU（兼容 6GB~48GB 全系列显卡）
@@ -222,9 +222,9 @@ def _apply_progressive_color_correction(decoded_image, ref_image, is_4d):
 
 
 # ============================================================
-# XB_Wan_ParamBus — Wan 视频参数总线
+# HX_Wan_ParamBus — Wan 视频参数总线
 # ============================================================
-class XB_Wan_ParamBus:
+class HX_Wan_ParamBus:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -284,9 +284,9 @@ class XB_Wan_ParamBus:
 
 
 # ============================================================
-# XB_Wan_RelayNode — Wan 首尾帧接力点
+# HX_Wan_RelayNode — Wan 首尾帧接力点
 # ============================================================
-class XB_Wan_RelayNode:
+class HX_Wan_RelayNode:
     @classmethod
     def INPUT_TYPES(cls):
         input_dir = folder_paths.get_input_directory()
@@ -354,7 +354,7 @@ class XB_Wan_RelayNode:
         neg_cond, = nodes.CLIPTextEncode().encode(b["clip"], b["negative_prompt"])
 
         cv_output = b.get("clip_vision_output")
-        pos, neg, latent = XB_WanFirstLastFrameToVideo().process(
+        pos, neg, latent = HX_WanFirstLastFrameToVideo().process(
             positive=pos_cond, negative=neg_cond, vae=b["vae"], 
             clip_vision_start_image=cv_output, clip_vision_end_image=None, 
             start_image=start_image, end_image=end_image, 
@@ -420,9 +420,9 @@ class XB_Wan_RelayNode:
 
 
 # ============================================================
-# XB_Wan_InfiniteRelayNode — Wan 无限长接力点
+# HX_Wan_InfiniteRelayNode — Wan 无限长接力点
 # ============================================================
-class XB_Wan_InfiniteRelayNode:
+class HX_Wan_InfiniteRelayNode:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -462,7 +462,7 @@ class XB_Wan_InfiniteRelayNode:
         neg_cond, = nodes.CLIPTextEncode().encode(b["clip"], b["negative_prompt"])
 
         cv_output = b.get("clip_vision_output")
-        pos, neg, latent = XB_WanImageToVideo().process(
+        pos, neg, latent = HX_WanImageToVideo().process(
             positive=pos_cond, negative=neg_cond, vae=b["vae"], 
             clip_vision_output=cv_output, start_image=start_image, 
             width=b["width"], height=b["height"], length=b["length"], 
@@ -527,9 +527,9 @@ class XB_Wan_InfiniteRelayNode:
 
 
 # ============================================================
-# XB_Video_Merger — 视频拼接器
+# HX_Video_Merger — 视频拼接器
 # ============================================================
-class XB_Video_Merger:
+class HX_Video_Merger:
     @classmethod
     def INPUT_TYPES(cls):
         inputs = {"required": {}, "optional": {}}
@@ -564,9 +564,9 @@ class XB_Video_Merger:
         return (merged,)
 
 # ============================================================
-# XB_StoryboardSlicer — 分镜切片器
+# HX_StoryboardSlicer — 分镜切片器
 # ============================================================
-class XB_StoryboardSlicer:
+class HX_StoryboardSlicer:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -611,9 +611,9 @@ class XB_StoryboardSlicer:
 
 
 # ============================================================
-# XB_WanAnimate_ParamBus — Wan Animate 动作迁移参数总线
+# HX_WanAnimate_ParamBus — Wan Animate 动作迁移参数总线
 # ============================================================
-class XB_WanAnimate_ParamBus:
+class HX_WanAnimate_ParamBus:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -676,9 +676,9 @@ class XB_WanAnimate_ParamBus:
 
 
 # ============================================================
-# XB_WanAnimate_RelayNode — Wan Animate 无限接力点
+# HX_WanAnimate_RelayNode — Wan Animate 无限接力点
 # ============================================================
-class XB_WanAnimate_RelayNode:
+class HX_WanAnimate_RelayNode:
     @classmethod
     def INPUT_TYPES(cls):
         input_dir = folder_paths.get_input_directory()
@@ -768,7 +768,7 @@ class XB_WanAnimate_RelayNode:
             cv_model = b.get("clip_vision")
             if cv_model is None:
                 raise ValueError("🚨 [HX-BOX] 使用独立参考图需要总线连接 clip_vision 模型！")
-            # CLIP 编码用总线缩放参数，不做预缩放（XB_WanAnimateToVideo 内部自己处理 VAE 编码）
+            # CLIP 编码用总线缩放参数，不做预缩放（HX_WanAnimateToVideo 内部自己处理 VAE 编码）
             w, h = b.get("width", 480), b.get("height", 832)
             sm = b.get("scale_method", "lanczos")
             cm = b.get("crop_mode", "center")
@@ -798,12 +798,12 @@ class XB_WanAnimate_RelayNode:
                 continue_motion = prev_video[:, -cont_max_frames:, :, :, :]
 
         try:
-            from .nodes_wan import XB_WanAnimateToVideo
+            from .nodes_wan import HX_WanAnimateToVideo
         except ImportError:
-            raise ImportError("🚨 [HX-BOX] 找不到 XB_WanAnimateToVideo 底座节点，请检查 nodes_wan.py 文件目录！")
+            raise ImportError("🚨 [HX-BOX] 找不到 HX_WanAnimateToVideo 底座节点，请检查 nodes_wan.py 文件目录！")
 
-        animate_core = XB_WanAnimateToVideo()
-        func_name = getattr(XB_WanAnimateToVideo, "FUNCTION", "process")
+        animate_core = HX_WanAnimateToVideo()
+        func_name = getattr(HX_WanAnimateToVideo, "FUNCTION", "process")
         func = getattr(animate_core, func_name)
 
         kwargs = {
@@ -847,12 +847,12 @@ class XB_WanAnimate_RelayNode:
             latent_sampled["samples"] = latent_sampled["samples"][:, :, trim_latent_val:, :, :]
 
         try:
-            from ..core.nodes_vanilla_wrappers import _AliasVAEDecodeTemporal as XB_ROCmVAEDecodeTemporal
+            from ..core.nodes_vanilla_wrappers import _AliasVAEDecodeTemporal as HX_ROCmVAEDecodeTemporal
         except ImportError:
             raise ImportError("🚨 [HX-BOX] 找不到 _AliasVAEDecodeTemporal，请确保 nodes_vanilla_wrappers.py 未被删除！")
 
         cleanup_mode = b.get("cleanup", "不做任何清理")
-        decoder = XB_ROCmVAEDecodeTemporal()
+        decoder = HX_ROCmVAEDecodeTemporal()
         decoded_image, = decoder.decode(
             samples=latent_sampled,
             vae=b["vae"],
@@ -885,9 +885,9 @@ class XB_WanAnimate_RelayNode:
 
 
 # ============================================================
-# XB_WanInfiniteTalk_ParamBus — InfiniteTalk 无限对口型参数总线
+# HX_WanInfiniteTalk_ParamBus — InfiniteTalk 无限对口型参数总线
 # ============================================================
-class XB_WanInfiniteTalk_ParamBus:
+class HX_WanInfiniteTalk_ParamBus:
     """
     集中管理所有共享参数。内置音频编码器 + CLIP 视觉编码。
     接力点只需传正面提示词 + 分段帧数 + 音频，其余全从总线走。
@@ -983,9 +983,9 @@ class XB_WanInfiniteTalk_ParamBus:
 
 
 # ============================================================
-# XB_WanInfiniteTalk_RelayNode — InfiniteTalk 无限对口型接力点
+# HX_WanInfiniteTalk_RelayNode — InfiniteTalk 无限对口型接力点
 # ============================================================
-class XB_WanInfiniteTalk_RelayNode:
+class HX_WanInfiniteTalk_RelayNode:
     """
     每个接力点完成：CLIPTextEncode → WanInfiniteTalkToVideo_Single → KSampler → VAEDecode → trim → 累加。
     音频独立输入 + 自动裁剪重叠 + 累加输出，与视频帧对齐。
@@ -1103,7 +1103,7 @@ class XB_WanInfiniteTalk_RelayNode:
         if bus_audio_mode:
             global_frame_offset = b["_accumulated_frames"]
 
-        core = XB_WanInfiniteTalkToVideo_Single()
+        core = HX_WanInfiniteTalkToVideo_Single()
 
         # � _process_infinite_talk_audio 内部已通过 model.clone() 保护原模型，
         #    无需手动 save/restore——异常中断时 clone 自动被 GC 回收
@@ -1211,7 +1211,7 @@ class XB_WanInfiniteTalk_RelayNode:
 # NEW 无限接力节点（带重叠帧数/拼接模式等新功能）
 # ============================================================
 
-class XB_Wan_InfiniteRelayNode_New:
+class HX_Wan_InfiniteRelayNode_New:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -1261,7 +1261,7 @@ class XB_Wan_InfiniteRelayNode_New:
             neg_cond, = nodes.CLIPTextEncode().encode(b["clip"], b["negative_prompt"])
 
             cv_output = b.get("clip_vision_output")
-            pos, neg, latent = XB_WanImageToVideo().process(
+            pos, neg, latent = HX_WanImageToVideo().process(
                 positive=pos_cond, negative=neg_cond, vae=b["vae"], 
                 clip_vision_output=cv_output, start_image=current_image, 
                 width=b["width"], height=b["height"], length=segment_len, 
@@ -1318,9 +1318,9 @@ class XB_Wan_InfiniteRelayNode_New:
 
 
 # ============================================================
-# XB_Video_Merger — 视频拼接器
+# HX_Video_Merger — 视频拼接器
 # ============================================================
-class XB_Video_Merger:
+class HX_Video_Merger:
     @classmethod
     def INPUT_TYPES(cls):
         inputs = {"required": {}, "optional": {}}
@@ -1355,9 +1355,9 @@ class XB_Video_Merger:
         return (merged,)
 
 # ============================================================
-# XB_StoryboardSlicer — 分镜切片器
+# HX_StoryboardSlicer — 分镜切片器
 # ============================================================
-class XB_StoryboardSlicer:
+class HX_StoryboardSlicer:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -1402,9 +1402,9 @@ class XB_StoryboardSlicer:
 
 
 # ============================================================
-# XB_WanAnimate_ParamBus — Wan Animate 动作迁移参数总线
+# HX_WanAnimate_ParamBus — Wan Animate 动作迁移参数总线
 # ============================================================
-class XB_WanAnimate_RelayNode_New:
+class HX_WanAnimate_RelayNode_New:
     @classmethod
     def INPUT_TYPES(cls):
         input_dir = folder_paths.get_input_directory()
@@ -1519,12 +1519,12 @@ class XB_WanAnimate_RelayNode_New:
                     continue_motion = accumulated_video[:, -cont_max_frames:, :, :, :]
 
             try:
-                from .nodes_wan import XB_WanAnimateToVideo
+                from .nodes_wan import HX_WanAnimateToVideo
             except ImportError:
-                raise ImportError("🚨 找不到 XB_WanAnimateToVideo")
+                raise ImportError("🚨 找不到 HX_WanAnimateToVideo")
 
-            animate_core = XB_WanAnimateToVideo()
-            func_name = getattr(XB_WanAnimateToVideo, "FUNCTION", "process")
+            animate_core = HX_WanAnimateToVideo()
+            func_name = getattr(HX_WanAnimateToVideo, "FUNCTION", "process")
             func = getattr(animate_core, func_name)
             kwargs = {
                 "positive": pos_cond, "negative": neg_cond, "vae": b["vae"],
@@ -1549,11 +1549,11 @@ class XB_WanAnimate_RelayNode_New:
                 latent_sampled["samples"] = latent_sampled["samples"][:, :, trim_latent_val:, :, :]
 
             try:
-                from ..core.nodes_vanilla_wrappers import _AliasVAEDecodeTemporal as XB_ROCmVAEDecodeTemporal
+                from ..core.nodes_vanilla_wrappers import _AliasVAEDecodeTemporal as HX_ROCmVAEDecodeTemporal
             except ImportError:
                 raise ImportError("🚨 找不到 _AliasVAEDecodeTemporal")
             cleanup_mode = b.get("cleanup", "不做任何清理")
-            decoder = XB_ROCmVAEDecodeTemporal()
+            decoder = HX_ROCmVAEDecodeTemporal()
             decoded_image, = decoder.decode(
                 samples=latent_sampled, vae=b["vae"],
                 tile=b.get("vae_decode_tile_size", 320), overlap=b.get("spatial_overlap", 32),
@@ -1586,9 +1586,9 @@ class XB_WanAnimate_RelayNode_New:
 
 
 # ============================================================
-# XB_WanInfiniteTalk_ParamBus — InfiniteTalk 无限对口型参数总线
+# HX_WanInfiniteTalk_ParamBus — InfiniteTalk 无限对口型参数总线
 # ============================================================
-class XB_WanInfiniteTalk_RelayNode_New:
+class HX_WanInfiniteTalk_RelayNode_New:
     """
     每个接力点完成：CLIPTextEncode → WanInfiniteTalkToVideo_Single → KSampler → VAEDecode → trim → 累加。
     音频独立输入 + 自动裁剪重叠 + 累加输出，与视频帧对齐。
@@ -1703,7 +1703,7 @@ class XB_WanInfiniteTalk_RelayNode_New:
             if bus_audio_mode:
                 global_frame_offset = b["_accumulated_frames"]
 
-            core = XB_WanInfiniteTalkToVideo_Single()
+            core = HX_WanInfiniteTalkToVideo_Single()
             model_out, pos, neg, latent, trim = core.process(
                 model=b["model"], model_patch=b["model_patch"],
                 positive=pos_cond, negative=neg_cond, vae=b["vae"],
@@ -1804,9 +1804,9 @@ class XB_WanInfiniteTalk_RelayNode_New:
 
 
 # ============================================================
-# XB_WanSCAIL_ParamBus — SCAIL 无限时长参数总线
+# HX_WanSCAIL_ParamBus — SCAIL 无限时长参数总线
 # ============================================================
-class XB_WanSCAIL_ParamBus_New:
+class HX_WanSCAIL_ParamBus_New:
     """SCAIL 无限接力参数总线。
     集中管理模型、姿态视频、参考图等所有共享参数，
     接力点只需传正面提示词 + 单次生成帧数，其余全从总线走。
@@ -1905,9 +1905,9 @@ class XB_WanSCAIL_ParamBus_New:
 
 
 # ============================================================
-# XB_WanSCAIL_RelayNode — SCAIL 无限接力点
+# HX_WanSCAIL_RelayNode — SCAIL 无限接力点
 # ============================================================
-class XB_WanSCAIL_RelayNode_New:
+class HX_WanSCAIL_RelayNode_New:
     """SCAIL 无限接力节点。
     每个接力点完成：CLIPTextEncode → SCAIL Process → KSampler → VAEDecode → trim → 累加。
     自动管理姿态视频偏移 + 前段尾帧衔接。
@@ -1993,10 +1993,10 @@ class XB_WanSCAIL_RelayNode_New:
 
             # --- SCAIL Pro 底座 ---
             try:
-                from .nodes_wan_vae import XB_WanSCAILToVideoPro
+                from .nodes_wan_vae import HX_WanSCAILToVideoPro
             except ImportError:
-                raise ImportError("🚨 找不到 XB_WanSCAILToVideoPro")
-            scail_core = XB_WanSCAILToVideoPro()
+                raise ImportError("🚨 找不到 HX_WanSCAILToVideoPro")
+            scail_core = HX_WanSCAILToVideoPro()
             pos, neg, latent, new_offset = scail_core.process(
                 positive=pos_cond, negative=neg_cond, vae=b["vae"],
                 width=b["width"], height=b["height"], length=actual_length, batch_size=1,
@@ -2019,11 +2019,11 @@ class XB_WanSCAIL_RelayNode_New:
 
             # --- 解码 ---
             try:
-                from ..core.nodes_vanilla_wrappers import _AliasVAEDecodeTemporal as XB_ROCmVAEDecodeTemporal
+                from ..core.nodes_vanilla_wrappers import _AliasVAEDecodeTemporal as HX_ROCmVAEDecodeTemporal
             except ImportError:
                 raise ImportError("🚨 找不到 _AliasVAEDecodeTemporal")
             cleanup_mode = b.get("cleanup", "不做任何清理")
-            decoder = XB_ROCmVAEDecodeTemporal()
+            decoder = HX_ROCmVAEDecodeTemporal()
             decoded_image, = decoder.decode(
                 samples=latent_sampled, vae=b["vae"],
                 tile=b.get("vae_decode_tile_size", 192), overlap=b.get("spatial_overlap", 32),
@@ -2066,9 +2066,9 @@ class XB_WanSCAIL_RelayNode_New:
 
 
 # ============================================================
-# XB_WanInfiniteTalk_RelayNode_MultiRef — InfiniteTalk 多图接力点
+# HX_WanInfiniteTalk_RelayNode_MultiRef — InfiniteTalk 多图接力点
 # ============================================================
-class XB_WanInfiniteTalk_RelayNode_MultiRef:
+class HX_WanInfiniteTalk_RelayNode_MultiRef:
     """
     InfiniteTalk 无限对口型接力点（多图版）。
     支持独立参考图上传，类似 Animate 接力点。
@@ -2222,7 +2222,7 @@ class XB_WanInfiniteTalk_RelayNode_MultiRef:
                 cur_clip_output = b.get("clip_vision_output")
 
             # --- InfiniteTalk 底座 ---
-            core = XB_WanInfiniteTalkToVideo_Single()
+            core = HX_WanInfiniteTalkToVideo_Single()
             model_out, pos, neg, latent, trim = core.process(
                 model=b["model"], model_patch=b["model_patch"],
                 positive=pos_cond, negative=neg_cond, vae=b["vae"],
@@ -2323,9 +2323,9 @@ class XB_WanInfiniteTalk_RelayNode_MultiRef:
 
 
 # ============================================================
-# XB_WanInfiniteTalk_RelayNode_AllInOne — InfiniteTalk 全能接力点
+# HX_WanInfiniteTalk_RelayNode_AllInOne — InfiniteTalk 全能接力点
 # ============================================================
-class XB_WanInfiniteTalk_RelayNode_AllInOne:
+class HX_WanInfiniteTalk_RelayNode_AllInOne:
     """
     InfiniteTalk 无限对口型接力点（全能版）。
     首帧来源三选一：独立参考图 | 继承总线全局图 | 继承前段尾帧。
@@ -2508,7 +2508,7 @@ class XB_WanInfiniteTalk_RelayNode_AllInOne:
                 cur_start_image = b.get("start_image")
                 cur_clip_output = b.get("clip_vision_output")
                 print("🌐 [HX-BOX] 全局图模式: 继承总线原始设定")
-            core = XB_WanInfiniteTalkToVideo_Single()
+            core = HX_WanInfiniteTalkToVideo_Single()
             model_out, pos, neg, latent, trim = core.process(
                 model=b["model"], model_patch=b["model_patch"],
                 positive=pos_cond, negative=neg_cond, vae=b["vae"],

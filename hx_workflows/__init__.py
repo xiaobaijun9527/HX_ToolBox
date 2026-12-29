@@ -8,7 +8,7 @@
       workflows/    index*.json 清单 + 每个分类一个文件夹（工作流 JSON + 预览图）
       web/          面板样式与深浅两套图标
 
-前端脚本只有 ``js/hx_workflows/xb_workflow_gallery.js`` 留在 ``js/`` 下，
+前端脚本只有 ``js/hx_workflows/hx_workflow_gallery.js`` 留在 ``js/`` 下，
 因为 ComfyUI 只加载 ``WEB_DIRECTORY`` 内的 js（该目录会递归扫描子文件夹）。
 """
 

@@ -1,4 +1,4 @@
-"""CPU regression tests for XB_AudioSpectrumPro; no ComfyUI needed.
+"""CPU regression tests for HX_AudioSpectrumPro; no ComfyUI needed.
 
 Run: python -m unittest discover -s tests -p 'test_audio_spectrum.py' -v
 Requires numpy, torch and Pillow.
@@ -24,7 +24,7 @@ class AudioSpectrumTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.mod = load_node_module()
-        cls.node = cls.mod.XB_AudioSpectrumPro()
+        cls.node = cls.mod.HX_AudioSpectrumPro()
         sample_rate = 8000
         t = torch.arange(sample_rate // 4, dtype=torch.float32) / sample_rate
         wave = 0.4 * torch.sin(2 * math.pi * 220 * t) + 0.2 * torch.sin(2 * math.pi * 880 * t)

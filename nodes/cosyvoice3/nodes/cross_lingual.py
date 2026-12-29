@@ -1,5 +1,5 @@
 """
-XB CosyVoice3 Cross-Lingual Synthesis Node
+HX CosyVoice3 Cross-Lingual Synthesis Node
 Speak text in different language using reference voice
 """
 
@@ -24,7 +24,7 @@ except (ImportError, ValueError):
 import comfy.utils
 
 
-class XB_CosyVoice3_CrossLingual:
+class HX_CosyVoice3_CrossLingual:
     """
     Cross-lingual voice synthesis - speak text in different language with same voice
     """
@@ -32,7 +32,7 @@ class XB_CosyVoice3_CrossLingual:
     RETURN_TYPES = ("AUDIO",)
     RETURN_NAMES = ("audio",)
     FUNCTION = "cross_lingual_synthesis"
-    CATEGORY = "🔊XB CosyVoice3/Synthesis"
+    CATEGORY = "🔊HX CosyVoice3/Synthesis"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -100,10 +100,10 @@ class XB_CosyVoice3_CrossLingual:
             Tuple containing audio dict
         """
         print(f"\n{'='*60}")
-        print(f"[XB CosyVoice3 CrossLingual] Generating cross-lingual speech...")
-        print(f"[XB CosyVoice3 CrossLingual] Text: {text[:50]}{'...' if len(text) > 50 else ''}")
-        print(f"[XB CosyVoice3 CrossLingual] Target language: {target_language}")
-        print(f"[XB CosyVoice3 CrossLingual] Speed: {speed}x")
+        print(f"[HX CosyVoice3 CrossLingual] Generating cross-lingual speech...")
+        print(f"[HX CosyVoice3 CrossLingual] Text: {text[:50]}{'...' if len(text) > 50 else ''}")
+        print(f"[HX CosyVoice3 CrossLingual] Target language: {target_language}")
+        print(f"[HX CosyVoice3 CrossLingual] Speed: {speed}x")
         print(f"{'='*60}\n")
 
         # Check audio duration BEFORE try block so error propagates to ComfyUI
@@ -135,9 +135,9 @@ class XB_CosyVoice3_CrossLingual:
 
             # Step 1: Prepare reference audio
             pbar.update_absolute(0, 3)
-            print(f"[XB CosyVoice3 CrossLingual] Preparing reference audio...")
-            print(f"[XB CosyVoice3 CrossLingual] Model sample rate: {sample_rate} Hz")
-            print(f"[XB CosyVoice3 CrossLingual] Reference audio duration: {ref_duration:.1f}s (max 30s)")
+            print(f"[HX CosyVoice3 CrossLingual] Preparing reference audio...")
+            print(f"[HX CosyVoice3 CrossLingual] Model sample rate: {sample_rate} Hz")
+            print(f"[HX CosyVoice3 CrossLingual] Reference audio duration: {ref_duration:.1f}s (max 30s)")
             # Save at original sample rate - CosyVoice's load_wav() handles resampling internally
             _, _, temp_file = prepare_audio_for_cosyvoice(reference_audio, target_sample_rate=ref_sample_rate)
 
@@ -151,7 +151,7 @@ class XB_CosyVoice3_CrossLingual:
             # CosyVoice3 cross-lingual requires system prompt in tts_text (per example.py:81-83)
             if is_v3:
                 formatted_text = f"You are a helpful assistant.<|endofprompt|>{text}"
-                print(f"[XB CosyVoice3 CrossLingual] Using CosyVoice3 format with system prompt")
+                print(f"[HX CosyVoice3 CrossLingual] Using CosyVoice3 format with system prompt")
             else:
                 # CosyVoice v1 may need language tags for cross-lingual
                 if target_language != "auto":
@@ -162,16 +162,16 @@ class XB_CosyVoice3_CrossLingual:
                     }
                     lang_tag = lang_tags.get(target_language, "")
                     formatted_text = f"{lang_tag}{text}"
-                    print(f"[XB CosyVoice3 CrossLingual] Using CosyVoice v1 format with language tag: {lang_tag}")
+                    print(f"[HX CosyVoice3 CrossLingual] Using CosyVoice v1 format with language tag: {lang_tag}")
                 else:
                     formatted_text = text
-                    print(f"[XB CosyVoice3 CrossLingual] Using CosyVoice v1 format (auto language detection)")
+                    print(f"[HX CosyVoice3 CrossLingual] Using CosyVoice v1 format (auto language detection)")
 
             pbar.update_absolute(1, 3)
 
             # Step 2: Generate speech
             pbar.update_absolute(1, 3)
-            print(f"[XB CosyVoice3 CrossLingual] Running cross-lingual inference...")
+            print(f"[HX CosyVoice3 CrossLingual] Running cross-lingual inference...")
 
             output = cosyvoice_model.inference_cross_lingual(
                 tts_text=formatted_text,
@@ -187,12 +187,12 @@ class XB_CosyVoice3_CrossLingual:
             for chunk in output:
                 chunk_count += 1
                 all_speech.append(chunk['tts_speech'])
-                print(f"[XB CosyVoice3 CrossLingual] Processed chunk {chunk_count}")
+                print(f"[HX CosyVoice3 CrossLingual] Processed chunk {chunk_count}")
 
             # Concatenate all chunks
             if len(all_speech) > 1:
                 waveform = torch.cat(all_speech, dim=-1)
-                print(f"[XB CosyVoice3 CrossLingual] Combined {len(all_speech)} chunks")
+                print(f"[HX CosyVoice3 CrossLingual] Combined {len(all_speech)} chunks")
             else:
                 waveform = all_speech[0]
 
@@ -213,16 +213,16 @@ class XB_CosyVoice3_CrossLingual:
             pbar.update_absolute(3, 3)
 
             print(f"\n{'='*60}")
-            print(f"[XB CosyVoice3 CrossLingual] Cross-lingual speech generated successfully!")
-            print(f"[XB CosyVoice3 CrossLingual] Duration: {duration:.2f} seconds")
-            print(f"[XB CosyVoice3 CrossLingual] Sample rate: {sample_rate} Hz")
+            print(f"[HX CosyVoice3 CrossLingual] Cross-lingual speech generated successfully!")
+            print(f"[HX CosyVoice3 CrossLingual] Duration: {duration:.2f} seconds")
+            print(f"[HX CosyVoice3 CrossLingual] Sample rate: {sample_rate} Hz")
             print(f"{'='*60}\n")
 
             return (audio,)
 
         except Exception as e:
             error_msg = f"跨语言合成失败: {str(e)}"
-            print(f"[XB CosyVoice3 CrossLingual] [!] {error_msg}")
+            print(f"[HX CosyVoice3 CrossLingual] [!] {error_msg}")
             empty_audio = {"waveform": torch.zeros(1, 1, 22050), "sample_rate": 22050}
             return (empty_audio,)
 

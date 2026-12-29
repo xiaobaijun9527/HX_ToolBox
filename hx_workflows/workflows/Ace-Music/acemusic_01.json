@@ -81,7 +81,7 @@
     },
     {
       "id": 107,
-      "type": "XB_AceLyrics",
+      "type": "HX_AceLyrics",
       "pos": [
         -600,
         630
@@ -98,7 +98,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "6211de08c530461a3f7d0bd7c9367e6c90687639",
-        "Node name for S&R": "XB_AceLyrics"
+        "Node name for S&R": "HX_AceLyrics"
       },
       "inputs": [
         {
@@ -266,7 +266,7 @@
     },
     {
       "id": 116,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         -610,
         420
@@ -284,7 +284,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 117,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -301,14 +301,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 117,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         330,
         540
@@ -326,7 +326,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "91f7a7e585e71f49bb9005e8ea4b0c8e3b8d518e",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 33,
         "fontColor": "#05c5f5",
         "textAlign": "left",
@@ -343,14 +343,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 121,
-      "type": "XB_DisableNodes",
+      "type": "HX_DisableNodes",
       "pos": [
         -150,
         1140
@@ -367,8 +367,8 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "6211de08c530461a3f7d0bd7c9367e6c90687639",
-        "Node name for S&R": "XB_DisableNodes",
-        "xb_nodes": [
+        "Node name for S&R": "HX_DisableNodes",
+        "hx_nodes": [
           {
             "id": "107",
             "title": "HX-BOX - 🎵 ACE 歌词"
@@ -384,7 +384,7 @@
     },
     {
       "id": 122,
-      "type": "XB_AceCaption",
+      "type": "HX_AceCaption",
       "pos": [
         -150,
         630
@@ -401,7 +401,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "6211de08c530461a3f7d0bd7c9367e6c90687639",
-        "Node name for S&R": "XB_AceCaption"
+        "Node name for S&R": "HX_AceCaption"
       },
       "inputs": [
         {

@@ -91,7 +91,7 @@ def user_skills_root():
         base = None
     if not base:
         base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "skills_user")
-    return os.path.join(base, "xb_shot_skills")
+    return os.path.join(base, "hx_shot_skills")
 
 
 def skills_dir(kind, user=False):

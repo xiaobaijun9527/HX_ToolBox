@@ -1,5 +1,5 @@
 """
-XB CosyVoice3 Speaker Clone Node
+HX CosyVoice3 Speaker Clone Node
 Synthesize speech using a saved speaker preset (.pt) file
 """
 
@@ -50,10 +50,10 @@ def list_speaker_presets() -> List[str]:
 
 
 
-class XB_CosyVoice3_SpeakerClone:
+class HX_CosyVoice3_SpeakerClone:
     """
     Synthesize speech from a saved speaker preset.
-    Loads a .pt file created by XB CosyVoice3 Save Speaker and calls
+    Loads a .pt file created by HX CosyVoice3 Save Speaker and calls
     inference_zero_shot via zero_shot_spk_id for high-quality voice cloning
     without needing the original reference audio.
     """
@@ -61,7 +61,7 @@ class XB_CosyVoice3_SpeakerClone:
     RETURN_TYPES = ("AUDIO",)
     RETURN_NAMES = ("audio",)
     FUNCTION = "sft_clone"
-    CATEGORY = "🔊XB CosyVoice3/Synthesis"
+    CATEGORY = "🔊HX CosyVoice3/Synthesis"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -77,7 +77,7 @@ class XB_CosyVoice3_SpeakerClone:
                     "description": "Text to synthesize using the selected speaker preset"
                 }),
                 "speaker_preset": (presets, {
-                    "description": "Speaker preset saved by XB CosyVoice3 Save Speaker"
+                    "description": "Speaker preset saved by HX CosyVoice3 Save Speaker"
                 }),
                 "speed": ("FLOAT", {
                     "default": 1.0,
@@ -125,17 +125,17 @@ class XB_CosyVoice3_SpeakerClone:
             Tuple containing ComfyUI AUDIO dict
         """
         print(f"\n{'='*60}")
-        print(f"[XB CosyVoice3 SpeakerClone] Synthesizing with speaker preset...")
-        print(f"[XB CosyVoice3 SpeakerClone] Preset : {speaker_preset}")
-        print(f"[XB CosyVoice3 SpeakerClone] Text   : {text[:50]}{'...' if len(text) > 50 else ''}")
-        print(f"[XB CosyVoice3 SpeakerClone] Speed  : {speed}x")
+        print(f"[HX CosyVoice3 SpeakerClone] Synthesizing with speaker preset...")
+        print(f"[HX CosyVoice3 SpeakerClone] Preset : {speaker_preset}")
+        print(f"[HX CosyVoice3 SpeakerClone] Text   : {text[:50]}{'...' if len(text) > 50 else ''}")
+        print(f"[HX CosyVoice3 SpeakerClone] Speed  : {speed}x")
         print(f"{'='*60}\n")
 
         # Guard against the placeholder shown when no presets exist
         if speaker_preset == "[none]":
             raise ValueError(
                 "No speaker presets found. "
-                "Please use the XB CosyVoice3 Save Speaker node to create one first."
+                "Please use the HX CosyVoice3 Save Speaker node to create one first."
             )
 
         try:
@@ -159,26 +159,26 @@ class XB_CosyVoice3_SpeakerClone:
             if not os.path.isfile(pt_path):
                 raise FileNotFoundError(
                     f"Speaker preset file not found: {pt_path}\n"
-                    f"Please run XB CosyVoice3 Save Speaker to create it."
+                    f"Please run HX CosyVoice3 Save Speaker to create it."
                 )
 
-            print(f"[XB CosyVoice3 SpeakerClone] Loading preset from: {pt_path}")
+            print(f"[HX CosyVoice3 SpeakerClone] Loading preset from: {pt_path}")
             load_device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
             spk2info = torch.load(pt_path, map_location=load_device)
-            print(f"[XB CosyVoice3 SpeakerClone] Preset loaded to device: {load_device}")
+            print(f"[HX CosyVoice3 SpeakerClone] Preset loaded to device: {load_device}")
 
             # The first key in the dict is the spk_id
             spk_id = next(iter(spk2info))
-            print(f"[XB CosyVoice3 SpeakerClone] Speaker ID: '{spk_id}'")
+            print(f"[HX CosyVoice3 SpeakerClone] Speaker ID: '{spk_id}'")
 
             # Step 2: Inject the preset into the model's frontend and run inference
             pbar.update_absolute(1, 3)
 
             # Override the model's spk2info so frontend_sft can look up our embedding
             cosyvoice_model.frontend.spk2info = spk2info
-            print(f"[XB CosyVoice3 SpeakerClone] Injected spk2info into model frontend")
+            print(f"[HX CosyVoice3 SpeakerClone] Injected spk2info into model frontend")
 
-            print(f"[XB CosyVoice3 SpeakerClone] Running inference_zero_shot...")
+            print(f"[HX CosyVoice3 SpeakerClone] Running inference_zero_shot...")
             output = cosyvoice_model.inference_zero_shot(
                 tts_text=text,
                 prompt_text="",
@@ -195,7 +195,7 @@ class XB_CosyVoice3_SpeakerClone:
             for chunk in output:
                 chunk_count += 1
                 all_speech.append(chunk["tts_speech"])
-                print(f"[XB CosyVoice3 SpeakerClone] Processed chunk {chunk_count}")
+                print(f"[HX CosyVoice3 SpeakerClone] Processed chunk {chunk_count}")
 
             if not all_speech:
                 raise RuntimeError("No audio was generated. Check model and preset.")
@@ -203,7 +203,7 @@ class XB_CosyVoice3_SpeakerClone:
             # Concatenate chunks if more than one
             if len(all_speech) > 1:
                 waveform = torch.cat(all_speech, dim=-1)
-                print(f"[XB CosyVoice3 SpeakerClone] Combined {len(all_speech)} chunks")
+                print(f"[HX CosyVoice3 SpeakerClone] Combined {len(all_speech)} chunks")
             else:
                 waveform = all_speech[0]
 
@@ -220,15 +220,15 @@ class XB_CosyVoice3_SpeakerClone:
             pbar.update_absolute(3, 3)
 
             print(f"\n{'='*60}")
-            print(f"[XB CosyVoice3 SpeakerClone] Speech generated successfully!")
-            print(f"[XB CosyVoice3 SpeakerClone] Duration    : {duration:.2f} seconds")
-            print(f"[XB CosyVoice3 SpeakerClone] Sample rate : {sample_rate} Hz")
+            print(f"[HX CosyVoice3 SpeakerClone] Speech generated successfully!")
+            print(f"[HX CosyVoice3 SpeakerClone] Duration    : {duration:.2f} seconds")
+            print(f"[HX CosyVoice3 SpeakerClone] Sample rate : {sample_rate} Hz")
             print(f"{'='*60}\n")
 
             return (audio,)
 
         except Exception as e:
             error_msg = f"说话人克隆失败: {str(e)}"
-            print(f"[XB CosyVoice3 SpeakerClone] [!] {error_msg}")
+            print(f"[HX CosyVoice3 SpeakerClone] [!] {error_msg}")
             empty_audio = {"waveform": torch.zeros(1, 1, 22050), "sample_rate": 22050}
             return (empty_audio,)

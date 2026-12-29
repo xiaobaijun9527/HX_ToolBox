@@ -350,7 +350,7 @@
     },
     {
       "id": 41,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         170,
         -80
@@ -368,7 +368,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "1d9cd0bf9fe5f10b3894bc2e677e88fa62d36c9c",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 182,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -385,14 +385,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 42,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         1820,
         130
@@ -410,7 +410,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "1d9cd0bf9fe5f10b3894bc2e677e88fa62d36c9c",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 37,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -427,14 +427,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 44,
-      "type": "XB_Text2ImagePromptPreset",
+      "type": "HX_Text2ImagePromptPreset",
       "pos": [
         200,
         230
@@ -451,7 +451,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "259d54e6e4d94fb65e523dbb2f2e47403022dd73",
-        "Node name for S&R": "XB_Text2ImagePromptPreset"
+        "Node name for S&R": "HX_Text2ImagePromptPreset"
       },
       "inputs": [
         {
@@ -506,7 +506,7 @@
         "three_view_text": "",
         "internal_prompt": "一张赛博朋克雨夜的极高难度光学与文字渲染测试摄影图。画面背景是一家街角拉面馆，招牌上亮着醒目的红色霓虹灯大字“桓信”。地面的积水坑中，完美倒映出了“桓信”这三个字的镜像倒影（文字必须是物理反转的镜像）。画面最前景，一只戴着黑色半透明磨砂战术手套的手，正举着一块全透明的玻璃亚克力身份牌，牌子上用翠绿色LED字体刻着英文“HX-V7”。透过这块全透明的亚克力牌，能看到背景红色霓虹灯光的扭曲折射。文字绝对清晰，倒影与折射的物理规律绝对准确。",
         "manager_settings": "{\"auto_save\":true,\"elements\":{\"selected\":{\"angle\":[\"from_above\",\"close_up\"],\"subject\":[\"princess\"],\"action\":[\"eyes_open\"],\"clothes\":[\"short_dress\",\"loose_sweatpants\",\"crossbody\",\"mittens\"],\"props\":[\"oil_silk_umbrella\"],\"environment\":[\"natural_light\"],\"background\":[\"temple_ruins\"],\"prefix\":[\"macro\"]},\"custom\":{},\"noted\":{},\"rel\":{\"props|oil_silk_umbrella\":\"shoulder\"}},\"preset_texts\":{}}",
-        "xb_image_preset": ""
+        "hx_image_preset": ""
       },
       "color": "#16727c",
       "bgcolor": "#4F0074"
@@ -2018,7 +2018,7 @@
           },
           {
             "id": 29,
-            "type": "XB_VAEDecodeTiledImage",
+            "type": "HX_VAEDecodeTiledImage",
             "pos": [
               1550,
               -250
@@ -2033,7 +2033,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "6e2e3d3ba785fa4cdd9d98b7eed19c72764a8285",
-              "Node name for S&R": "XB_VAEDecodeTiledImage"
+              "Node name for S&R": "HX_VAEDecodeTiledImage"
             },
             "inputs": [
               {
@@ -2102,7 +2102,7 @@
           },
           {
             "id": 31,
-            "type": "XB_SageAttentionAccelerator",
+            "type": "HX_SageAttentionAccelerator",
             "pos": [
               850,
               -590
@@ -2117,7 +2117,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "6e2e3d3ba785fa4cdd9d98b7eed19c72764a8285",
-              "Node name for S&R": "XB_SageAttentionAccelerator"
+              "Node name for S&R": "HX_SageAttentionAccelerator"
             },
             "inputs": [
               {
@@ -2157,7 +2157,7 @@
           },
           {
             "id": 32,
-            "type": "XB_TripleLoraLoaderModelOnly",
+            "type": "HX_TripleLoraLoaderModelOnly",
             "pos": [
               470,
               -590
@@ -2172,7 +2172,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "6e2e3d3ba785fa4cdd9d98b7eed19c72764a8285",
-              "Node name for S&R": "XB_TripleLoraLoaderModelOnly"
+              "Node name for S&R": "HX_TripleLoraLoaderModelOnly"
             },
             "inputs": [
               {
@@ -2267,7 +2267,7 @@
           },
           {
             "id": 33,
-            "type": "XB_ImageParamsMasterMini",
+            "type": "HX_ImageParamsMasterMini",
             "pos": [
               -740,
               20
@@ -2282,7 +2282,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "6e2e3d3ba785fa4cdd9d98b7eed19c72764a8285",
-              "Node name for S&R": "XB_ImageParamsMasterMini"
+              "Node name for S&R": "HX_ImageParamsMasterMini"
             },
             "inputs": [
               {
@@ -2423,7 +2423,7 @@
           },
           {
             "id": 43,
-            "type": "XB_PlaySound",
+            "type": "HX_PlaySound",
             "pos": [
               1610,
               -20
@@ -2440,7 +2440,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "259d54e6e4d94fb65e523dbb2f2e47403022dd73",
-              "Node name for S&R": "XB_PlaySound"
+              "Node name for S&R": "HX_PlaySound"
             },
             "inputs": [
               {

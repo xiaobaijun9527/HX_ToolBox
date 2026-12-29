@@ -1,5 +1,5 @@
 """
-XB-SageAttention Accelerator
+HX-SageAttention Accelerator
 =============================
 保持原版 KJNodes 设计, 仅添加 GPU 信息日志。
 
@@ -47,14 +47,14 @@ def _gpu_label():
         return "Unknown"
 
 _GPU = _gpu_label()
-print(f"[XB-SageAttn] GPU: {_GPU}, Sage节点已就绪")
+print(f"[HX-SageAttn] GPU: {_GPU}, Sage节点已就绪")
 
 
 # ══════════════════════════════════════════════════════════
-#  XB_SageAttentionAccelerator (保持原版设计)
+#  HX_SageAttentionAccelerator (保持原版设计)
 # ══════════════════════════════════════════════════════════
 
-class XB_SageAttentionAccelerator:
+class HX_SageAttentionAccelerator:
     """SageAttention 加速补丁节点。
 
     选项说明:
@@ -98,7 +98,7 @@ class XB_SageAttentionAccelerator:
 
     def patch(self, model, preset):
         if preset == "关闭":
-            print(f"\033[96m[XB-SageAttn]\033[0m: 已关闭, 模型透传 (GPU={_GPU})")
+            print(f"\033[96m[HX-SageAttn]\033[0m: 已关闭, 模型透传 (GPU={_GPU})")
             return (model,)
 
         try:
@@ -108,9 +108,9 @@ class XB_SageAttentionAccelerator:
             return self._apply_patch(model, preset)
         except Exception as e:
             import traceback
-            print(f"\n\033[93m[XB-SageAttn 警告] 节点异常，自动跳过！工作流继续运行。\033[0m")
-            print(f"\033[93m[XB-SageAttn 错误] GPU={_GPU}, preset={preset}\033[0m")
-            print(f"\033[93m[XB-SageAttn 详情]\033[0m {e}")
+            print(f"\n\033[93m[HX-SageAttn 警告] 节点异常，自动跳过！工作流继续运行。\033[0m")
+            print(f"\033[93m[HX-SageAttn 错误] GPU={_GPU}, preset={preset}\033[0m")
+            print(f"\033[93m[HX-SageAttn 详情]\033[0m {e}")
             traceback.print_exc()
             return (model,)
 
@@ -122,7 +122,7 @@ class XB_SageAttentionAccelerator:
         attention_function = attn_mod.get_attention_function(backend_name, None)
 
         if attention_function is None:
-            print(f"\033[93m[XB-SageAttn]\033[0m: '{preset}' 当前不可用 "
+            print(f"\033[93m[HX-SageAttn]\033[0m: '{preset}' 当前不可用 "
                   f"(需 Nvidia/AMD GPU 且安装 comfy_kitchen)，已回退 pytorch attention")
             attention_function = attn_mod.get_attention_function("pytorch")
             preset = "pytorch attention (回退)"
@@ -133,7 +133,7 @@ class XB_SageAttentionAccelerator:
         # 必须用官方 setter: 它会正确传递 container_function (INT8 kernel 依赖)
         m.set_model_optimized_attention(attention_function)
 
-        print(f"\033[96m[XB-SageAttn]\033[0m: 引擎 → \033[92m{preset}\033[0m "
+        print(f"\033[96m[HX-SageAttn]\033[0m: 引擎 → \033[92m{preset}\033[0m "
               f"(官方 ModelAttentionBackend, GPU={_GPU})")
         return m
 
@@ -190,7 +190,7 @@ class XB_SageAttentionAccelerator:
             m.model_options["transformer_options"]["optimized_attention_override"] = \
                 lambda func, *args, **kwargs: attention_sage.__wrapped__(*args, **kwargs)
 
-            print(f"\033[96m[XB-SageAttn]\033[0m: 引擎 → \033[92m自动 (KJNodes auto)\033[0m (GPU={_GPU})")
+            print(f"\033[96m[HX-SageAttn]\033[0m: 引擎 → \033[92m自动 (KJNodes auto)\033[0m (GPU={_GPU})")
             return (m,)
 
         # ── 内置/自定模式：使用指定 sage_config 参数 ──
@@ -316,6 +316,6 @@ class XB_SageAttentionAccelerator:
 
         m.model_options["transformer_options"]["optimized_attention_override"] = attention_override_sage
 
-        print(f"\033[96m[XB-SageAttn]\033[0m: 引擎 → \033[92m{preset}\033[0m (GPU={_GPU})")
+        print(f"\033[96m[HX-SageAttn]\033[0m: 引擎 → \033[92m{preset}\033[0m (GPU={_GPU})")
 
         return (m,)

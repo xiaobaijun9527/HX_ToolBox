@@ -1,6 +1,6 @@
 """
-由 js/xb_image_prompt_preset.js 生成 js/xb_image_prompt_preset_pro.js
-（把「✨ 提示词增强反推」的功能块 _xbr_pro_block.js 注入进去）
+由 js/hx_image_prompt_preset.js 生成 js/hx_image_prompt_preset_pro.js
+（把「✨ 提示词增强反推」的功能块 _hxr_pro_block.js 注入进去）
 
 用法：python _gen_pro_panel.py     （基础面板更新后重跑一次即可）
 """
@@ -11,32 +11,32 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(ROOT, "web", "xb_image_prompt_preset.js")
-BLOCK = os.path.join(_HERE, "_xbr_pro_block.js")
-DST = os.path.join(ROOT, "web", "xb_image_prompt_preset_pro.js")
+SRC = os.path.join(ROOT, "web", "hx_image_prompt_preset.js")
+BLOCK = os.path.join(_HERE, "_hxr_pro_block.js")
+DST = os.path.join(ROOT, "web", "hx_image_prompt_preset_pro.js")
 
 src = io.open(SRC, encoding="utf-8").read()
 block = io.open(BLOCK, encoding="utf-8").read()
 
 patches = [
     # 0. 需要前端 API（模型候选表 / 在线 API 配置读写）
-    ('import { app } from "../../scripts/app.js";\nimport { installNodes2BoxResize } from "./xb_compat.js";',
-     'import { app } from "../../scripts/app.js";\nimport { api } from "../../scripts/api.js";\nimport { installNodes2BoxResize } from "./xb_compat.js";'),
+    ('import { app } from "../../scripts/app.js";\nimport { installNodes2BoxResize } from "./hx_compat.js";',
+     'import { app } from "../../scripts/app.js";\nimport { api } from "../../scripts/api.js";\nimport { installNodes2BoxResize } from "./hx_compat.js";'),
     # 1. 节点类型
-    ('const NODE_TYPE = "XB_ImagePromptPreset";',
-     'const NODE_TYPE = "XB_ImagePromptPresetPro";'),
+    ('const NODE_TYPE = "HX_ImagePromptPreset";',
+     'const NODE_TYPE = "HX_ImagePromptPresetPro";'),
     # 2. 默认配置：加入 LLM 段
     ("""    preset_texts: {},   // 用户改过的预设句（设定词）：{"模式|语言": "文本"}（换模式/换语言不丢）
   };""",
      """    preset_texts: {},   // 用户改过的预设句（设定词）：{"模式|语言": "文本"}（换模式/换语言不丢）
-    llm: xbrLlmDefaults(),          // 融合「✨ 提示词增强反推」的 LLM 配置段
+    llm: hxrLlmDefaults(),          // 融合「✨ 提示词增强反推」的 LLM 配置段
   };"""),
     # 3. 解析：保留 LLM 段（元素面板保存时不会被丢掉）
     ("""  cfg.elements.rel = rel;
   return cfg;
 }""",
      """  cfg.elements.rel = rel;
-  cfg.llm = xbrParseLlm(data.llm);   // 融合「✨ 提示词增强反推」的 LLM 配置段
+  cfg.llm = hxrParseLlm(data.llm);   // 融合「✨ 提示词增强反推」的 LLM 配置段
   return cfg;
 }"""),
     # 4. 隐藏新增内部字段（含：输出语言 / 空latent类型 / 预设模式 —— 都改到弹窗里配置）
@@ -76,7 +76,7 @@ patches = [
     # 6. 按钮区：反推相关 3 个按钮放**第一排**（风格…这八个按钮之上）
     ("""  container.appendChild(btnRow);""",
      """  // 第 1 行按钮（融合「✨ 提示词增强反推」）：🤖 LLM设置 ｜ ✨ 增强预设 ｜ 📖 使用说明
-  container.appendChild(xbrBuildButtonRow(node));
+  container.appendChild(hxrBuildButtonRow(node));
   // 第 2 行：8 个元素分类按钮
   container.appendChild(btnRow);"""),
     # 7. 提示词框块：标题行（复制按钮）+ 参数设定显示（含端口锁定 / 执行回写）
@@ -89,15 +89,15 @@ patches = [
   promptBox.spellcheck = false;
   promptBox.placeholder = "点上方按钮开面板、点选项行加入元素，或直接在这里写提示词…\\n接了「🖼️ 图像」时：这里写的是修改要求，例：把背景换成草地 → 最终只输出修改后的画面提示词\\n「📝 提示词」端口接线后本框锁定";
   // 标题行（左标签 + 右「📋 复制」）+ 参数设定显示（Pro 新增；同时挂上端口锁定与执行回写）
-  const xbrHeadAndInfo = xbrBuildPromptHeader(node, promptBox);
-  container.append(xbrHeadAndInfo[0], promptBox, xbrHeadAndInfo[1]);"""),
+  const hxrHeadAndInfo = hxrBuildPromptHeader(node, promptBox);
+  container.append(hxrHeadAndInfo[0], promptBox, hxrHeadAndInfo[1]);"""),
     # 8. 自动化定位锚点
     ("""  node.__ippSyncPromptBox = syncPromptBoxFromWidget;""",
-     """  node._xbEl = container;   // 调试 / 自动化定位锚点
+     """  node._hxEl = container;   // 调试 / 自动化定位锚点
   node.__ippSyncPromptBox = syncPromptBoxFromWidget;"""),
     # 9. 扩展名不能与基础面板重名（前端会拒绝注册第二个同名扩展）
-    ('  name: "XB.ImagePromptPreset",',
-     '  name: "XB.ImagePromptPresetPro",'),
+    ('  name: "HX.ImagePromptPreset",',
+     '  name: "HX.ImagePromptPresetPro",'),
     # 10. 高度常量：按钮多 1 行（+36）+ 新增「参数设定显示」信息区（116 + 6 间距）
     ("""  const DOM_FIXED_H = 116;  // 按钮区 2 行(66) + 标签(17) + 内边距/间距(≈33)""",
      """  const DOM_FIXED_H = 308;  // Pro：按钮区 3 行(102) + 标签(17) + 信息区(150+6) + 内边距/间距(≈33)"""),
@@ -195,7 +195,7 @@ need = [
     "const skillOpts = [SKILL_NONE_LABEL]",
 ]
 gone = ["const MODE_PANO360", "Treat the subject in the input image as the single source of truth",
-        'xbrSetWidget(node, "io_mode"']
+        'hxrSetWidget(node, "io_mode"']
 
 anchor = "app.registerExtension({"
 if src.count(anchor) != 1:

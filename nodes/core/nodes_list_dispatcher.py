@@ -1,12 +1,12 @@
 """
-XB-ToolBox 列表分发节点
+HX-ToolBox 列表分发节点
 ========================
 上游 STRING 列表输入（接线端口），按行拆分后分发到 N 个输出端口。
 通过"更新输出"按钮动态管理输出数量（最多99个）。
 """
 
 
-class XB_ListDispatcher:
+class HX_ListDispatcher:
     """列表分发 — 列表输入 → 拆行 → 动态输出。"""
 
     MAX_OUTPUTS = 99

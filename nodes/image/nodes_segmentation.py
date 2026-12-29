@@ -1,11 +1,11 @@
 """
-XB-ToolBox 人物分割节点 (ROCm/DirectML 优化)
+HX-ToolBox 人物分割节点 (ROCm/DirectML 优化)
 ============================================
 完全独立，零外部节点依赖。使用 onnxruntime-directml 在 AMD 显卡上 GPU 运行。
 
 配套节点:
-  XB_HumanSegModelLoader  → 加载 ONNX 模型 (文件选择器)
-  XB_HumanSegmentation    → 人物分割 (蒙版 + 抠图)
+  HX_HumanSegModelLoader  → 加载 ONNX 模型 (文件选择器)
+  HX_HumanSegmentation    → 人物分割 (蒙版 + 抠图)
 
 模型下载: https://huggingface.co/briaai/RMBG-1.4
 放入: ComfyUI/models/rembg/u2net_human_seg.onnx
@@ -31,16 +31,16 @@ def _get_ort_session(model_path: str):
 
     providers = ort.get_available_providers()
     if "DmlExecutionProvider" in providers:
-        print(f"[XB-Seg] ✅ DirectML GPU 加速已启用")
+        print(f"[HX-Seg] ✅ DirectML GPU 加速已启用")
         return ort.InferenceSession(model_path, providers=["DmlExecutionProvider"])
     elif "ROCMExecutionProvider" in providers:
-        print(f"[XB-Seg] ✅ ROCm GPU 加速已启用")
+        print(f"[HX-Seg] ✅ ROCm GPU 加速已启用")
         return ort.InferenceSession(model_path, providers=["ROCMExecutionProvider"])
     elif "CUDAExecutionProvider" in providers:
-        print(f"[XB-Seg] ✅ CUDA GPU 加速已启用")
+        print(f"[HX-Seg] ✅ CUDA GPU 加速已启用")
         return ort.InferenceSession(model_path, providers=["CUDAExecutionProvider"])
     else:
-        print(f"[XB-Seg] ⚠️ 未检测到 GPU 加速器，使用 CPU (速度较慢)")
+        print(f"[HX-Seg] ⚠️ 未检测到 GPU 加速器，使用 CPU (速度较慢)")
         return ort.InferenceSession(model_path, providers=["CPUExecutionProvider"])
 
 
@@ -62,9 +62,9 @@ def _postprocess_batch(output: np.ndarray, orig_h: int, orig_w: int, device: tor
 
 
 # ============================================================
-# XB_HumanSegModelLoader — 人物分割模型加载器
+# HX_HumanSegModelLoader — 人物分割模型加载器
 # ============================================================
-class XB_HumanSegModelLoader:
+class HX_HumanSegModelLoader:
     """加载 u2net ONNX 模型，输出给分割节点使用"""
 
     @classmethod
@@ -75,7 +75,7 @@ class XB_HumanSegModelLoader:
             }
         }
 
-    RETURN_TYPES = ("XB_HUMANSEG_MODEL",)
+    RETURN_TYPES = ("HX_HUMANSEG_MODEL",)
     RETURN_NAMES = ("分割模型",)
     FUNCTION = "load"
     CATEGORY = "HX_ToolBox/Segment"
@@ -83,21 +83,21 @@ class XB_HumanSegModelLoader:
     def load(self, model: str):
         model_path = folder_paths.get_full_path_or_raise("rembg", model)
         session = _get_ort_session(model_path)
-        print(f"[XB-Seg] 已加载: {model}")
+        print(f"[HX-Seg] 已加载: {model}")
         return (session,)
 
 
 # ============================================================
-# XB_HumanSegmentation — 人物分割
+# HX_HumanSegmentation — 人物分割
 # ============================================================
-class XB_HumanSegmentation:
+class HX_HumanSegmentation:
     """输入图像 + 分割模型，输出人物蒙版和抠图"""
 
     @classmethod
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "seg_model": ("XB_HUMANSEG_MODEL",),
+                "seg_model": ("HX_HUMANSEG_MODEL",),
                 "image": ("IMAGE",),
             }
         }
@@ -134,4 +134,4 @@ class XB_HumanSegmentation:
         return (mask_stack, cutout_stack)
 
 
-__all__ = ["XB_HumanSegModelLoader", "XB_HumanSegmentation"]
+__all__ = ["HX_HumanSegModelLoader", "HX_HumanSegmentation"]

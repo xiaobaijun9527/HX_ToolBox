@@ -14,19 +14,19 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 NEED_CLEAN = [
     # 示例（将来迁移时取消注释）：
     # "nodes_minimax_h3_ref.py",
-    # "js/xb_minimax_h3_ref.js",
+    # "js/hx_minimax_h3_ref.js",
 
     # 「桓信的工作流」收拢进 hx_workflows/ 之前的旧位置
-    "xb_templates.py",
-    "js/xb_workflow_gallery.js",
-    "js/xb_workflow_gallery.css",
-    "js/xb_icon_dark.png",
-    "js/xb_icon_light.png",
+    "hx_templates.py",
+    "js/hx_workflow_gallery.js",
+    "js/hx_workflow_gallery.css",
+    "js/hx_icon_dark.png",
+    "js/hx_icon_light.png",
 ]
 
 # 需要整目录删除的旧路径
 NEED_CLEAN_DIRS = [
-    "xb_templates",
+    "hx_templates",
     # 工作流数据改成按分类分文件夹后，旧的扁平目录
     "hx_workflows/data",
 ]

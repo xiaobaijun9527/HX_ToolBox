@@ -31,7 +31,7 @@ from comfy.cli_args import args
 from comfy_api.latest import io, ui, InputImpl, Types
 from comfy_extras.nodes_video import CreateVideo, SaveVideo
 
-from ...libs.xb_paths import resolve_filename_prefix
+from ...libs.hx_paths import resolve_filename_prefix
 
 DEFAULT_FPS = 24.0
 MAX_SEGMENTS = 1000
@@ -146,11 +146,11 @@ def _accepts_lq_images(vae):
         return False
 
 
-class XB_BatchSaveVideo(io.ComfyNode):
+class HX_BatchSaveVideo(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="XB_BatchSaveVideo",
+            node_id="HX_BatchSaveVideo",
             display_name="HX-BOX - 🎬 视频批量保存",
             category="HX_ToolBox/Video",
             search_aliases=["batch save video", "视频批量保存", "分段保存", "save video list"],
@@ -199,7 +199,7 @@ class XB_BatchSaveVideo(io.ComfyNode):
                 ),
                 io.String.Input(
                     "filename_prefix",
-                    default="video/XB_Batch",
+                    default="video/HX_Batch",
                     display_name="文件名前缀",
                     tooltip="保存到 output 目录下的路径前缀，序号自动递增。",
                 ),
@@ -254,13 +254,13 @@ class XB_BatchSaveVideo(io.ComfyNode):
     # ------------------------------------------------------------------
     @classmethod
     def execute(cls, samples=None, vae=None, images=None, audio=None,
-                fps=DEFAULT_FPS, filename_prefix="video/XB_Batch", detail=1.0,
+                fps=DEFAULT_FPS, filename_prefix="video/HX_Batch", detail=1.0,
                 bit_depth="auto", color_space="sRGB", chroma_subsampling="auto", format="auto"):
         sample_list = _as_list(samples)
         image_list = _as_list(images)
         audio_list = _as_list(audio)
         vae_obj = _pick_scalar(vae, 0)
-        prefix = _pick_scalar(filename_prefix, 0, "video/XB_Batch") or "video/XB_Batch"
+        prefix = _pick_scalar(filename_prefix, 0, "video/HX_Batch") or "video/HX_Batch"
         bit_depth = _pick_scalar(bit_depth, 0, "auto")
         color_space = _pick_scalar(color_space, 0, "sRGB")
         chroma = _pick_scalar(chroma_subsampling, 0, "auto")

@@ -23,7 +23,7 @@ from .nodes_batch_save_video import (
     _as_list,
     _pick_scalar,
     _resolve_save_settings,
-    XB_BatchSaveVideo,
+    HX_BatchSaveVideo,
 )
 
 # 深拷贝一份，避免与保存节点共用同一个 input 对象
@@ -55,11 +55,11 @@ def _saved_result(path):
         return None
 
 
-class XB_BatchVideoMerge(io.ComfyNode):
+class HX_BatchVideoMerge(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="XB_BatchVideoMerge",
+            node_id="HX_BatchVideoMerge",
             display_name="HX-BOX - 🎬 视频批量拼接",
             category="HX_ToolBox/Video",
             search_aliases=["batch video merge", "视频批量拼接", "拼接视频", "concat video"],
@@ -89,7 +89,7 @@ class XB_BatchVideoMerge(io.ComfyNode):
                 ),
                 io.String.Input(
                     "filename_prefix",
-                    default="video/XB_Merged",
+                    default="video/HX_Merged",
                     display_name="文件名前缀",
                     tooltip="完整视频保存到 output 目录下的路径前缀，序号自动递增。",
                 ),
@@ -111,7 +111,7 @@ class XB_BatchVideoMerge(io.ComfyNode):
     # ------------------------------------------------------------------
     @classmethod
     def execute(cls, videos=None, merge=True, keep_segments=True,
-                filename_prefix="video/XB_Merged", format="auto"):
+                filename_prefix="video/HX_Merged", format="auto"):
         video_list = _as_list(videos)
         if len(video_list) == 1 and isinstance(video_list[0], (list, tuple)):
             video_list = _as_list(video_list[0])       # 保险：万一被多包一层
@@ -120,7 +120,7 @@ class XB_BatchVideoMerge(io.ComfyNode):
 
         merge = bool(_pick_scalar(merge, 0, True))
         keep_segments = bool(_pick_scalar(keep_segments, 0, True))
-        prefix = _pick_scalar(filename_prefix, 0, "video/XB_Merged") or "video/XB_Merged"
+        prefix = _pick_scalar(filename_prefix, 0, "video/HX_Merged") or "video/HX_Merged"
         format_name, _, _ = _resolve_save_settings(_pick_scalar(format, 0, "auto"))
 
         segment_paths = [p for p in (_video_path(v) for v in video_list) if p]
@@ -172,7 +172,7 @@ class XB_BatchVideoMerge(io.ComfyNode):
                 target,
                 format=Types.VideoContainer(format_name),
                 codec=Types.VideoCodec.AUTO,
-                metadata=XB_BatchSaveVideo._metadata(),
+                metadata=HX_BatchSaveVideo._metadata(),
             )
             del merged
             gc.collect()

@@ -23,9 +23,9 @@ DEFAULT_FPS = 24.0
 
 
 # ============================================================
-# XB_VideoSliceSegment — 既是 IMAGE 张量，又是 VIDEO 的切片段
+# HX_VideoSliceSegment — 既是 IMAGE 张量，又是 VIDEO 的切片段
 # ============================================================
-class XB_VideoSliceSegment(torch.Tensor):
+class HX_VideoSliceSegment(torch.Tensor):
     """一段视频切片：当作 IMAGE 用时是 (帧数, 高, 宽, 通道) 张量；当作 VIDEO 用时走 VideoInput 接口。"""
 
     _frame_rate = Fraction(int(DEFAULT_FPS))
@@ -34,9 +34,9 @@ class XB_VideoSliceSegment(torch.Tensor):
 
     # ── 构造 ────────────────────────────────────────────────
     @staticmethod
-    def wrap(images: torch.Tensor, frame_rate: Fraction, audio=None) -> "XB_VideoSliceSegment":
+    def wrap(images: torch.Tensor, frame_rate: Fraction, audio=None) -> "HX_VideoSliceSegment":
         plain = images.as_subclass(torch.Tensor) if isinstance(images, torch.Tensor) else images
-        obj = torch.Tensor._make_subclass(XB_VideoSliceSegment, plain, False)
+        obj = torch.Tensor._make_subclass(HX_VideoSliceSegment, plain, False)
         obj._frame_rate = frame_rate
         obj._audio = audio
         obj._video = InputImpl.VideoFromComponents(
@@ -173,13 +173,13 @@ def _decode_range(value, start_seconds: float, duration_seconds: float):
 
 
 # ============================================================
-# XB_BatchVideoSlice — 视频批量切片
+# HX_BatchVideoSlice — 视频批量切片
 # ============================================================
-class XB_BatchVideoSlice(io.ComfyNode):
+class HX_BatchVideoSlice(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="XB_BatchVideoSlice",
+            node_id="HX_BatchVideoSlice",
             display_name="HX-BOX - 🎬 视频批量切片",
             category="HX_ToolBox/Video",
             search_aliases=["split video", "视频切片", "批量切片", "trim video", "视频分段"],
@@ -280,7 +280,7 @@ class XB_BatchVideoSlice(io.ComfyNode):
                     continue
                 frames, sound, seg_rate = comp
                 seg_frame_rate = Fraction(seg_rate).limit_denominator(1000000) if seg_rate else frame_rate
-                segments.append(XB_VideoSliceSegment.wrap(frames, seg_frame_rate, sound))
+                segments.append(HX_VideoSliceSegment.wrap(frames, seg_frame_rate, sound))
                 images_out.append(frames)
                 audio_out.append(sound)
                 fps_out.append(float(seg_frame_rate))
@@ -303,7 +303,7 @@ class XB_BatchVideoSlice(io.ComfyNode):
                 end = min(begin + seg_frames, total_frames)
                 chunk = images[begin:end]
                 sound = _slice_audio(audio, begin / rate, (end - begin) / rate)
-                segments.append(XB_VideoSliceSegment.wrap(chunk, frame_rate, sound))
+                segments.append(HX_VideoSliceSegment.wrap(chunk, frame_rate, sound))
                 images_out.append(chunk)
                 audio_out.append(sound)
                 fps_out.append(float(frame_rate))

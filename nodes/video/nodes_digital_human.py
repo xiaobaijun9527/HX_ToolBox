@@ -1,5 +1,5 @@
 """
-XB-ToolBox 数字人参数调节节点
+HX-ToolBox 数字人参数调节节点
 ==============================
 融合「视频参数大全」与「音频切片」节点，
 为数字人推理提供一站式的参数管理与音频预处理。
@@ -14,9 +14,9 @@ from ..audio.nodes_audio_slicer import _load_audio_file, _make_audio, _snap_4n1
 
 
 # ============================================================
-# XB_DigitalHumanParams_Single — 数字人参数调节（单人）
+# HX_DigitalHumanParams_Single — 数字人参数调节（单人）
 # ============================================================
-class XB_DigitalHumanParams_Single:
+class HX_DigitalHumanParams_Single:
     """融合「视频参数大全」的画幅/分辨率/帧率引擎与「音频切片V1」的音频截取。
     输出宽高、帧率、总帧数、切片音频，可直接对接单人数字人推理管线。"""
 
@@ -31,13 +31,13 @@ class XB_DigitalHumanParams_Single:
 
         return {
             "required": {
-                # ── 视频参数区（来自 XB_VideoParamsMaster）──
+                # ── 视频参数区（来自 HX_VideoParamsMaster）──
                 "aspect_ratio": (["Free", "1:1", "16:9", "9:16", "4:3", "3:4", "21:9", "2:3", "3:2", "16:9 (LTX)", "9:16 (LTX)", "4:3 (LTX)", "3:4 (LTX)"], {"default": "Free"}),
                 "width": ("INT", {"default": 480, "min": 64, "max": 8192, "step": 16}),
                 "height": ("INT", {"default": 832, "min": 64, "max": 8192, "step": 16}),
                 "fps": ("INT", {"default": 25, "min": 1, "max": 120, "step": 1}),
                 "fps_float": ("FLOAT", {"default": 25.0, "min": 1.0, "max": 120.0, "step": 0.01}),
-                # ── 音频区（来自 XB_AudioSlicerV1）──
+                # ── 音频区（来自 HX_AudioSlicerV1）──
                 "audio": (audio_files,),
                 "start_time": ("FLOAT", {"default": 0.00, "min": 0.00, "max": 99999.00, "step": 0.01}),
                 "end_time":   ("FLOAT", {"default": 10.00, "min": 0.00, "max": 99999.00, "step": 0.01}),
@@ -56,7 +56,7 @@ class XB_DigitalHumanParams_Single:
 
     def process(self, aspect_ratio, width, height, fps, fps_float,
                 audio, start_time, end_time, duration_display):
-        # ── 1. 视频参数处理（来自 XB_VideoParamsMaster）──
+        # ── 1. 视频参数处理（来自 HX_VideoParamsMaster）──
         final_fps = int(round(fps))
 
         if "Free" in aspect_ratio:
@@ -82,7 +82,7 @@ class XB_DigitalHumanParams_Single:
                 safe_h = max(step, round(height / step) * step)
                 safe_w = max(step, round((safe_h * target_ratio) / step) * step)
 
-        # ── 2. 音频切片处理（来自 XB_AudioSlicerV1）──
+        # ── 2. 音频切片处理（来自 HX_AudioSlicerV1）──
         if audio == "none":
             sliced_audio = _make_audio(torch.zeros((1, 1), dtype=torch.float32), 44100)
             total_frames = 0
@@ -131,9 +131,9 @@ class XB_DigitalHumanParams_Single:
 
 
 # ============================================================
-# XB_DigitalHumanParams_Dual — 数字人参数调节（双人）
+# HX_DigitalHumanParams_Dual — 数字人参数调节（双人）
 # ============================================================
-class XB_DigitalHumanParams_Dual:
+class HX_DigitalHumanParams_Dual:
     """融合「视频参数大全」的画幅/分辨率/帧率引擎与「音频切片V3」的双轨混音。
     支持静音消音、接力/重叠合并，输出可直接对接双人数字人推理管线。"""
 
@@ -148,13 +148,13 @@ class XB_DigitalHumanParams_Dual:
 
         return {
             "required": {
-                # ── 视频参数区（来自 XB_VideoParamsMaster）──
+                # ── 视频参数区（来自 HX_VideoParamsMaster）──
                 "aspect_ratio": (["Free", "1:1", "16:9", "9:16", "4:3", "3:4", "21:9", "2:3", "3:2", "16:9 (LTX)", "9:16 (LTX)", "4:3 (LTX)", "3:4 (LTX)"], {"default": "Free"}),
                 "width": ("INT", {"default": 480, "min": 64, "max": 8192, "step": 16}),
                 "height": ("INT", {"default": 832, "min": 64, "max": 8192, "step": 16}),
                 "fps": ("INT", {"default": 24, "min": 1, "max": 120, "step": 1}),
                 "fps_float": ("FLOAT", {"default": 24.0, "min": 1.0, "max": 120.0, "step": 0.01}),
-                # ── 音频区（来自 XB_AudioSlicerV3）──
+                # ── 音频区（来自 HX_AudioSlicerV3）──
                 "audio1": (audio_files,),
                 "start1": ("FLOAT", {"default": 0.0, "min": 0.0, "max": 3600.0, "step": 0.01}),
                 "end1": ("FLOAT", {"default": 10.0, "min": 0.0, "max": 3600.0, "step": 0.01}),
@@ -234,7 +234,7 @@ class XB_DigitalHumanParams_Dual:
                 audio1, start1, end1, mute_count1, mutes1_data,
                 audio2, start2, end2, mute_count2, mutes2_data,
                 merge_mode, total_display):
-        # ── 1. 视频参数处理（来自 XB_VideoParamsMaster）──
+        # ── 1. 视频参数处理（来自 HX_VideoParamsMaster）──
         final_fps = int(round(fps))
 
         if "Free" in aspect_ratio:
@@ -260,7 +260,7 @@ class XB_DigitalHumanParams_Dual:
                 safe_h = max(step, round(height / step) * step)
                 safe_w = max(step, round((safe_h * target_ratio) / step) * step)
 
-        # ── 2. 双轨音频处理（来自 XB_AudioSlicerV3）──
+        # ── 2. 双轨音频处理（来自 HX_AudioSlicerV3）──
         a1, d1f = self._load(audio1)
         a2, d2f = self._load(audio2)
         sr = 44100

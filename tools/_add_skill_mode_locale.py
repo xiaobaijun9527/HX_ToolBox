@@ -31,7 +31,7 @@ for lang, (add, anchor) in PLAN.items():
     obj = json.loads(new)  # 改后必须仍合法
     if hit != 2:
         raise SystemExit("%s: 插入点数量异常 %d" % (lang, hit))
-    for node in ("XB_ImagePromptPresetPro", "XB_QwenPromptPreset"):
+    for node in ("HX_ImagePromptPresetPro", "HX_QwenPromptPreset"):
         assert obj[node]["inputs"]["skill_mode"]["name"], (lang, node)
     with io.open(path, "w", encoding="utf-8", newline="") as f:
         f.write(new)

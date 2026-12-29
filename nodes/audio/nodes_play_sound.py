@@ -1,5 +1,5 @@
 """
-XB-PlaySound — 播放声音节点
+HX-PlaySound — 播放声音节点
 ============================
 复刻自 ComfyUI-Custom-Scripts (pysssss) 的 PlaySound 节点，完全独立运行。
 
@@ -34,10 +34,10 @@ ANY = _AnyType("*")
 
 
 # ══════════════════════════════════════════════════════════
-#  XB_PlaySound
+#  HX_PlaySound
 # ══════════════════════════════════════════════════════════
 
-class XB_PlaySound:
+class HX_PlaySound:
     """播放声音 — 工作流执行提示音。"""
 
     @classmethod
@@ -84,9 +84,9 @@ class XB_PlaySound:
 # ══════════════════════════════════════════════════════════
 
 NODE_CLASS_MAPPINGS = {
-    "XB_PlaySound": XB_PlaySound,
+    "HX_PlaySound": HX_PlaySound,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_PlaySound": "HX-BOX - 🔊 播放声音",
+    "HX_PlaySound": "HX-BOX - 🔊 播放声音",
 }

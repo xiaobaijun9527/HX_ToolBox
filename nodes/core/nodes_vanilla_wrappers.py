@@ -53,7 +53,7 @@ def _safe_call(target_func, **kwargs):
         else:
             dropped[k] = v
     if dropped:
-        print(f"[XB_Wrapper] 旧版 ComfyUI 不支持参数 {list(dropped.keys())}，已自动跳过")
+        print(f"[HX_Wrapper] 旧版 ComfyUI 不支持参数 {list(dropped.keys())}，已自动跳过")
     return target_func(**accepted), dropped
 
 
@@ -62,52 +62,52 @@ def _safe_call(target_func, **kwargs):
 # 外部拿不到，这里在上游 hook 住它的 __init__/reset 以取得引用。
 # ───────────────────────────────────────────────────────────────
 
-_XB_EXECUTOR = None
+_HX_EXECUTOR = None
 
 
 def _install_executor_hook():
-    global _XB_EXECUTOR
+    global _HX_EXECUTOR
     try:
         from execution import PromptExecutor
     except Exception:
         return False
-    if getattr(PromptExecutor, "_xb_hooked", False):
+    if getattr(PromptExecutor, "_hx_hooked", False):
         return True
 
     orig_init = PromptExecutor.__init__
     orig_reset = PromptExecutor.reset
 
-    def _xb_init(self, *args, **kwargs):
-        global _XB_EXECUTOR
+    def _hx_init(self, *args, **kwargs):
+        global _HX_EXECUTOR
         orig_init(self, *args, **kwargs)
-        _XB_EXECUTOR = self
+        _HX_EXECUTOR = self
 
-    def _xb_reset(self, *args, **kwargs):
-        global _XB_EXECUTOR
-        _XB_EXECUTOR = self
+    def _hx_reset(self, *args, **kwargs):
+        global _HX_EXECUTOR
+        _HX_EXECUTOR = self
         return orig_reset(self, *args, **kwargs)
 
-    PromptExecutor.__init__ = _xb_init
-    PromptExecutor.reset = _xb_reset
-    PromptExecutor._xb_hooked = True
+    PromptExecutor.__init__ = _hx_init
+    PromptExecutor.reset = _hx_reset
+    PromptExecutor._hx_hooked = True
     return True
 
 
 def _get_executor():
     """取当前 PromptExecutor；取不到返回 None（清理降级为 L2 行为）。"""
-    global _XB_EXECUTOR
-    if _XB_EXECUTOR is not None:
-        return _XB_EXECUTOR
+    global _HX_EXECUTOR
+    if _HX_EXECUTOR is not None:
+        return _HX_EXECUTOR
     _install_executor_hook()
-    if _XB_EXECUTOR is not None:
-        return _XB_EXECUTOR
+    if _HX_EXECUTOR is not None:
+        return _HX_EXECUTOR
     try:
         import sys
         for frame in list(sys._current_frames().values()):
             while frame is not None:
                 for value in frame.f_locals.values():
                     if type(value).__name__ == "PromptExecutor":
-                        _XB_EXECUTOR = value
+                        _HX_EXECUTOR = value
                         return value
                 frame = frame.f_back
     except Exception:
@@ -205,7 +205,7 @@ def _execute_cleanup(level: str, label: str = ""):
       L3【卸载全量模型】→ L2 + 断开模型强引用 + cleanup_models/gc：模型对象被销毁，
                           显存与内存两侧的占用都交还，下次需要时从磁盘重新加载
     """
-    prefix = f"[XB_Wrapper{':'+label if label else ''}]"
+    prefix = f"[HX_Wrapper{':'+label if label else ''}]"
     if level not in ("卸载显存模型", "卸载全量模型"):
         return
 
@@ -298,7 +298,7 @@ def _encode_whole_if_single_tile(vae, pixels, tile_size):
 # 采样器 Wrapper 节点
 # ═══════════════════════════════════════════════════════════════
 
-class XB_KSampler:
+class HX_KSampler:
     """原版 KSampler 套皮 — 仅注入清理，参数零改动"""
 
     @classmethod
@@ -317,7 +317,7 @@ class XB_KSampler:
         return nodes.KSampler().sample(**kwargs)
 
 
-class XB_KSamplerAdvanced:
+class HX_KSamplerAdvanced:
     """原版 KSamplerAdvanced 套皮 — 仅注入清理，参数零改动"""
 
     @classmethod
@@ -336,7 +336,7 @@ class XB_KSamplerAdvanced:
         return nodes.KSamplerAdvanced().sample(**kwargs)
 
 
-class XB_SamplerCustom:
+class HX_SamplerCustom:
     """原版 SamplerCustom 套皮 — 仅注入清理，参数零改动"""
 
     @classmethod
@@ -356,7 +356,7 @@ class XB_SamplerCustom:
         return _ncs.SamplerCustom.sample(**kwargs)
 
 
-class XB_SamplerCustomAdvanced:
+class HX_SamplerCustomAdvanced:
     """原版 SamplerCustomAdvanced 套皮 — 仅注入清理，参数零改动"""
 
     @classmethod
@@ -380,7 +380,7 @@ class XB_SamplerCustomAdvanced:
 # VAE 解码器 Wrapper 节点
 # ═══════════════════════════════════════════════════════════════
 
-class XB_VAEDecode:
+class HX_VAEDecode:
     """原版 VAEDecode 套皮 — 仅注入清理，参数零改动"""
 
     @classmethod
@@ -399,7 +399,7 @@ class XB_VAEDecode:
         return nodes.VAEDecode().decode(**kwargs)
 
 
-class XB_VAEDecodeTiled:
+class HX_VAEDecodeTiled:
     """原版 VAEDecodeTiled 套皮 — 仅注入清理，参数零改动"""
 
     @classmethod
@@ -422,7 +422,7 @@ class XB_VAEDecodeTiled:
         return nodes.VAEDecodeTiled().decode(**kwargs)
 
 
-class XB_VAEDecodeTiledImage:
+class HX_VAEDecodeTiledImage:
     """原版 VAEDecodeTiled 图片专用套皮 — 仅空间分块，无时间维度"""
 
     @classmethod
@@ -458,7 +458,7 @@ class XB_VAEDecodeTiledImage:
         return result
 
 
-class XB_VAEEncode:
+class HX_VAEEncode:
     """原版 VAEEncode 套皮 — 仅注入清理，参数零改动"""
 
     @classmethod
@@ -477,7 +477,7 @@ class XB_VAEEncode:
         return nodes.VAEEncode().encode(**kwargs)
 
 
-class XB_VAEEncodeTiled:
+class HX_VAEEncodeTiled:
     """原版 VAEEncodeTiled 套皮 — 仅注入清理，参数零改动"""
 
     @classmethod
@@ -496,7 +496,7 @@ class XB_VAEEncodeTiled:
         return nodes.VAEEncodeTiled().encode(**kwargs)
 
 
-class XB_VAEEncodeTiledImage:
+class HX_VAEEncodeTiledImage:
     """原版 VAEEncodeTiled 图片专用套皮 — 仅空间分块，无时间维度"""
 
     @classmethod
@@ -530,7 +530,7 @@ class XB_VAEEncodeTiledImage:
         return result
 
 
-class XB_VAEEncodeForInpaint:
+class HX_VAEEncodeForInpaint:
     """原版 VAEEncodeForInpaint 套皮 — 仅注入清理，参数零改动"""
 
     @classmethod
@@ -556,7 +556,7 @@ class XB_VAEEncodeForInpaint:
 
 
 class _AliasVAEDecodeTemporal:
-    """别名: XB_ROCmVAEDecodeTemporal — tile→tile_size, t_tile→temporal_size, t_overlap→temporal_overlap"""
+    """别名: HX_ROCmVAEDecodeTemporal — tile→tile_size, t_tile→temporal_size, t_overlap→temporal_overlap"""
     @classmethod
     def INPUT_TYPES(cls):
         return {"required": {
@@ -591,36 +591,36 @@ class _AliasVAEDecodeTemporal:
 # ═══════════════════════════════════════════════════════════════
 
 NODE_CLASS_MAPPINGS = {
-    "XB_KSampler": XB_KSampler,
-    "XB_KSamplerAdvanced": XB_KSamplerAdvanced,
-    "XB_VAEDecode": XB_VAEDecode,
-    "XB_VAEDecodeTiled": XB_VAEDecodeTiled,
-    "XB_VAEDecodeTiledImage": XB_VAEDecodeTiledImage,
-    "XB_VAEEncode": XB_VAEEncode,
-    "XB_VAEEncodeTiled": XB_VAEEncodeTiled,
-    "XB_VAEEncodeTiledImage": XB_VAEEncodeTiledImage,
-    "XB_VAEEncodeForInpaint": XB_VAEEncodeForInpaint,
+    "HX_KSampler": HX_KSampler,
+    "HX_KSamplerAdvanced": HX_KSamplerAdvanced,
+    "HX_VAEDecode": HX_VAEDecode,
+    "HX_VAEDecodeTiled": HX_VAEDecodeTiled,
+    "HX_VAEDecodeTiledImage": HX_VAEDecodeTiledImage,
+    "HX_VAEEncode": HX_VAEEncode,
+    "HX_VAEEncodeTiled": HX_VAEEncodeTiled,
+    "HX_VAEEncodeTiledImage": HX_VAEEncodeTiledImage,
+    "HX_VAEEncodeForInpaint": HX_VAEEncodeForInpaint,
 }
 
 # 仅在 comfy_extras 可用时注册自定义采样器
 if _ncs is not None:
-    NODE_CLASS_MAPPINGS["XB_SamplerCustom"] = XB_SamplerCustom
-    NODE_CLASS_MAPPINGS["XB_SamplerCustomAdvanced"] = XB_SamplerCustomAdvanced
+    NODE_CLASS_MAPPINGS["HX_SamplerCustom"] = HX_SamplerCustom
+    NODE_CLASS_MAPPINGS["HX_SamplerCustomAdvanced"] = HX_SamplerCustomAdvanced
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_KSampler": "XB-采样器（原版优化）",
-    "XB_KSamplerAdvanced": "XB-高级采样器（原版优化）",
-    "XB_VAEDecode": "XB-VAE解码（原版优化）",
-    "XB_VAEDecodeTiled": "XB-VAE分块解码（原版优化）",
-    "XB_VAEDecodeTiledImage": "XB-VAE解码（原版优化）",
-    "XB_VAEEncode": "XB-VAE编码（原版优化）",
-    "XB_VAEEncodeTiled": "XB-VAE分块编码（原版优化）",
-    "XB_VAEEncodeTiledImage": "XB-VAE分块编码·图片（原版优化）",
-    "XB_VAEEncodeForInpaint": "XB-VAE修补编码（原版优化）",
+    "HX_KSampler": "HX-采样器（原版优化）",
+    "HX_KSamplerAdvanced": "HX-高级采样器（原版优化）",
+    "HX_VAEDecode": "HX-VAE解码（原版优化）",
+    "HX_VAEDecodeTiled": "HX-VAE分块解码（原版优化）",
+    "HX_VAEDecodeTiledImage": "HX-VAE解码（原版优化）",
+    "HX_VAEEncode": "HX-VAE编码（原版优化）",
+    "HX_VAEEncodeTiled": "HX-VAE分块编码（原版优化）",
+    "HX_VAEEncodeTiledImage": "HX-VAE分块编码·图片（原版优化）",
+    "HX_VAEEncodeForInpaint": "HX-VAE修补编码（原版优化）",
 }
 if _ncs is not None:
-    NODE_DISPLAY_NAME_MAPPINGS["XB_SamplerCustom"] = "XB-自定义采样器（原版优化）"
-    NODE_DISPLAY_NAME_MAPPINGS["XB_SamplerCustomAdvanced"] = "XB-自定义高级采样器（原版优化）"
+    NODE_DISPLAY_NAME_MAPPINGS["HX_SamplerCustom"] = "HX-自定义采样器（原版优化）"
+    NODE_DISPLAY_NAME_MAPPINGS["HX_SamplerCustomAdvanced"] = "HX-自定义高级采样器（原版优化）"
 
 # 尽早 hook 住 PromptExecutor，供「卸载全量模型」断开模型强引用使用
 _install_executor_hook()

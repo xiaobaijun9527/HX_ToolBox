@@ -7,9 +7,9 @@
   · 词写一次就唱一次，重复副歌必须把词再写一遍。
 
 节点只输出一路 lyrics，直接接官方 Generate ABC / Generate Music 的 lyrics 输入。
-段落标签面板在 web/xb_ace_lyrics.js 里，按钮带 `[官方]` / `[社区]` 徽标。
+段落标签面板在 web/hx_ace_lyrics.js 里，按钮带 `[官方]` / `[社区]` 徽标。
 
-CATEGORY: XB/ACE
+CATEGORY: HX/ACE
 """
 
 try:
@@ -20,7 +20,7 @@ except ImportError:  # 以文件方式直接加载时的兜底
 TAG_LIST = [section_tag_english(tag) for tag in SECTION_TAGS]
 
 
-class XB_AceLyrics:
+class HX_AceLyrics:
     """ACE 歌词 — 段落标签 + 编曲注记"""
 
     @classmethod
@@ -46,11 +46,11 @@ class XB_AceLyrics:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("lyrics",)
     FUNCTION = "build"
-    CATEGORY = "XB/ACE"
+    CATEGORY = "HX/ACE"
 
     def build(self, lyrics_text):
         return (lyrics_text,)
 
 
-NODE_CLASS_MAPPINGS = {"XB_AceLyrics": XB_AceLyrics}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceLyrics": "HX-BOX - 🎵 ACE 歌词"}
+NODE_CLASS_MAPPINGS = {"HX_AceLyrics": HX_AceLyrics}
+NODE_DISPLAY_NAME_MAPPINGS = {"HX_AceLyrics": "HX-BOX - 🎵 ACE 歌词"}

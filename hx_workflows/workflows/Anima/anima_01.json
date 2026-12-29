@@ -6,7 +6,7 @@
   "nodes": [
     {
       "id": 7,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         2620,
         30
@@ -27,7 +27,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "75a7af8c69a8f7e1b98e265539bd0bb0a56fd95d",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 37,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -41,14 +41,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 9,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         1180,
         -200
@@ -69,7 +69,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "75a7af8c69a8f7e1b98e265539bd0bb0a56fd95d",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 211,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -83,7 +83,7 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
@@ -150,7 +150,7 @@
     },
     {
       "id": 45,
-      "type": "XB_ImagePromptPreset",
+      "type": "HX_ImagePromptPreset",
       "pos": [
         1200,
         130
@@ -259,7 +259,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "21eb17f086bbb64708a0716e2efeb03fa25bfba2",
-        "Node name for S&R": "XB_ImagePromptPreset"
+        "Node name for S&R": "HX_ImagePromptPreset"
       },
       "widgets_values": [
         "Anima",
@@ -285,7 +285,7 @@
         "batch_size": 1,
         "internal_prompt": "(masterpiece, best quality, very aesthetic, ultra detailed), intricate details, 4k, aausagi, long hair, double bun, twintails, parted bangs, tiara, earrings, blue eyes, red choker, blue sailor collar, red bow, white shirt, elbow gloves, white gloves, blue skirt, standing, cowboy shot, city, outdoors, night, moon, milky way, reaching out, smile.",
         "manager_settings": "",
-        "xb_image_preset": ""
+        "hx_image_preset": ""
       },
       "color": "#16727c",
       "bgcolor": "#4F0074"
@@ -905,7 +905,7 @@
           },
           {
             "id": 64,
-            "type": "XB_TripleLoraLoaderModelOnly",
+            "type": "HX_TripleLoraLoaderModelOnly",
             "pos": [
               510,
               1350
@@ -992,7 +992,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "35a6c6388058434d0b3a5cb64b39677726a729d5",
-              "Node name for S&R": "XB_TripleLoraLoaderModelOnly"
+              "Node name for S&R": "HX_TripleLoraLoaderModelOnly"
             },
             "widgets_values": [
               "Anima\\anima-turbo-lora-v0.2.safetensors",
@@ -1077,7 +1077,7 @@
           },
           {
             "id": 66,
-            "type": "XB_SageAttentionAccelerator",
+            "type": "HX_SageAttentionAccelerator",
             "pos": [
               510,
               1630
@@ -1119,7 +1119,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "2b291a666b781c0b10117bc51e5edf286ffda5a5",
-              "Node name for S&R": "XB_SageAttentionAccelerator",
+              "Node name for S&R": "HX_SageAttentionAccelerator",
               "aux_id": "WJLUOXIAO/HX_ToolBox"
             },
             "widgets_values": [
@@ -1456,7 +1456,7 @@
           },
           {
             "id": 53,
-            "type": "XB_PlaySound",
+            "type": "HX_PlaySound",
             "pos": [
               1520,
               1400
@@ -1518,7 +1518,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "7058d1613c09977817f62bf226065ff90d55cb61",
-              "Node name for S&R": "XB_PlaySound"
+              "Node name for S&R": "HX_PlaySound"
             },
             "widgets_values": [
               "always",
@@ -1535,7 +1535,7 @@
           },
           {
             "id": 54,
-            "type": "XB_VAEDecodeTiledImage",
+            "type": "HX_VAEDecodeTiledImage",
             "pos": [
               1480,
               1180
@@ -1602,7 +1602,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "35a6c6388058434d0b3a5cb64b39677726a729d5",
-              "Node name for S&R": "XB_VAEDecodeTiledImage"
+              "Node name for S&R": "HX_VAEDecodeTiledImage"
             },
             "widgets_values": [
               1920,

@@ -16,7 +16,7 @@ HX_ToolBox - 超级复合节点 (Super Composite Nodes)
 """
 
 
-class XB_BerniniPromptRouter:
+class HX_BerniniPromptRouter:
     """
     Bernini 超级提示词路由节点
     ============================
@@ -100,7 +100,7 @@ class XB_BerniniPromptRouter:
         return (final_prompt,)
 
 
-class XB_K2StyleRouter:
+class HX_K2StyleRouter:
     """
     K2 风格切换路由节点
     ====================

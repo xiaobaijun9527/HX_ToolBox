@@ -6,7 +6,7 @@ _SCALE_METHODS = ["lanczos", "bilinear", "bicubic", "nearest-exact", "area"]
 _CROP_MODES = ["center", "disabled"]
 
 
-class XB_MSR:
+class HX_MSR:
     """多图合成帧序列节点 - 纯 PyTorch 零损耗重构版"""
 
     @classmethod
@@ -46,7 +46,7 @@ class XB_MSR:
                 images.append(img)
 
         if not images:
-            raise ValueError("【XB_MSR 报错】至少需要连接一张图片输入！")
+            raise ValueError("【HX_MSR 报错】至少需要连接一张图片输入！")
 
         # 2. 统一尺寸 — 纯 PyTorch，零损耗
         processed_frames = []
@@ -72,9 +72,9 @@ class XB_MSR:
 
 
 NODE_CLASS_MAPPINGS = {
-    "XB_MSR": XB_MSR,
+    "HX_MSR": HX_MSR,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_MSR": "HX-BOX - 🎞️ MSR 多图合成帧序列",
+    "HX_MSR": "HX-BOX - 🎞️ MSR 多图合成帧序列",
 }

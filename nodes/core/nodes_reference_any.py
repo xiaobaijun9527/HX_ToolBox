@@ -1,5 +1,5 @@
 """
-XB-ToolBox 引用任意节点
+HX-ToolBox 引用任意节点
 ========================
 融合 rgthree Fast Muter + Any Switch 的功能。
 JS 端管理动态槽位和单选开关，Python 端直通选中的数据。
@@ -39,7 +39,7 @@ class FlexibleOptionalInputType(dict):
 any_type = AnyType("*")
 
 
-class XB_ReferenceAny:
+class HX_ReferenceAny:
     """引用任意 — 动态输入槽，下拉菜单选择活跃的上游节点。
     - 下拉菜单"选择"：手动选择
     - "选择"端口可通过 defaultInput 接受上游 STRING 来控制选择"""

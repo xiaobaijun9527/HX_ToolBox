@@ -89,7 +89,7 @@ def _error_report(title: str, error: Exception, extra: str = "") -> str:
     return "\n".join(body) + f"\n{DISCLAIMER}"
 
 
-class XB_YuE2Transcription:
+class HX_YuE2Transcription:
     """YuE2 转谱导入 — 读取 SheetSage2 的 score.abc / events.json 并校验"""
 
     @classmethod

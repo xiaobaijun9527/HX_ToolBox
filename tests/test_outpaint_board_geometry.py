@@ -1,4 +1,4 @@
-"""CPU regression tests for XB_OutpaintBoard; no ComfyUI installation or GPU needed.
+"""CPU regression tests for HX_OutpaintBoard; no ComfyUI installation or GPU needed.
 
 Run: python -m unittest discover -s tests -p 'test_outpaint_board_geometry.py' -v
 Requires torch only (the node module deliberately avoids ComfyUI imports).
@@ -12,7 +12,7 @@ import torch
 
 def load_module():
     path = Path(__file__).resolve().parents[1] / 'nodes' / 'image' / 'nodes_outpaint_board.py'
-    spec = importlib.util.spec_from_file_location('xb_outpaint_board', path)
+    spec = importlib.util.spec_from_file_location('hx_outpaint_board', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -119,7 +119,7 @@ class PlacementTests(unittest.TestCase):
 
 class RenderTests(unittest.TestCase):
     def setUp(self):
-        self.node = BOARD.XB_OutpaintBoard()
+        self.node = BOARD.HX_OutpaintBoard()
         # 512x512 全红，画布 1:1 1024 → 摆放矩形正好 512x512，不触发重采样
         self.image = torch.zeros((1, 512, 512, 3))
         self.image[..., 0] = 1.0
@@ -224,8 +224,8 @@ class MergeTests(unittest.TestCase):
     """外补融合：不管模型把画布画成什么，图片区都要回到原图。"""
 
     def setUp(self):
-        self.board = BOARD.XB_OutpaintBoard()
-        self.merge = BOARD.XB_OutpaintMerge()
+        self.board = BOARD.HX_OutpaintBoard()
+        self.merge = BOARD.HX_OutpaintMerge()
         self.orig = torch.zeros((1, 512, 512, 3))
         self.orig[..., 0] = 1.0                                    # 纯红原图
         self.canvas, self.mask, self.seam = self.board.render(
@@ -271,7 +271,7 @@ class MergeTests(unittest.TestCase):
 
     def test_color_match_reduces_the_cast(self):
         # 模型把原图区整体提亮 0.05 → 贴回时按"没被改动的像素"估偏移，把接缝带拉回原色
-        board = BOARD.XB_OutpaintBoard()
+        board = BOARD.HX_OutpaintBoard()
         orig = torch.full((1, 512, 512, 3), 0.5)
         _, _, seam = board.render(aspect_ratio='1:1 (Square)', width=1024, height=1024,
                                   multiple=16, feathering=64, image=orig)["result"]

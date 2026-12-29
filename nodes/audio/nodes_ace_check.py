@@ -7,14 +7,14 @@
     lyrics  ─┬─→ lyrics
              └─→ （检查用的副本）
 
-节点内的显示框（web/xb_ace_check.js）会显示两段结果：
+节点内的显示框（web/hx_ace_check.js）会显示两段结果：
     歌词 ⚠️ 有待改进：副歌只写了一次，重复副歌要把词再写一遍
     设定 ✅ 通过验证
 
 检查永远不阻断执行；唯一"不合规但真会改变输出"的是 caption + 歌词 > 4096
 （官方核心静默截断歌词末尾），会标成必改。
 
-CATEGORY: XB/ACE
+CATEGORY: HX/ACE
 """
 
 try:
@@ -23,7 +23,7 @@ except ImportError:  # 以文件方式直接加载时的兜底
     from ace_music_plan import preflight_report
 
 
-class XB_AceCheck:
+class HX_AceCheck:
     """ACE 预检 — 透传 caption / 歌词并显示体检结果"""
 
     @classmethod
@@ -46,12 +46,12 @@ class XB_AceCheck:
     RETURN_NAMES = ("caption", "lyrics")
     OUTPUT_NODE = True
     FUNCTION = "build"
-    CATEGORY = "XB/ACE"
+    CATEGORY = "HX/ACE"
 
     def build(self, caption="", lyrics=""):
         report, _ok = preflight_report(caption, lyrics)
         return {"ui": {"text": [report]}, "result": (caption, lyrics)}
 
 
-NODE_CLASS_MAPPINGS = {"XB_AceCheck": XB_AceCheck}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceCheck": "HX-BOX - 🎵 ACE 预检"}
+NODE_CLASS_MAPPINGS = {"HX_AceCheck": HX_AceCheck}
+NODE_DISPLAY_NAME_MAPPINGS = {"HX_AceCheck": "HX-BOX - 🎵 ACE 预检"}

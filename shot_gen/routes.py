@@ -1,6 +1,6 @@
-"""XB 分镜图生成 — 前端 HTTP 端点（独立于 HX 插件）。
+"""HX 分镜图生成 — 前端 HTTP 端点（独立于 HX 插件）。
 
-路径前缀统一 /xb_toolbox/shot/，避免与 HX 插件的 /hx/* 路由冲突。
+路径前缀统一 /hx_toolbox/shot/，避免与 HX 插件的 /hx/* 路由冲突。
 """
 
 import os
@@ -86,8 +86,8 @@ def _parse_assets_text(text):
     return assets
 
 
-@PromptServer.instance.routes.get("/xb_toolbox/shot/manager")
-async def xb_shot_manager_get(request):
+@PromptServer.instance.routes.get("/hx_toolbox/shot/manager")
+async def hx_shot_manager_get(request):
     try:
         import folder_paths
         from .llama_backend import chat_handlers as _ch
@@ -137,8 +137,8 @@ async def xb_shot_manager_get(request):
     })
 
 
-@PromptServer.instance.routes.post("/xb_toolbox/shot/manager")
-async def xb_shot_manager_post(request):
+@PromptServer.instance.routes.post("/hx_toolbox/shot/manager")
+async def hx_shot_manager_post(request):
     try:
         payload = await request.json()
         settings = payload if isinstance(payload, dict) else {}
@@ -148,8 +148,8 @@ async def xb_shot_manager_post(request):
         return web.json_response({"ok": False, "error": str(exc)}, status=500)
 
 
-@PromptServer.instance.routes.post("/xb_toolbox/shot/upload_asset")
-async def xb_shot_upload_asset(request):
+@PromptServer.instance.routes.post("/hx_toolbox/shot/upload_asset")
+async def hx_shot_upload_asset(request):
     try:
         post = await request.post()
         file = post.get("file")
@@ -189,8 +189,8 @@ async def xb_shot_upload_asset(request):
         return web.json_response({"error": f"上传失败：{exc}"}, status=500)
 
 
-@PromptServer.instance.routes.get("/xb_toolbox/shot/asset_preview")
-async def xb_shot_asset_preview(request):
+@PromptServer.instance.routes.get("/hx_toolbox/shot/asset_preview")
+async def hx_shot_asset_preview(request):
     path = (request.query.get("path") or "").strip()
     if not path:
         return web.json_response({"error": "缺少 path"}, status=400)
@@ -214,8 +214,8 @@ async def xb_shot_asset_preview(request):
         return web.json_response({"error": f"预览失败：{exc}"}, status=500)
 
 
-@PromptServer.instance.routes.get("/xb_toolbox/shot/asset_full")
-async def xb_shot_asset_full(request):
+@PromptServer.instance.routes.get("/hx_toolbox/shot/asset_full")
+async def hx_shot_asset_full(request):
     path = (request.query.get("path") or "").strip()
     if not path:
         return web.json_response({"error": "缺少 path"}, status=400)
@@ -240,8 +240,8 @@ async def xb_shot_asset_full(request):
         return web.json_response({"error": f"原图加载失败：{exc}"}, status=500)
 
 
-@PromptServer.instance.routes.get("/xb_toolbox/shot/skills")
-async def xb_shot_skills_list(request):
+@PromptServer.instance.routes.get("/hx_toolbox/shot/skills")
+async def hx_shot_skills_list(request):
     kind = (request.query.get("kind") or "").strip()
     try:
         if not kind:
@@ -259,8 +259,8 @@ async def xb_shot_skills_list(request):
         return web.json_response({"ok": False, "error": str(exc)}, status=500)
 
 
-@PromptServer.instance.routes.get("/xb_toolbox/shot/skills/read")
-async def xb_shot_skills_read(request):
+@PromptServer.instance.routes.get("/hx_toolbox/shot/skills/read")
+async def hx_shot_skills_read(request):
     kind = (request.query.get("kind") or "").strip()
     skill_id = (request.query.get("id") or "").strip()
     try:
@@ -274,8 +274,8 @@ async def xb_shot_skills_read(request):
         return web.json_response({"ok": False, "error": str(exc)}, status=500)
 
 
-@PromptServer.instance.routes.post("/xb_toolbox/shot/skills/import")
-async def xb_shot_skills_import(request):
+@PromptServer.instance.routes.post("/hx_toolbox/shot/skills/import")
+async def hx_shot_skills_import(request):
     try:
         post = await request.post()
         kind = (post.get("kind") or "").strip()
@@ -296,16 +296,16 @@ async def xb_shot_skills_import(request):
         return web.json_response({"ok": False, "error": f"导入失败：{exc}"}, status=500)
 
 
-@PromptServer.instance.routes.get("/xb_toolbox/shot/creator_last_prompt")
-async def xb_shot_creator_last_prompt(request):
+@PromptServer.instance.routes.get("/hx_toolbox/shot/creator_last_prompt")
+async def hx_shot_creator_last_prompt(request):
     try:
         return web.json_response({"ok": True, "text": _load_preview_text()})
     except Exception as e:
         return web.json_response({"ok": False, "error": str(e), "text": ""})
 
 
-@PromptServer.instance.routes.post("/xb_toolbox/shot/export_assets")
-async def xb_shot_export_assets(request):
+@PromptServer.instance.routes.post("/hx_toolbox/shot/export_assets")
+async def hx_shot_export_assets(request):
     try:
         import folder_paths, datetime
         payload = await request.json()
@@ -325,7 +325,7 @@ async def xb_shot_export_assets(request):
         def _cl(v):
             return (str(v) if v is not None else "").replace("|", "／").strip()
 
-        lines = ["# XB 素材库（MiniMax 分镜生成）v1", "# 每行：类型 | 编号 | 名称 | 描述 | 路径 | 启用(1/0)", ""]
+        lines = ["# HX 素材库（MiniMax 分镜生成）v1", "# 每行：类型 | 编号 | 名称 | 描述 | 路径 | 启用(1/0)", ""]
         for key, label in (("images", "图片"), ("videos", "视频"), ("audios", "音频")):
             lines.append(f"## {label}")
             for item in assets.get(key) or []:
@@ -345,8 +345,8 @@ async def xb_shot_export_assets(request):
         return web.json_response({"error": f"导出失败：{exc}"}, status=500)
 
 
-@PromptServer.instance.routes.post("/xb_toolbox/shot/import_assets")
-async def xb_shot_import_assets(request):
+@PromptServer.instance.routes.post("/hx_toolbox/shot/import_assets")
+async def hx_shot_import_assets(request):
     try:
         payload = {}
         try:
@@ -367,8 +367,8 @@ async def xb_shot_import_assets(request):
         return web.json_response({"error": f"导入失败：{exc}"}, status=500)
 
 
-@PromptServer.instance.routes.post("/xb_toolbox/shot/archive_assets")
-async def xb_shot_archive_assets(request):
+@PromptServer.instance.routes.post("/hx_toolbox/shot/archive_assets")
+async def hx_shot_archive_assets(request):
     try:
         payload = await request.json() or {}
         assets = payload.get("assets") if isinstance(payload, dict) else None

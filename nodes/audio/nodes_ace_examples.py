@@ -8,7 +8,7 @@ caption / lyrics，已放在 libs/ace_music_examples.json）。
   · 新手不知道怎么写 caption → 选一条范例，直接拿到 caption + 歌词；
   · 想听某个曲风的手感 → 挑对应 family 的条目改词。
 
-CATEGORY: XB/ACE
+CATEGORY: HX/ACE
 """
 
 import json
@@ -34,7 +34,7 @@ def _load():
     return _DATA, _LABELS
 
 
-class XB_AceExample:
+class HX_AceExample:
     """ACE 官方范例 — 一键回填 caption + 歌词"""
 
     @classmethod
@@ -64,7 +64,7 @@ class XB_AceExample:
     RETURN_TYPES = ("STRING", "STRING", "STRING")
     RETURN_NAMES = ("caption", "lyrics", "信息")
     FUNCTION = "build"
-    CATEGORY = "XB/ACE"
+    CATEGORY = "HX/ACE"
 
     def build(self, 范例, 随机, seed):
         data, labels = _load()
@@ -90,5 +90,5 @@ class XB_AceExample:
         return item["caption"], item["lyrics"], info
 
 
-NODE_CLASS_MAPPINGS = {"XB_AceExample": XB_AceExample}
-NODE_DISPLAY_NAME_MAPPINGS = {"XB_AceExample": "HX-BOX - 🎵 ACE 官方范例"}
+NODE_CLASS_MAPPINGS = {"HX_AceExample": HX_AceExample}
+NODE_DISPLAY_NAME_MAPPINGS = {"HX_AceExample": "HX-BOX - 🎵 ACE 官方范例"}

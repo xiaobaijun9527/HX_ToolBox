@@ -69,7 +69,7 @@ class XTX_Data_Radar:
 
 
 # ============================================================
-# XB_VRAM_Cleanup — 显存/内存占用清理（任意输入 → 任意输出 直通）
+# HX_VRAM_Cleanup — 显存/内存占用清理（任意输入 → 任意输出 直通）
 # ============================================================
 def _gb(n):
     return f"{n / (1024 ** 3):.2f}GB"
@@ -141,7 +141,7 @@ def _aimdo_vram_usage():
         return None
 
 
-class XB_VRAM_Cleanup:
+class HX_VRAM_Cleanup:
     """占用清理节点：清理后把输入原样传出，用于在流程中途/末尾释放内存与显存。
 
     两个开关：
@@ -196,24 +196,24 @@ class XB_VRAM_Cleanup:
                 mm.unload_all_models()
                 unloaded = len(models_before)
             except Exception as e:
-                print(f"[XB 占用清理] ⚠️ 卸载模型失败: {e}")
+                print(f"[HX 占用清理] ⚠️ 卸载模型失败: {e}")
 
         if clean_ram:
             gc.collect()
-            print("[XB 占用清理] 内存清理完毕。")
+            print("[HX 占用清理] 内存清理完毕。")
 
         aimdo_trimmed = False
         if clean_vram:
             try:
                 mm.soft_empty_cache()
             except Exception as e:
-                print(f"[XB 占用清理] ⚠️ 清空显存缓存失败: {e}")
+                print(f"[HX 占用清理] ⚠️ 清空显存缓存失败: {e}")
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
             # DynamicVRAM：torch 缓存之外还有 aimdo 的 VBAR 缓存，必须单独通知它重算水位
             if aimdo_enabled:
                 aimdo_trimmed = _aimdo_trim_vram()
-            print("[XB 占用清理] 显存清理完毕。")
+            print("[HX 占用清理] 显存清理完毕。")
 
         free_after, _, alloc_after, reserved_after = _vram_stats()
         ram_after, _ = _ram_used()

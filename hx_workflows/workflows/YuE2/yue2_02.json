@@ -92,7 +92,7 @@
     },
     {
       "id": 59,
-      "type": "XB_YuE2StylePrompt",
+      "type": "HX_YuE2StylePrompt",
       "pos": [
         -800,
         -770
@@ -308,7 +308,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "22b7ff67fed067d45a55680bd7ef7f2c6d65180e",
-        "Node name for S&R": "XB_YuE2StylePrompt"
+        "Node name for S&R": "HX_YuE2StylePrompt"
       },
       "widgets_values": [
         "自定义 / Custom",
@@ -359,7 +359,7 @@
     },
     {
       "id": 60,
-      "type": "XB_YuE2Lyrics",
+      "type": "HX_YuE2Lyrics",
       "pos": [
         -250,
         -770
@@ -403,7 +403,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "22b7ff67fed067d45a55680bd7ef7f2c6d65180e",
-        "Node name for S&R": "XB_YuE2Lyrics"
+        "Node name for S&R": "HX_YuE2Lyrics"
       },
       "widgets_values": [
         "➕ 添加元素",
@@ -561,7 +561,7 @@
     },
     {
       "id": 73,
-      "type": "XB_AudioSlicerV1",
+      "type": "HX_AudioSlicerV1",
       "pos": [
         250,
         -120
@@ -647,7 +647,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "22b7ff67fed067d45a55680bd7ef7f2c6d65180e",
-        "Node name for S&R": "XB_AudioSlicerV1"
+        "Node name for S&R": "HX_AudioSlicerV1"
       },
       "widgets_values": [
         "10月12日.m4a",
@@ -665,14 +665,14 @@
         "end_time": 185.085,
         "duration_display": "4629 帧 (185.09s)",
         "选择音频上传": "image",
-        "xb2_ui": ""
+        "hx2_ui": ""
       },
       "color": "#16727c",
       "bgcolor": "#4F0074"
     },
     {
       "id": 74,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         -820,
         -1050
@@ -693,7 +693,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 157,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -707,14 +707,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 75,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         270,
         -870
@@ -735,7 +735,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "91f7a7e585e71f49bb9005e8ea4b0c8e3b8d518e",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 33,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -749,7 +749,7 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
@@ -1703,7 +1703,7 @@
           },
           {
             "id": 68,
-            "type": "XB_SageAttentionAccelerator",
+            "type": "HX_SageAttentionAccelerator",
             "pos": [
               1500,
               -170
@@ -1745,7 +1745,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "22b7ff67fed067d45a55680bd7ef7f2c6d65180e",
-              "Node name for S&R": "XB_SageAttentionAccelerator"
+              "Node name for S&R": "HX_SageAttentionAccelerator"
             },
             "widgets_values": [
               "comfy kitchen attention"
@@ -1872,7 +1872,7 @@
           },
           {
             "id": 71,
-            "type": "XB_YuE2CoverPrep",
+            "type": "HX_YuE2CoverPrep",
             "pos": [
               1010,
               260
@@ -1930,7 +1930,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "22b7ff67fed067d45a55680bd7ef7f2c6d65180e",
-              "Node name for S&R": "XB_YuE2CoverPrep"
+              "Node name for S&R": "HX_YuE2CoverPrep"
             },
             "widgets_values": [
               "两条都保留 / Keep Both",

@@ -54,7 +54,7 @@ MULTIPLE_MIN, MULTIPLE_MAX = 8, 128
 SCALE_FACTOR_MAX = 4               # 图片最大 = 4 × 画布长边
 LAYOUT_VERSION = 1
 SEAM_VERSION = 1                   # 「参数」的结构版本
-SEAM_TYPE = "XB_OUTPAINT_SEAM"     # 自定义类型：外补画板 → 外补融合
+SEAM_TYPE = "HX_OUTPAINT_SEAM"     # 自定义类型：外补画板 → 外补融合
 PREVIEW_MAX_SIDE = 640             # 预览临时图的长边上限（只是给节点里看，别为预览写 4K PNG）
 FEATHER_MAX = 512                  # 羽化上限（px）
 
@@ -327,14 +327,14 @@ def _preview_payload(image, out_mask):
         arr = (tensor.clamp(0.0, 1.0).numpy() * 255.0).round().astype(np.uint8)
         pil = Image.fromarray(arr)
         pil.thumbnail((PREVIEW_MAX_SIDE, PREVIEW_MAX_SIDE))
-        name = f"xb_outpaint_{suffix}_{int(time.time() * 1000)}.png"
+        name = f"hx_outpaint_{suffix}_{int(time.time() * 1000)}.png"
         pil.save(os.path.join(folder_paths.get_temp_directory(), name), compress_level=1)
         return {"filename": name, "subfolder": "", "type": "temp"}
 
     ui = {}
     try:
         if isinstance(image, torch.Tensor) and image.shape[0] > 0:
-            ui["xb_outpaint_src"] = [save(image[0], "src")]
+            ui["hx_outpaint_src"] = [save(image[0], "src")]
         if isinstance(out_mask, torch.Tensor) and out_mask.shape[0] > 0:
             mask = out_mask[0].clamp(0.0, 1.0)
             alpha = (mask.numpy() * 255.0).round().astype(np.uint8)
@@ -345,16 +345,16 @@ def _preview_payload(image, out_mask):
             rgba[..., 3] = alpha
             pil = Image.fromarray(rgba)
             pil.thumbnail((PREVIEW_MAX_SIDE, PREVIEW_MAX_SIDE))
-            name = f"xb_outpaint_mask_{int(time.time() * 1000)}.png"
+            name = f"hx_outpaint_mask_{int(time.time() * 1000)}.png"
             pil.save(os.path.join(folder_paths.get_temp_directory(), name), compress_level=1)
-            ui["xb_outpaint_mask"] = [{"filename": name, "subfolder": "", "type": "temp"}]
+            ui["hx_outpaint_mask"] = [{"filename": name, "subfolder": "", "type": "temp"}]
     except Exception:
         return {}
     return ui
 
 
 # ── 节点 ────────────────────────────────────────────────────────────────────
-class XB_OutpaintBoard:
+class HX_OutpaintBoard:
     """🖼️ 外补画板 —— 按「画幅比例 + 宽高」铺画布，把图片摆进画布并输出外补遮罩。"""
 
     @classmethod
@@ -518,7 +518,7 @@ def _color_match_offset(gen_region, ref_region, band, strength):
     return (offset * float(strength)).view(-1, 1, 1, 3)
 
 
-class XB_OutpaintMerge:
+class HX_OutpaintMerge:
     """🖼️ 外补融合 —— 把生成好的外补画布按「参数」精准贴回原图，原图区逐位保留。"""
 
     @classmethod
@@ -616,10 +616,10 @@ class XB_OutpaintMerge:
 
 
 NODE_CLASS_MAPPINGS = {
-    "XB_OutpaintBoard": XB_OutpaintBoard,
-    "XB_OutpaintMerge": XB_OutpaintMerge,
+    "HX_OutpaintBoard": HX_OutpaintBoard,
+    "HX_OutpaintMerge": HX_OutpaintMerge,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_OutpaintBoard": "HX-BOX - 🖼️ 外补画板",
-    "XB_OutpaintMerge": "HX-BOX - 🖼️ 外补融合",
+    "HX_OutpaintBoard": "HX-BOX - 🖼️ 外补画板",
+    "HX_OutpaintMerge": "HX-BOX - 🖼️ 外补融合",
 }

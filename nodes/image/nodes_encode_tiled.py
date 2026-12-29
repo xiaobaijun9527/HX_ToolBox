@@ -1,5 +1,5 @@
 """
-XB-ToolBox 编码分块节点
+HX-ToolBox 编码分块节点
 ========================
 两个「套皮官方节点 + 只改 VAE 编码」的测试节点：
 
@@ -126,13 +126,13 @@ class _TiledVAEContext:
 
             ctx.tiled_calls += 1
             overlap = ctx.overlap or max(16, min(128, tile // 8))
-            print(f"\033[96m[XB 编码分块]\033[0m VAE 参考图 {height}×{width} → "
+            print(f"\033[96m[HX 编码分块]\033[0m VAE 参考图 {height}×{width} → "
                   f"分块 {tile}px / 重叠 {overlap}px / {'单遍' if ctx.single_pass else '官方三遍'}",
                   flush=True)
             try:
                 result = vae.encode_tiled(pixel_samples, tile_x=tile, tile_y=tile, overlap=overlap)
             except Exception as e:
-                print(f"\033[93m[XB 编码分块 警告]\033[0m 分块编码失败，回退整幅：{e}", flush=True)
+                print(f"\033[93m[HX 编码分块 警告]\033[0m 分块编码失败，回退整幅：{e}", flush=True)
                 result = original(pixel_samples, *args, **kwargs)
             if ctx.free_after:
                 comfy.model_management.soft_empty_cache()
@@ -187,7 +187,7 @@ def _official_class(node_id):
             import importlib
             cls = getattr(importlib.import_module(module_name), attr, None)
         except Exception as e:
-            print(f"\033[93m[XB 编码分块]\033[0m 找不到官方节点 {node_id}：{e}", flush=True)
+            print(f"\033[93m[HX 编码分块]\033[0m 找不到官方节点 {node_id}：{e}", flush=True)
     _CLASS_CACHE[node_id] = cls
     return cls
 
@@ -205,7 +205,7 @@ def _call_official(cls, kwargs):
 def _warn_if_unused(vae, images, tiler):
     """官方节点换了实现、不再走 vae.encode 时，至少让人看得见分块没生效。"""
     if vae is not None and images and tiler.encode_calls == 0:
-        print("\033[93m[XB 编码分块]\033[0m 提示：官方节点本次没有调用 vae.encode（版本差异？），分块未生效",
+        print("\033[93m[HX 编码分块]\033[0m 提示：官方节点本次没有调用 vae.encode（版本差异？），分块未生效",
               flush=True)
 
 
@@ -223,7 +223,7 @@ _TILE_WIDGETS = {
 }
 
 
-class XB_MiniMaxH3ImageConditioningTiled:
+class HX_MiniMaxH3ImageConditioningTiled:
     """MiniMax H3 图像条件化（分块）— 官方 MiniMaxH3ImageConditioning + 参考图 VAE 分块编码。"""
 
     @classmethod
@@ -278,7 +278,7 @@ class XB_MiniMaxH3ImageConditioningTiled:
         return result
 
 
-class XB_TextEncodeQwenImage21Tiled:
+class HX_TextEncodeQwenImage21Tiled:
     """文本编码 Qwen Image 2.1（分块）— 官方 TextEncodeQwenImage21 + 参考图 VAE 分块编码。"""
 
     @classmethod

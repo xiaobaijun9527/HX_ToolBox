@@ -30,8 +30,8 @@ log = logging.getLogger(__name__)
 _LOG_HISTORY = []
 _LOG_LAST = {}
 
-# 兼容旧环境变量：XB_HW_QUIET=1 时不往 stdout 写任何周期性日志
-_QUIET = os.environ.get("XB_HW_QUIET", "").strip().lower() in ("1", "on", "true", "yes")
+# 兼容旧环境变量：HX_HW_QUIET=1 时不往 stdout 写任何周期性日志
+_QUIET = os.environ.get("HX_HW_QUIET", "").strip().lower() in ("1", "on", "true", "yes")
 
 
 def _throttled_log(level, key, msg, *args, every=60.0, emit=False):
@@ -74,10 +74,10 @@ except ImportError:
 # rocm-smi CLI，不往进程里塞 CLR）在云机上没事的原因。
 #
 # 因此 LHM 是「可关、可自动熔断」的可选项：
-#   · 环境变量 XB_HW_LHM=0 可在启动时彻底禁用（云机推荐）
+#   · 环境变量 HX_HW_LHM=0 可在启动时彻底禁用（云机推荐）
 #   · 运行期可通过 POST /aimdo/lhm 或设置面板关闭
 #   · 单次 LHM 调用超过预算时自动停用，避免持续拖慢采集
-_LHM_ENV = os.environ.get("XB_HW_LHM", "auto").strip().lower()
+_LHM_ENV = os.environ.get("HX_HW_LHM", "auto").strip().lower()
 _LHM_SLOW_BUDGET = 1.5   # 单次 LHM 调用超过这个秒数就熔断停用
 _lhm_state = {"checked": False, "available": False, "computer": None,
               "disabled_reason": None, "last_ms": 0.0}
@@ -89,8 +89,8 @@ def _disable_lhm(reason, warn=True):
         _lhm_state["disabled_reason"] = reason
         if warn:
             log.warning("aimdo-viz: 已停用 LibreHardwareMonitor（%s）。"
-                        "云机/虚拟机常见，可用 XB_HW_LHM=0 永久关闭", reason)
-            print(f"[XB 硬件监控] [WARN] 已停用 LibreHardwareMonitor（{reason}）")
+                        "云机/虚拟机常见，可用 HX_HW_LHM=0 永久关闭", reason)
+            print(f"[HX 硬件监控] [WARN] 已停用 LibreHardwareMonitor（{reason}）")
     _lhm_state["available"] = False
     computer = _lhm_state.get("computer")
     _lhm_state["computer"] = None
@@ -131,10 +131,10 @@ def _init_lhm():
         return _lhm_state["available"]
     _lhm_state["checked"] = True
 
-    # 环境变量 XB_HW_LHM=0/off 时彻底不碰 CLR（云机/虚拟机推荐）
+    # 环境变量 HX_HW_LHM=0/off 时彻底不碰 CLR（云机/虚拟机推荐）
     if _LHM_ENV in ("0", "off", "false", "no", "disable", "disabled"):
-        _lhm_state["disabled_reason"] = "XB_HW_LHM=0"
-        log.info("aimdo-viz: XB_HW_LHM=0，跳过 LibreHardwareMonitor")
+        _lhm_state["disabled_reason"] = "HX_HW_LHM=0"
+        log.info("aimdo-viz: HX_HW_LHM=0，跳过 LibreHardwareMonitor")
         return False
 
     # LibreHardwareMonitorLib.dll 是 Windows 专有 DLL，Linux 直接跳过
@@ -145,14 +145,14 @@ def _init_lhm():
     try:
         import pythonnet
     except ImportError:
-        print("[XB 硬件监控] [WARN] pythonnet 未安装，AMD GPU 详细监控不可用。安装: pip install pythonnet")
+        print("[HX 硬件监控] [WARN] pythonnet 未安装，AMD GPU 详细监控不可用。安装: pip install pythonnet")
         log.info("aimdo-viz: pythonnet 未安装")
         return False
     
     try:
         pythonnet.load('coreclr')
     except Exception as e:
-        print(f"[XB 硬件监控] [WARN] .NET CoreCLR 加载失败: {e}")
+        print(f"[HX 硬件监控] [WARN] .NET CoreCLR 加载失败: {e}")
         print("  请安装 .NET Windows Desktop Runtime 10.0.10:")
         print("  https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/10.0.10/windowsdesktop-runtime-10.0.10-win-x64.exe")
         log.info("aimdo-viz: coreclr 加载失败: %s", e)
@@ -161,13 +161,13 @@ def _init_lhm():
     try:
         import clr
     except Exception as e:
-        print(f"[XB 硬件监控] [WARN] clr 模块加载失败: {e}")
+        print(f"[HX 硬件监控] [WARN] clr 模块加载失败: {e}")
         return False
     
     dll_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 
                             "LibreHardwareMonitorLib.dll")
     if not os.path.exists(dll_path):
-        print(f"[XB 硬件监控] [WARN] LibreHardwareMonitorLib.dll 未找到: {dll_path}")
+        print(f"[HX 硬件监控] [WARN] LibreHardwareMonitorLib.dll 未找到: {dll_path}")
         print("  请确保 DLL 文件在 HX_ToolBox 目录中")
         log.info("aimdo-viz: LibreHardwareMonitorLib.dll 未找到")
         return False
@@ -182,11 +182,11 @@ def _init_lhm():
         
         _lhm_state["computer"] = computer
         _lhm_state["available"] = True
-        print("[XB 硬件监控] [OK] AMD GPU 详细监控已就绪 (LibreHardwareMonitor)")
+        print("[HX 硬件监控] [OK] AMD GPU 详细监控已就绪 (LibreHardwareMonitor)")
         log.info("aimdo-viz: LibreHardwareMonitor 初始化成功")
         return True
     except Exception as e:
-        print(f"[XB 硬件监控] [WARN] LibreHardwareMonitor 初始化失败: {e}")
+        print(f"[HX 硬件监控] [WARN] LibreHardwareMonitor 初始化失败: {e}")
         log.info("aimdo-viz: LHM 初始化失败: %s", e)
         _lhm_state["available"] = False
         return False
@@ -375,25 +375,25 @@ def _detect_amd_gpu():
             _amd_state["rocm_smi_path"] = path
             log.info("aimdo-viz: 使用 rocm-smi: %s", path)
             _amd_state["available"] = True
-            print("[XB 硬件监控] [OK] AMD GPU 监控已就绪 (rocm-smi)")
+            print("[HX 硬件监控] [OK] AMD GPU 监控已就绪 (rocm-smi)")
             return True
     
     # 无可用后端，打印平台相关提示
     sys_name = platform.system()
     if sys_name == "Windows":
-        print("[XB 硬件监控] [WARN] AMD GPU 详细监控不可用，仅显示 VRAM")
+        print("[HX 硬件监控] [WARN] AMD GPU 详细监控不可用，仅显示 VRAM")
         print("  请检查: 1) pythonnet 已安装  2) .NET Windows Desktop Runtime 10.0.10")
         print("  下载: https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/10.0.10/windowsdesktop-runtime-10.0.10-win-x64.exe")
         print("  3) LibreHardwareMonitorLib.dll 在工具箱目录中")
     elif sys_name == "Linux":
-        print("[XB 硬件监控] [WARN] AMD GPU 详细监控不可用，仅显示 VRAM")
+        print("[HX 硬件监控] [WARN] AMD GPU 详细监控不可用，仅显示 VRAM")
         print("  请安装 ROCm SMI: sudo apt install rocm-smi-lib rocm-smi")
         print("  或: pip install amdsmi && 确认 /opt/rocm/bin/rocm-smi 可用")
     elif sys_name == "Darwin":
-        print("[XB 硬件监控] [WARN] macOS AMD GPU 详细监控不可用，仅显示 VRAM")
+        print("[HX 硬件监控] [WARN] macOS AMD GPU 详细监控不可用，仅显示 VRAM")
         print("  macOS 暂不支持 GPU 传感器读取，仅能显示 VRAM 基本信息")
     else:
-        print("[XB 硬件监控] [WARN] AMD GPU 详细监控不可用，仅显示 VRAM")
+        print("[HX 硬件监控] [WARN] AMD GPU 详细监控不可用，仅显示 VRAM")
     log.info("aimdo-viz: AMD GPU 监控不可用，仅显示 VRAM")
     _amd_state["available"] = True
     return True
@@ -502,7 +502,7 @@ def _nvml_handle(device):
         # 仅当确实是 NVIDIA GPU 时才提示安装 nvidia-ml-py
         if _is_nvidia_gpu(device) and not _nvml_warned["printed"]:
             _nvml_warned["printed"] = True
-            print("[XB 硬件监控] [HINT] 检测到 NVIDIA GPU，但缺少 NVML 依赖 (pynvml)。")
+            print("[HX 硬件监控] [HINT] 检测到 NVIDIA GPU，但缺少 NVML 依赖 (pynvml)。")
             print("  如需显示 GPU 温度/利用率/功耗，请安装: pip install nvidia-ml-py")
             print("  AMD GPU 用户无需安装此包，请忽略该提示。")
         log.debug("aimdo-viz: pynvml not installed")
@@ -921,7 +921,7 @@ _SNAPSHOT_WARMING = '{"enabled":true,"warming":true}'
 # 跳过 ComfyUI 模型内省（model_size/loaded_size/VBAR）与 torch 显存统计。
 # 这些调用要进 CUDA/aimdo 内部状态，在云机上与正在执行的工作流争用时
 # 可能长时间阻塞（Crystools 完全不碰它们，所以它在云机上一直很稳）。
-_SAFE_ENV = os.environ.get("XB_HW_SAFE", "").strip().lower() in ("1", "on", "true", "yes")
+_SAFE_ENV = os.environ.get("HX_HW_SAFE", "").strip().lower() in ("1", "on", "true", "yes")
 _safe_state = {"enabled": _SAFE_ENV}
 
 
@@ -1005,7 +1005,7 @@ def _start_snapshot_worker():
         t = _snapshot_worker["thread"]
         if t is not None and t.is_alive():
             return
-        t = threading.Thread(target=_snapshot_worker_loop, name="xb-hw-monitor", daemon=True)
+        t = threading.Thread(target=_snapshot_worker_loop, name="hx-hw-monitor", daemon=True)
         _snapshot_worker["thread"] = t
         t.start()
         with _snapshot_lock:
@@ -1015,7 +1015,7 @@ def _start_snapshot_worker():
 @routes.get("/aimdo/vram")
 async def aimdo_vram_status(request):
     # 这个 handler 里绝不能有硬件读取或线程池调用：
-    # 采集全部由 xb-hw-monitor 线程负责，这里只登记参数并返回最新快照。
+    # 采集全部由 hx-hw-monitor 线程负责，这里只登记参数并返回最新快照。
     # 这样即使某台机器的驱动/磁盘把采集卡死，ComfyUI 的 HTTP/WebSocket 也照常工作。
     query = {k: v for k, v in request.query.items()}
     with _snapshot_req["lock"]:
@@ -1414,9 +1414,9 @@ async def aimdo_unload_model(request):
 
 
 # ============================================================
-# XB_MemoryVisualization — 显存内存观察节点
+# HX_MemoryVisualization — 显存内存观察节点
 # ============================================================
-class XB_MemoryVisualization:
+class HX_MemoryVisualization:
     """显存内存实时监控面板节点
     
     【重要说明】
@@ -1462,11 +1462,11 @@ class XB_MemoryVisualization:
             free_gb = free / (1024**3)
             total_gb = total / (1024**3)
             used_gb = total_gb - free_gb
-            print(f"[XB 硬件监控] GPU显存: {used_gb:.1f}GB / {total_gb:.1f}GB (空闲 {free_gb:.1f}GB)")
+            print(f"[HX 硬件监控] GPU显存: {used_gb:.1f}GB / {total_gb:.1f}GB (空闲 {free_gb:.1f}GB)")
         else:
-            print("[XB 硬件监控] 未检测到CUDA GPU，面板仅显示CPU/内存信息")
+            print("[HX 硬件监控] 未检测到CUDA GPU，面板仅显示CPU/内存信息")
         return ()
 
 
-NODE_CLASS_MAPPINGS["XB_MemoryVisualization"] = XB_MemoryVisualization
-NODE_DISPLAY_NAME_MAPPINGS["XB_MemoryVisualization"] = "XB 📊 硬件监控面板 (Memory Visualization)"
+NODE_CLASS_MAPPINGS["HX_MemoryVisualization"] = HX_MemoryVisualization
+NODE_DISPLAY_NAME_MAPPINGS["HX_MemoryVisualization"] = "HX 📊 硬件监控面板 (Memory Visualization)"

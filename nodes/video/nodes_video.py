@@ -13,15 +13,15 @@ import folder_paths
 from comfy.utils import common_upscale, ProgressBar
 import nodes
 
-from ...libs.xb_av import open_av
-from ...libs.xb_paths import resolve_filename_prefix
+from ...libs.hx_av import open_av
+from ...libs.hx_paths import resolve_filename_prefix
 
 # ============================================================
 # 画幅比例 / 倍数 公共逻辑
 #   画幅比例 = 自定义 + 官方 Resolution Selector 的比例；
 #   倍数（multiple）约束宽高：既作为调节步长，也保证宽高能整除。
 # ============================================================
-XB_ASPECT_RATIOS = [
+HX_ASPECT_RATIOS = [
     ("自定义", None),
     ("1:1 (Square)", (1, 1)),
     ("2:3 (Portrait Photo)", (2, 3)),
@@ -32,11 +32,11 @@ XB_ASPECT_RATIOS = [
     ("16:9 (Widescreen)", (16, 9)),
     ("21:9 (Ultrawide)", (21, 9)),
 ]
-XB_ASPECT_VALUES = [name for name, _ in XB_ASPECT_RATIOS]
-XB_ASPECT_MAP = {name: r for name, r in XB_ASPECT_RATIOS if r}
+HX_ASPECT_VALUES = [name for name, _ in HX_ASPECT_RATIOS]
+HX_ASPECT_MAP = {name: r for name, r in HX_ASPECT_RATIOS if r}
 
 # 旧工作流里的值 → 新值（保证老图照常开）
-XB_ASPECT_LEGACY = {
+HX_ASPECT_LEGACY = {
     "Free": "自定义",
     "1:1": "1:1 (Square)",
     "2:3": "2:3 (Portrait Photo)",
@@ -48,10 +48,10 @@ XB_ASPECT_LEGACY = {
     "21:9": "21:9 (Ultrawide)",
 }
 
-XB_MULTIPLE_DEFAULT = 16
+HX_MULTIPLE_DEFAULT = 16
 
 
-def xb_multiple(value, default=XB_MULTIPLE_DEFAULT):
+def hx_multiple(value, default=HX_MULTIPLE_DEFAULT):
     """把「倍数」规整成 >= 8 的整数。"""
     try:
         m = int(round(float(value)))
@@ -60,7 +60,7 @@ def xb_multiple(value, default=XB_MULTIPLE_DEFAULT):
     return max(8, m)
 
 
-def xb_snap(value, m):
+def hx_snap(value, m):
     """吸附到 m 的整数倍（并保证 >= m）。"""
     try:
         v = int(round(float(value)))
@@ -69,58 +69,58 @@ def xb_snap(value, m):
     return max(m, int(round(v / m)) * m)
 
 
-def xb_aspect_ratio(name):
+def hx_aspect_ratio(name):
     """画幅比例 → 宽高比（宽/高）；自定义 / 未知返回 None。"""
-    if name in XB_ASPECT_MAP:
-        w, h = XB_ASPECT_MAP[name]
+    if name in HX_ASPECT_MAP:
+        w, h = HX_ASPECT_MAP[name]
         return w / h
-    name = XB_ASPECT_LEGACY.get(name, name)
-    if name in XB_ASPECT_MAP:
-        w, h = XB_ASPECT_MAP[name]
+    name = HX_ASPECT_LEGACY.get(name, name)
+    if name in HX_ASPECT_MAP:
+        w, h = HX_ASPECT_MAP[name]
         return w / h
     # 兼容 "16:9 (LTX)" 这类旧写法
-    for key, ratio in XB_ASPECT_MAP.items():
+    for key, ratio in HX_ASPECT_MAP.items():
         if name and name.startswith(key.split(" ")[0]):
             w, h = ratio
             return w / h
     return None
 
 
-def xb_fit_size(name, width, height, m):
+def hx_fit_size(name, width, height, m):
     """按比例 + 倍数算出最终宽高（两边都能被 m 整除）。"""
-    w = xb_snap(width, m)
-    h = xb_snap(height, m)
-    ratio = xb_aspect_ratio(name)
+    w = hx_snap(width, m)
+    h = hx_snap(height, m)
+    ratio = hx_aspect_ratio(name)
     if ratio:
         if w >= h:
-            h = xb_snap(w / ratio, m)
+            h = hx_snap(w / ratio, m)
         else:
-            w = xb_snap(h * ratio, m)
+            w = hx_snap(h * ratio, m)
     return max(m, w), max(m, h)
 
 
-def xb_multiple_input():
+def hx_multiple_input():
     """「倍数」控件定义（放在最下面）。"""
     return ("INT", {
-        "default": XB_MULTIPLE_DEFAULT, "min": 8, "max": 128, "step": 4,
+        "default": HX_MULTIPLE_DEFAULT, "min": 8, "max": 128, "step": 4,
         "tooltip": "宽高必须是它的整数倍；调节分辨率时也按这个步长走（默认 16）。",
     })
 
 # ============================================================
-# XB_ImageParamsMaster — 图像参数主控
+# HX_ImageParamsMaster — 图像参数主控
 # ============================================================
-class XB_ImageParamsMaster:
+class HX_ImageParamsMaster:
     @classmethod
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "aspect_ratio": (XB_ASPECT_VALUES, {"default": "自定义"}),
+                "aspect_ratio": (HX_ASPECT_VALUES, {"default": "自定义"}),
                 "width": ("INT", {"default": 1024, "min": 64, "max": 8192, "step": 16}),
                 "height": ("INT", {"default": 1024, "min": 64, "max": 8192, "step": 16}),
                 "batch_size": ("INT", {"default": 1, "min": 1, "max": 1000, "step": 1}),
                 "strength_float": ("FLOAT", {"default": 1.00, "min": 0.00, "max": 10.00, "step": 0.01}),
                 "strength_int": ("INT", {"default": 1, "min": 0, "max": 1000, "step": 1}),
-                "multiple": xb_multiple_input(),
+                "multiple": hx_multiple_input(),
             }
         }
 
@@ -129,26 +129,26 @@ class XB_ImageParamsMaster:
     FUNCTION = "process"
     CATEGORY = "HX_ToolBox/Image_Params"
 
-    def process(self, aspect_ratio, width, height, batch_size, strength_float, strength_int, multiple=XB_MULTIPLE_DEFAULT):
-        m = xb_multiple(multiple)
-        safe_w, safe_h = xb_fit_size(aspect_ratio, width, height, m)
+    def process(self, aspect_ratio, width, height, batch_size, strength_float, strength_int, multiple=HX_MULTIPLE_DEFAULT):
+        m = hx_multiple(multiple)
+        safe_w, safe_h = hx_fit_size(aspect_ratio, width, height, m)
         return (safe_w, safe_h, batch_size, float(strength_float), int(strength_int), max(safe_w, safe_h))
 
 # ============================================================
-# XB_ImageParamsMasterMini — 图像参数主控（精简版）
+# HX_ImageParamsMasterMini — 图像参数主控（精简版）
 #   去掉「强度(小数)」「强度(整数)」两个控件与对应输出
 #   保留画幅比例联动 + 16 步长联动（JS 端负责）
 # ============================================================
-class XB_ImageParamsMasterMini:
+class HX_ImageParamsMasterMini:
     @classmethod
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "aspect_ratio": (XB_ASPECT_VALUES, {"default": "自定义"}),
+                "aspect_ratio": (HX_ASPECT_VALUES, {"default": "自定义"}),
                 "width": ("INT", {"default": 1024, "min": 64, "max": 8192, "step": 16}),
                 "height": ("INT", {"default": 1024, "min": 64, "max": 8192, "step": 16}),
                 "batch_size": ("INT", {"default": 1, "min": 1, "max": 1000, "step": 1}),
-                "multiple": xb_multiple_input(),
+                "multiple": hx_multiple_input(),
             }
         }
 
@@ -157,27 +157,27 @@ class XB_ImageParamsMasterMini:
     FUNCTION = "process"
     CATEGORY = "HX_ToolBox/Image_Params"
 
-    def process(self, aspect_ratio, width, height, batch_size, multiple=XB_MULTIPLE_DEFAULT):
-        m = xb_multiple(multiple)
-        safe_w, safe_h = xb_fit_size(aspect_ratio, width, height, m)
+    def process(self, aspect_ratio, width, height, batch_size, multiple=HX_MULTIPLE_DEFAULT):
+        m = hx_multiple(multiple)
+        safe_w, safe_h = hx_fit_size(aspect_ratio, width, height, m)
         return (safe_w, safe_h, batch_size, max(safe_w, safe_h))
 
 # ============================================================
-# XB_VideoParamsMaster — 视频参数主控
+# HX_VideoParamsMaster — 视频参数主控
 # ============================================================
-class XB_VideoParamsMaster:
+class HX_VideoParamsMaster:
     @classmethod
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "aspect_ratio": (XB_ASPECT_VALUES, {"default": "自定义"}),
+                "aspect_ratio": (HX_ASPECT_VALUES, {"default": "自定义"}),
                 "duration_display": ("STRING", {"default": "Video Duration: 0.00 s", "multiline": False}),
                 "width": ("INT", {"default": 480, "min": 64, "max": 8192, "step": 16}),
                 "height": ("INT", {"default": 832, "min": 64, "max": 8192, "step": 16}),
                 "length": ("INT", {"default": 81, "min": 1, "max": 9999, "step": 1}),
                 "fps": ("INT", {"default": 16, "min": 1, "max": 120, "step": 1}),
                 "fps_float": ("FLOAT", {"default": 16.0, "min": 1.0, "max": 120.0, "step": 0.01}),
-                "multiple": xb_multiple_input(),
+                "multiple": hx_multiple_input(),
             }
         }
 
@@ -187,12 +187,12 @@ class XB_VideoParamsMaster:
     CATEGORY = "HX_ToolBox/Image_Params"
 
     def process(self, aspect_ratio, duration_display, width, height, length, fps, fps_float,
-                multiple=XB_MULTIPLE_DEFAULT):
+                multiple=HX_MULTIPLE_DEFAULT):
         final_fps = int(round(fps))
-        m = xb_multiple(multiple)
-        safe_w, safe_h = xb_fit_size(aspect_ratio, width, height, m)
+        m = hx_multiple(multiple)
+        safe_w, safe_h = hx_fit_size(aspect_ratio, width, height, m)
 
-        is_free = xb_aspect_ratio(aspect_ratio) is None
+        is_free = hx_aspect_ratio(aspect_ratio) is None
         if is_free:
             safe_len = max(1, int(length))
         else:
@@ -201,9 +201,9 @@ class XB_VideoParamsMaster:
         return (safe_w, safe_h, safe_len, final_fps, float(final_fps), max(safe_w, safe_h))
 
 # ============================================================
-# XB_MasterParameter — 万能参数控制器
+# HX_MasterParameter — 万能参数控制器
 # ============================================================
-class XB_MasterParameter:
+class HX_MasterParameter:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -575,10 +575,10 @@ def load_video(meta_batch=None, unique_id=None, memory_limit_mb=None, vae=None,
 
 
 # ============================================================
-# XB_VideoLoader
+# HX_VideoLoader
 # ============================================================
 
-class XB_VideoLoader:
+class HX_VideoLoader:
     @classmethod
     def INPUT_TYPES(cls):
         input_dir = folder_paths.get_input_directory()
@@ -908,10 +908,10 @@ def _to_pingpong(inp):
 
 
 # ============================================================
-# XB_VideoCombine — 完整搬运 VHS VideoCombine，完全独立
+# HX_VideoCombine — 完整搬运 VHS VideoCombine，完全独立
 # ============================================================
 
-class XB_VideoCombine:
+class HX_VideoCombine:
     @classmethod
     def INPUT_TYPES(cls):
         ffmpeg_formats, format_widgets = _get_video_formats()

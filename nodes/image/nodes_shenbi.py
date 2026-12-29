@@ -12,9 +12,9 @@ HX-BOX - 🖌️ 神笔（ShenBi）
              两种模式的输出都**严格等于设定分辨率**：改完宽高/比例直接运行即可，
              输出会立刻按新分辨率等比覆盖 + 居中裁切，不必重新进画板画一遍。
 · 画幅比例 / 宽度 / 高度：与「HX-BOX - 🖼️ 图片参数大全mini」同一套比例联动，步长对齐 32。
-· 画笔（粗细 / 颜色 / 橡皮 / 翻转 / 旋转 / 上一步 / 下一步）在前端 js/xb_shenbi.js；
+· 画笔（粗细 / 颜色 / 橡皮 / 翻转 / 旋转 / 上一步 / 下一步）在前端 js/hx_shenbi.js；
   两个模式的画板**各存各的**、互不串台。⚠️ 画板存成**图片文件**（前端 POST /upload/image 到
-  input/xb_shenbi/），部件里只放文件名「xb_shenbi_<节点id>_<模式>.png」——绝不能内嵌 PNG
+  input/hx_shenbi/），部件里只放文件名「hx_shenbi_<节点id>_<模式>.png」——绝不能内嵌 PNG
   base64：一幅 1024² 的图就 1.7MB，工作流 JSON 会涨到几 MB，撑爆浏览器草稿配额后**整个工作流
   刷新即丢**。老工作流里已存在的 dataURL 仍然兼容解码。
     创作模式 → created_data（空 = 按设定分辨率现铺纯色画布）
@@ -78,7 +78,7 @@ def _snap(value, step=SIZE_STEP, minimum=SIZE_MIN, maximum=MAX_RESOLUTION):
 
 
 def _resolve_size(aspect_ratio, width, height):
-    """画幅比例联动（与 xb_master_param / 图片参数大全mini 同一套算法，步长换成 32）。"""
+    """画幅比例联动（与 hx_master_param / 图片参数大全mini 同一套算法，步长换成 32）。"""
     safe_w = _snap(width)
     safe_h = _snap(height)
     ratio = RATIO_MAP.get(aspect_ratio)
@@ -189,7 +189,7 @@ def _blank(width, height, canvas_color):
 
 
 # ── 节点 ────────────────────────────────────────────────────────────────────
-class XB_ShenBi:
+class HX_ShenBi:
     """🖌️ 神笔 —— 无输入、只输出 Image 的画板节点（创作 / 编辑 双模式）。"""
 
     @classmethod

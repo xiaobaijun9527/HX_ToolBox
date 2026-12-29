@@ -14,7 +14,7 @@
   · 官方对翻译/改编强调「音节 ↔ 音符对齐」，所以本节点额外给出逐行音节统计，
     用来判断同一段内的可唱性（这是 YuE2 独有的检查点，MiniMax 节点没有）。
 
-标签快捷插入、一键纯音乐骨架、自定义标签都在 js/xb_yue2_lyrics.js 里做。
+标签快捷插入、一键纯音乐骨架、自定义标签都在 js/hx_yue2_lyrics.js 里做。
 
 CATEGORY: HX/YuE2
 """
@@ -164,7 +164,7 @@ def check_lyrics(text: str) -> str:
     return "\n".join(head)
 
 
-class XB_YuE2Lyrics:
+class HX_YuE2Lyrics:
     """YuE2 歌词 — 段落标签 + 可唱性检查"""
 
     @classmethod

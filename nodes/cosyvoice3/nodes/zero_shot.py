@@ -1,5 +1,5 @@
 """
-XB CosyVoice3 Zero-Shot Voice Cloning Node
+HX CosyVoice3 Zero-Shot Voice Cloning Node
 Clone any voice from a reference audio sample
 """
 
@@ -54,7 +54,7 @@ def _ensure_ffmpeg():
     for exe in candidates:
         try:
             subprocess.run([exe, "-version"], capture_output=True, timeout=5, check=True)
-            print(f"[XB CosyVoice3 ZeroShot] ffmpeg ready: {exe}")
+            print(f"[HX CosyVoice3 ZeroShot] ffmpeg ready: {exe}")
             return exe
         except Exception:
             continue
@@ -90,7 +90,7 @@ def _patch_whisper():
                 args = ffmpeg + args[5:]
             super().__init__(args, **kwargs)
     subprocess.Popen = _FfmpegPopen
-    print(f"[XB CosyVoice3 ZeroShot] Whisper patched to use: {ffmpeg}")
+    print(f"[HX CosyVoice3 ZeroShot] Whisper patched to use: {ffmpeg}")
 
 def get_whisper_model():
     """Get cached Whisper model for transcription"""
@@ -99,11 +99,11 @@ def get_whisper_model():
         try:
             _patch_whisper()
             import whisper
-            print("[XB CosyVoice3 ZeroShot] Loading Whisper model for auto-transcription...")
+            print("[HX CosyVoice3 ZeroShot] Loading Whisper model for auto-transcription...")
             _whisper_model = whisper.load_model("base")
-            print("[XB CosyVoice3 ZeroShot] Whisper model loaded successfully")
+            print("[HX CosyVoice3 ZeroShot] Whisper model loaded successfully")
         except Exception as e:
-            print(f"[XB CosyVoice3 ZeroShot] Failed to load Whisper: {e}")
+            print(f"[HX CosyVoice3 ZeroShot] Failed to load Whisper: {e}")
             return None
     return _whisper_model
 
@@ -125,10 +125,10 @@ def transcribe_audio(audio_path: str) -> str:
         result = model.transcribe(audio_path, language=None)  # Auto-detect language
         transcript = result["text"].strip()
         detected_lang = result.get("language", "unknown")
-        print(f"[XB CosyVoice3 ZeroShot] Whisper detected language: {detected_lang}")
+        print(f"[HX CosyVoice3 ZeroShot] Whisper detected language: {detected_lang}")
         return transcript
     except Exception as e:
-        print(f"[XB CosyVoice3 ZeroShot] Whisper transcription failed: {e}")
+        print(f"[HX CosyVoice3 ZeroShot] Whisper transcription failed: {e}")
         return ""
 
 def is_cosyvoice3_model(model_info: Dict[str, Any]) -> bool:
@@ -137,7 +137,7 @@ def is_cosyvoice3_model(model_info: Dict[str, Any]) -> bool:
     return "cosyvoice3" in version or "fun-cosyvoice3" in version
 
 
-class XB_CosyVoice3_ZeroShot:
+class HX_CosyVoice3_ZeroShot:
     """
     Zero-shot voice cloning from reference audio
     """
@@ -145,7 +145,7 @@ class XB_CosyVoice3_ZeroShot:
     RETURN_TYPES = ("AUDIO",)
     RETURN_NAMES = ("audio",)
     FUNCTION = "clone_voice"
-    CATEGORY = "🔊XB CosyVoice3/Synthesis"
+    CATEGORY = "🔊HX CosyVoice3/Synthesis"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -207,9 +207,9 @@ class XB_CosyVoice3_ZeroShot:
             Tuple containing audio dict
         """
         print(f"\n{'='*60}")
-        print(f"[XB CosyVoice3 ZeroShot] Cloning voice...")
-        print(f"[XB CosyVoice3 ZeroShot] Text: {text[:50]}{'...' if len(text) > 50 else ''}")
-        print(f"[XB CosyVoice3 ZeroShot] Speed: {speed}x")
+        print(f"[HX CosyVoice3 ZeroShot] Cloning voice...")
+        print(f"[HX CosyVoice3 ZeroShot] Text: {text[:50]}{'...' if len(text) > 50 else ''}")
+        print(f"[HX CosyVoice3 ZeroShot] Speed: {speed}x")
         print(f"{'='*60}\n")
 
         # Check audio duration BEFORE try block so error propagates to ComfyUI
@@ -237,13 +237,13 @@ class XB_CosyVoice3_ZeroShot:
             sample_rate = cosyvoice_model.sample_rate  # Use actual model sample rate (24000 for v2/v3)
 
             # Prepare reference audio
-            print(f"[XB CosyVoice3 ZeroShot] Preparing reference audio...")
-            print(f"[XB CosyVoice3 ZeroShot] Model sample rate: {sample_rate} Hz")
-            print(f"[XB CosyVoice3 ZeroShot] Reference audio duration: {ref_duration:.1f}s (max 30s)")
+            print(f"[HX CosyVoice3 ZeroShot] Preparing reference audio...")
+            print(f"[HX CosyVoice3 ZeroShot] Model sample rate: {sample_rate} Hz")
+            print(f"[HX CosyVoice3 ZeroShot] Reference audio duration: {ref_duration:.1f}s (max 30s)")
 
             # Save audio directly WITHOUT preprocessing - CosyVoice's load_wav() handles mono/resampling
             temp_file = save_raw_audio_to_tempfile(reference_audio)
-            print(f"[XB CosyVoice3 ZeroShot] Saved reference audio to temp file")
+            print(f"[HX CosyVoice3 ZeroShot] Saved reference audio to temp file")
 
             # Detect model version for proper formatting (use cached flag or detect from version string)
             is_v3 = model.get("is_cosyvoice3", False) or is_cosyvoice3_model(model)
@@ -252,17 +252,17 @@ class XB_CosyVoice3_ZeroShot:
             pbar = comfy.utils.ProgressBar(4)
 
             # Step 1: Auto-transcribe using Whisper
-            print(f"[XB CosyVoice3 ZeroShot] Auto-transcribing reference audio with Whisper...")
+            print(f"[HX CosyVoice3 ZeroShot] Auto-transcribing reference audio with Whisper...")
             pbar.update_absolute(0, 4)
 
             transcript = transcribe_audio(temp_file)
             use_cross_lingual_fallback = False
 
             if transcript:
-                print(f"[XB CosyVoice3 ZeroShot] Transcribed: '{transcript[:100]}{'...' if len(transcript) > 100 else ''}'")
+                print(f"[HX CosyVoice3 ZeroShot] Transcribed: '{transcript[:100]}{'...' if len(transcript) > 100 else ''}'")
             else:
-                print(f"[XB CosyVoice3 ZeroShot] WARNING: Transcription failed or empty audio.")
-                print(f"[XB CosyVoice3 ZeroShot] Falling back to cross-lingual mode (voice cloning without transcript)...")
+                print(f"[HX CosyVoice3 ZeroShot] WARNING: Transcription failed or empty audio.")
+                print(f"[HX CosyVoice3 ZeroShot] Falling back to cross-lingual mode (voice cloning without transcript)...")
                 use_cross_lingual_fallback = True
 
             pbar.update_absolute(1, 4)
@@ -287,7 +287,7 @@ class XB_CosyVoice3_ZeroShot:
 
             if use_cross_lingual_fallback or formatted_prompt_text is None:
                 # Use cross-lingual as fallback (extracts voice without needing transcript)
-                print(f"[XB CosyVoice3 ZeroShot] Using cross-lingual mode (no transcript required)...")
+                print(f"[HX CosyVoice3 ZeroShot] Using cross-lingual mode (no transcript required)...")
 
                 # For CosyVoice3 cross-lingual, add system prompt to tts_text
                 if is_v3:
@@ -304,7 +304,7 @@ class XB_CosyVoice3_ZeroShot:
                 )
             else:
                 # Use standard zero-shot with transcript
-                print(f"[XB CosyVoice3 ZeroShot] Running zero-shot inference...")
+                print(f"[HX CosyVoice3 ZeroShot] Running zero-shot inference...")
 
                 output = cosyvoice_model.inference_zero_shot(
                     tts_text=text,
@@ -321,12 +321,12 @@ class XB_CosyVoice3_ZeroShot:
             for chunk in output:
                 chunk_count += 1
                 all_speech.append(chunk['tts_speech'])
-                print(f"[XB CosyVoice3 ZeroShot] Processed chunk {chunk_count}")
+                print(f"[HX CosyVoice3 ZeroShot] Processed chunk {chunk_count}")
 
             # Concatenate all chunks
             if len(all_speech) > 1:
                 waveform = torch.cat(all_speech, dim=-1)
-                print(f"[XB CosyVoice3 ZeroShot] Combined {len(all_speech)} chunks")
+                print(f"[HX CosyVoice3 ZeroShot] Combined {len(all_speech)} chunks")
             else:
                 waveform = all_speech[0]
 
@@ -347,16 +347,16 @@ class XB_CosyVoice3_ZeroShot:
             pbar.update_absolute(4, 4)
 
             print(f"\n{'='*60}")
-            print(f"[XB CosyVoice3 ZeroShot] Voice cloned successfully!")
-            print(f"[XB CosyVoice3 ZeroShot] Duration: {duration:.2f} seconds")
-            print(f"[XB CosyVoice3 ZeroShot] Sample rate: {sample_rate} Hz")
+            print(f"[HX CosyVoice3 ZeroShot] Voice cloned successfully!")
+            print(f"[HX CosyVoice3 ZeroShot] Duration: {duration:.2f} seconds")
+            print(f"[HX CosyVoice3 ZeroShot] Sample rate: {sample_rate} Hz")
             print(f"{'='*60}\n")
 
             return (audio,)
 
         except Exception as e:
             error_msg = f"语音克隆失败: {str(e)}"
-            print(f"[XB CosyVoice3 ZeroShot] [!] {error_msg}")
+            print(f"[HX CosyVoice3 ZeroShot] [!] {error_msg}")
             empty_audio = {"waveform": torch.zeros(1, 1, 22050), "sample_rate": 22050}
             return (empty_audio,)
 

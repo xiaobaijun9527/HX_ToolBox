@@ -81,7 +81,7 @@ def _dot(text: str) -> str:
     return value if value.endswith(".") else value + "."
 
 
-class XB_YuE2StylePrompt:
+class HX_YuE2StylePrompt:
     """YuE2 风格提示 — 6 段维度 → 官方风格串"""
 
     _RECIPES = RECIPES

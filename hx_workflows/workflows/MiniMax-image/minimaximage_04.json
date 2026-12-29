@@ -365,7 +365,7 @@
     },
     {
       "id": 69,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         -330,
         10
@@ -383,7 +383,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "1d9cd0bf9fe5f10b3894bc2e677e88fa62d36c9c",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 198,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -400,14 +400,14 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
     },
     {
       "id": 70,
-      "type": "XB_CanvasLabel",
+      "type": "HX_CanvasLabel",
       "pos": [
         1480,
         210
@@ -425,7 +425,7 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "1d9cd0bf9fe5f10b3894bc2e677e88fa62d36c9c",
-        "Node name for S&R": "XB_CanvasLabel",
+        "Node name for S&R": "HX_CanvasLabel",
         "fontSize": 55,
         "fontColor": "#ffffff",
         "textAlign": "left",
@@ -442,7 +442,7 @@
         ""
       ],
       "widgets_values_named": {
-        "xb_label_view": ""
+        "hx_label_view": ""
       },
       "color": "transparent",
       "bgcolor": "transparent"
@@ -659,7 +659,7 @@
     },
     {
       "id": 75,
-      "type": "XB_DisableNodes",
+      "type": "HX_DisableNodes",
       "pos": [
         700,
         1120
@@ -676,8 +676,8 @@
       "properties": {
         "cnr_id": "HX_ToolBox",
         "ver": "259d54e6e4d94fb65e523dbb2f2e47403022dd73",
-        "Node name for S&R": "XB_DisableNodes",
-        "xb_nodes": [
+        "Node name for S&R": "HX_DisableNodes",
+        "hx_nodes": [
           {
             "id": "73",
             "title": "加载图像2"
@@ -691,7 +691,7 @@
             "title": "加载图像4"
           }
         ],
-        "xb_off_mode": "bypass"
+        "hx_off_mode": "bypass"
       },
       "inputs": [],
       "outputs": [],
@@ -1264,7 +1264,7 @@
           },
           {
             "id": 63,
-            "type": "XB_SageAttentionAccelerator",
+            "type": "HX_SageAttentionAccelerator",
             "pos": [
               320,
               -190
@@ -1279,7 +1279,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "6e2e3d3ba785fa4cdd9d98b7eed19c72764a8285",
-              "Node name for S&R": "XB_SageAttentionAccelerator"
+              "Node name for S&R": "HX_SageAttentionAccelerator"
             },
             "inputs": [
               {
@@ -1409,7 +1409,7 @@
           },
           {
             "id": 64,
-            "type": "XB_ImageScalePixels",
+            "type": "HX_ImageScalePixels",
             "pos": [
               -480,
               590
@@ -1424,7 +1424,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "259d54e6e4d94fb65e523dbb2f2e47403022dd73",
-              "Node name for S&R": "XB_ImageScalePixels"
+              "Node name for S&R": "HX_ImageScalePixels"
             },
             "inputs": [
               {
@@ -1663,7 +1663,7 @@
           },
           {
             "id": 67,
-            "type": "XB_VAEDecodeTiledImage",
+            "type": "HX_VAEDecodeTiledImage",
             "pos": [
               1190,
               -10
@@ -1678,7 +1678,7 @@
             "properties": {
               "cnr_id": "HX_ToolBox",
               "ver": "259d54e6e4d94fb65e523dbb2f2e47403022dd73",
-              "Node name for S&R": "XB_VAEDecodeTiledImage"
+              "Node name for S&R": "HX_VAEDecodeTiledImage"
             },
             "inputs": [
               {

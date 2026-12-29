@@ -1,5 +1,5 @@
 """
-XB-ToolBox Qwen 图像编辑编码节点
+HX-ToolBox Qwen 图像编辑编码节点
 =================================
 复刻官方 TextEncodeQwenImageEdit / TextEncodeQwenImageEditPlus。
 转换为传统 ComfyUI 节点格式，图片输入动态增加（最多9张）。
@@ -24,7 +24,7 @@ LLAMA_TEMPLATE = (
 )
 
 
-class XB_TextEncodeQwenImageEdit:
+class HX_TextEncodeQwenImageEdit:
     """Qwen 图像编辑编码（基础版）— 图片输入动态扩展，最多9张。"""
 
     @classmethod
@@ -73,7 +73,7 @@ class XB_TextEncodeQwenImageEdit:
         return (conditioning,)
 
 
-class XB_TextEncodeQwenImageEditPlus:
+class HX_TextEncodeQwenImageEditPlus:
     """Qwen 图像编辑编码（增强版）— 多图VL标记 + 动态图片槽位，最多9张。"""
 
     @classmethod

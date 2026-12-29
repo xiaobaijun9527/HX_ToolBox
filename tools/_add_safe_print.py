@@ -8,14 +8,14 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 TARGETS = {
     "nodes_image_prompt_preset_pro.py": [
-        ("print(f\"[XB-生图预设Pro] 🧠 ", "safe_print(f\"[XB-生图预设Pro] 🧠 "),
-        ("print(\"[XB-生图预设Pro] ⚠️ 输出含对比式修改说明", "safe_print(\"[XB-生图预设Pro] ⚠️ 输出含对比式修改说明"),
-        ("print(\"[XB-生图预设Pro] ✅ 重试后已得到直接的最终画面描述\")",
-         "safe_print(\"[XB-生图预设Pro] ✅ 重试后已得到直接的最终画面描述\")"),
-        ("print(\"[XB-生图预设Pro] ⚠️ 重试仍不合格", "safe_print(\"[XB-生图预设Pro] ⚠️ 重试仍不合格"),
+        ("print(f\"[HX-生图预设Pro] 🧠 ", "safe_print(f\"[HX-生图预设Pro] 🧠 "),
+        ("print(\"[HX-生图预设Pro] ⚠️ 输出含对比式修改说明", "safe_print(\"[HX-生图预设Pro] ⚠️ 输出含对比式修改说明"),
+        ("print(\"[HX-生图预设Pro] ✅ 重试后已得到直接的最终画面描述\")",
+         "safe_print(\"[HX-生图预设Pro] ✅ 重试后已得到直接的最终画面描述\")"),
+        ("print(\"[HX-生图预设Pro] ⚠️ 重试仍不合格", "safe_print(\"[HX-生图预设Pro] ⚠️ 重试仍不合格"),
     ],
     "nodes_qwen_prompt_preset.py": [
-        ("print(f\"[XB-Qwen提示词预设] ⚠️", "safe_print(f\"[XB-Qwen提示词预设] ⚠️"),
+        ("print(f\"[HX-Qwen提示词预设] ⚠️", "safe_print(f\"[HX-Qwen提示词预设] ⚠️"),
     ],
 }
 

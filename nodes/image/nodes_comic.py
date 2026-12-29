@@ -5,9 +5,9 @@ HX-BOX AI 漫画文字渲染节点 (生产版 v3.0)
 从根本上解决扩散模型生成中文对白时的笔画畸形、鬼影残留与排版错位问题。
 
 节点清单:
-  XB_ComicPromptParser      — 前端：智能提示词解析分流 + 字数-气泡尺寸映射
-  XB_ComicTextRenderer      — 第一代：手动精确坐标渲染 (旁白/拟声词降级预案)
-  XB_AutoBubbleTextRenderer — 第二代：全自动 CV 寻迹 + 数字涂改液 + 三层防御
+  HX_ComicPromptParser      — 前端：智能提示词解析分流 + 字数-气泡尺寸映射
+  HX_ComicTextRenderer      — 第一代：手动精确坐标渲染 (旁白/拟声词降级预案)
+  HX_AutoBubbleTextRenderer — 第二代：全自动 CV 寻迹 + 数字涂改液 + 三层防御
 """
 
 import os
@@ -101,9 +101,9 @@ def _wrap_text(text, font, max_width, draw):
 
 
 # ============================================================
-# 节点 A: XB_ComicPromptParser — 前端提示词智能分流
+# 节点 A: HX_ComicPromptParser — 前端提示词智能分流
 # ============================================================
-class XB_ComicPromptParser:
+class HX_ComicPromptParser:
     """从含 [台词] 标记的剧本中提取台词并清洗提示词。
     自动根据字数向大模型注入匹配的气泡尺寸描述，实现 SSOT 单一数据源架构。"""
 
@@ -156,14 +156,14 @@ class XB_ComicPromptParser:
 
         cleaned = re.sub(r"\[(.*?)\]", replacer, raw_prompt, flags=re.DOTALL)
         pipeline = " | ".join(dialogues)
-        print(f"[XB_ComicPromptParser] 提取 {len(dialogues)} 句台词，已按字数映射气泡尺寸")
+        print(f"[HX_ComicPromptParser] 提取 {len(dialogues)} 句台词，已按字数映射气泡尺寸")
         return (cleaned, pipeline)
 
 
 # ============================================================
-# 节点 B: XB_ComicTextRenderer — 手动精确坐标 (降级预案)
+# 节点 B: HX_ComicTextRenderer — 手动精确坐标 (降级预案)
 # ============================================================
-class XB_ComicTextRenderer:
+class HX_ComicTextRenderer:
     """在图像指定坐标用系统字体精确渲染文字。
     用于全自动节点无法覆盖的场景：旁白、拟声词、无气泡文本。"""
 
@@ -238,9 +238,9 @@ class XB_ComicTextRenderer:
 
 
 # ============================================================
-# 节点 C: XB_AutoBubbleTextRenderer — 全自动 CV 寻迹 + 涂改液
+# 节点 C: HX_AutoBubbleTextRenderer — 全自动 CV 寻迹 + 涂改液
 # ============================================================
-class XB_AutoBubbleTextRenderer:
+class HX_AutoBubbleTextRenderer:
     """OpenCV 自动扫描白色对话框 -> 涂改液抹除鬼影 -> 填入台词。
     含三层防御: 暗黑模式 / 形状过滤 / 边界分离。
     形态学预处理解决气泡内纹理导致的识别断裂。"""
@@ -299,7 +299,7 @@ class XB_AutoBubbleTextRenderer:
                     max_aspect_ratio=3.5, erode_iterations=1, morph_close_size=15):
         if not HAS_CV2:
             raise ImportError(
-                "[XB_AutoBubbleTextRenderer] 需要 opencv-python。请运行: pip install opencv-python")
+                "[HX_AutoBubbleTextRenderer] 需要 opencv-python。请运行: pip install opencv-python")
 
         fg = _parse_hex(text_color)
         dialogues = [d.strip() for d in text.split("|") if d.strip()]
@@ -443,5 +443,5 @@ class XB_AutoBubbleTextRenderer:
             results.append(torch.from_numpy(result))
 
         out_info = "\n".join(info)
-        print(f"[XB_AutoBubbleTextRenderer]\n{out_info}")
+        print(f"[HX_AutoBubbleTextRenderer]\n{out_info}")
         return (torch.stack(results, dim=0), out_info)

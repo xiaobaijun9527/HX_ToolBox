@@ -1,5 +1,5 @@
 """
-XB-ToolBox 模型加载大全节点 (GGUF版)
+HX-ToolBox 模型加载大全节点 (GGUF版)
 =====================================
 V1_GGUF: UNet(GGUF) + CLIP(GGUF) + LoRA(多槽) + VAE + Sage + BlockSwap
 V2_GGUF: 高噪/低噪 UNet(GGUF) + CLIP(GGUF) + 双LoRA + 双Sage + 双BlockSwap
@@ -37,7 +37,7 @@ def _load_gguf():
     if _GGUF_LOADED:
         return
     root = _find_gguf_root()
-    pkg_name = "_xb_gguf_nodes"
+    pkg_name = "_hx_gguf_nodes"
 
     # 加载包 __init__.py
     init_path = os.path.join(root, "__init__.py")
@@ -74,7 +74,7 @@ def _load_gguf():
 
 def _gguf_nodes():
     _load_gguf()
-    return sys.modules["_xb_gguf_nodes.nodes"]
+    return sys.modules["_hx_gguf_nodes.nodes"]
 
 
 # ══════════════════════════════════════════════════════════
@@ -108,8 +108,8 @@ def _apply_sage_attention(model, preset: str):
     if preset == "关闭" or model is None:
         return model
     try:
-        from ..core.nodes_sageatt import XB_SageAttentionAccelerator
-        return XB_SageAttentionAccelerator().patch(model, preset)[0]
+        from ..core.nodes_sageatt import HX_SageAttentionAccelerator
+        return HX_SageAttentionAccelerator().patch(model, preset)[0]
     except Exception:
         return model
 
@@ -118,16 +118,16 @@ def _apply_block_swap(model, blocks_to_swap: int):
     if blocks_to_swap == 0 or model is None:
         return model
     try:
-        from ..core.nodes_blockswap import XB_UNetBlockSwap
-        return XB_UNetBlockSwap().set_callback(model, blocks_to_swap)[0]
+        from ..core.nodes_blockswap import HX_UNetBlockSwap
+        return HX_UNetBlockSwap().set_callback(model, blocks_to_swap)[0]
     except Exception:
         return model
 
 
 # ══════════════════════════════════════════════════════════
-# XB_ModelLoaderV1_GGUF
+# HX_ModelLoaderV1_GGUF
 # ══════════════════════════════════════════════════════════
-class XB_ModelLoaderV1_GGUF:
+class HX_ModelLoaderV1_GGUF:
 
     MAX_LORA_SLOTS = 8
 
@@ -179,9 +179,9 @@ class XB_ModelLoaderV1_GGUF:
 
 
 # ══════════════════════════════════════════════════════════
-# XB_ModelLoaderV2_GGUF
+# HX_ModelLoaderV2_GGUF
 # ══════════════════════════════════════════════════════════
-class XB_ModelLoaderV2_GGUF:
+class HX_ModelLoaderV2_GGUF:
 
     MAX_LORA_SLOTS = 4
 
@@ -254,9 +254,9 @@ class XB_ModelLoaderV2_GGUF:
 
 
 # ══════════════════════════════════════════════════════════
-# XB_ModelLoaderV3_GGUF
+# HX_ModelLoaderV3_GGUF
 # ══════════════════════════════════════════════════════════
-class XB_ModelLoaderV3_GGUF:
+class HX_ModelLoaderV3_GGUF:
 
     MAX_LORA_SLOTS = 8
 

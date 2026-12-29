@@ -7,7 +7,7 @@ HX-BOX 提示词多行节点
 """
 
 
-class XB_PromptLine:
+class HX_PromptLine:
     """提示词多行 — 多行文本 → 逐行列表输出。"""
 
     @classmethod

@@ -8,7 +8,7 @@ HX-BOX - 🖼️ Qwen2.1提示词预设
    · latent类型（9 种主流模型，逐字段对齐官方 latent_format）
    · 输出语言 / 预设模式 / 设定词（三视图·四视图·五视图·背景纯透明）
    · 画幅比例 / 宽度 / 高度 / 生成数量
-   · 元素面板提示词拼装（8 大类词表，前端 js/xb_qwen_prompt_preset.js）
+   · 元素面板提示词拼装（8 大类词表，前端 js/hx_qwen_prompt_preset.js）
 
 ② 文本生成（官方两个节点的参数，逐字对齐）
    · 总开关 llm_enable（弹窗「🤖 LLM设置」顶部的单选「启用LLM增强 / 关闭LLM增强」，默认启用）
@@ -19,7 +19,7 @@ HX-BOX - 🖼️ Qwen2.1提示词预设
      repetition_penalty / presence_penalty / seed / thinking / use_default_template / mtp
    * 入参 prompt = 【参考设定·设定词】+【正文】+【额外要求·追加设定】
    · 出参 = 设定词原封不动置顶 + 生成文本（与「生图提示词预设」的成句规则一致）
-   · SKILL选择 = xb_skill/skills 里的 txt，整段作为官方 Generate Text 的 system_prompt 送进模型
+   · SKILL选择 = hx_skill/skills 里的 txt，整段作为官方 Generate Text 的 system_prompt 送进模型
      （与官方同义：use_default_template = 关时 system_prompt 被忽略）
 
 输出：提示词 / 空latent（只有两路；没有 提示词列表 / 提示词设定）
@@ -104,7 +104,7 @@ def mode_needs_image(preset_mode):
 
 
 def mode_skill_hint(preset_mode):
-    """该预设模式推荐搭配的 SKILL 文件（xb_skill/skills；仅供面板展示，不自动改用户设置）"""
+    """该预设模式推荐搭配的 SKILL 文件（hx_skill/skills；仅供面板展示，不自动改用户设置）"""
     return "system_prompt_edit.txt" if mode_needs_image(preset_mode) else "system_prompt_t2i.txt"
 
 # ── SKILL 三态：不用 / 手动 / 自动（默认自动）────────────────────────────
@@ -140,7 +140,7 @@ def effective_skill_text(skill_mode, skill_name, preset_mode, use_default_templa
     name = effective_skill_name(skill_mode, skill_name, preset_mode)
     if not name or name == SKILL_NONE:
         return ""
-    return _read_skill_text(name, "[XB-Qwen提示词预设]")
+    return _read_skill_text(name, "[HX-Qwen提示词预设]")
 
 
 def safe_print(msg):
@@ -318,7 +318,7 @@ def _norm_combo(value, options, default):
 
 
 # ============================================================================
-# 画幅比例 + 步长联动（与 XB_ImageParamsMaster.process 逐行等价）
+# 画幅比例 + 步长联动（与 HX_ImageParamsMaster.process 逐行等价）
 # ============================================================================
 def _round_step(value, step=SIZE_STEP, min_size=SIZE_MIN, max_size=MAX_RESOLUTION):
     """按 step 四舍五入并钳制上下限。
@@ -365,7 +365,7 @@ def normalize_size(aspect_ratio, width, height, step=SIZE_STEP,
                    min_size=SIZE_MIN, max_size=MAX_RESOLUTION):
     """按画幅比例归一宽高：Free 只做步长锁定；固定比例以「输入中较大的一边」为基准反算另一边。
 
-    与前端 js/xb_image_prompt_preset.js 的 snapFromWidth/snapFromHeight 结果一致（幂等）：
+    与前端 js/hx_image_prompt_preset.js 的 snapFromWidth/snapFromHeight 结果一致（幂等）：
     前端负责「按你正在改的那一边为基准」即时联动，后端只做无方向归一，两者对已联动过的
     数值不产生二次改动。step/min/max 由当前空 latent 类型决定（官方各节点步长并不相同）。
     """
@@ -705,11 +705,11 @@ def build_prompt(lang, preset_mode, three_view_text, body, has_image=None, io_mo
 # ============================================================================
 # 节点
 # ============================================================================
-from ...libs.xb_skills import SKILL_NONE as _SKILL_NONE
-from ...libs.xb_skills import skill_list as _skill_lister
-from ...libs.xb_skills import skill_path as _skill_pather
-from ...libs.xb_skills import skill_sig as _skill_signer
-from ...libs.xb_skills import skill_text as _read_skill_text
+from ...libs.hx_skills import SKILL_NONE as _SKILL_NONE
+from ...libs.hx_skills import skill_list as _skill_lister
+from ...libs.hx_skills import skill_path as _skill_pather
+from ...libs.hx_skills import skill_sig as _skill_signer
+from ...libs.hx_skills import skill_text as _read_skill_text
 
 DEFAULT_LANG = OUTPUT_LANGS[0]
 # 用户要求：本节点的latent类型默认 Qwen-image（与节点定位一致）
@@ -717,7 +717,7 @@ DEFAULT_LATENT = "Qwen-image" if "Qwen-image" in LATENT_KINDS else DEFAULT_LATEN
 
 # ══════════════════════════════════════════════════════════════
 #  SKILL（技能文件 = 官方 Generate Text 的 system_prompt）
-#  读取器在 xb_skills.py（与「生图提示词预设Pro」共用一份）
+#  读取器在 hx_skills.py（与「生图提示词预设Pro」共用一份）
 # ══════════════════════════════════════════════════════════════
 
 SKILL_NONE = _SKILL_NONE                       # combo 第一项 = 不接技能（与旧工作流行为一致）
@@ -736,7 +736,7 @@ def _skill_sig(name):
 
 
 def _skill_text(name):
-    return _read_skill_text(name, "[XB-Qwen提示词预设]")
+    return _read_skill_text(name, "[HX-Qwen提示词预设]")
 
 # ═══════════════════════════════════════════════════════════════
 #  官方节点参数表（逐字复制，升级 ComfyUI 后如果官方枚举变了只需改这里）
@@ -797,7 +797,7 @@ DEFAULT_SETTINGS = {
 def parse_settings(raw):
     """manager_settings（JSON 字符串 / 字典 / None）→ 完整配置
 
-    配置段在 `manager_settings.qwen` 下（与前端 xbrParseQwen / xbrSaveJson 对齐）；
+    配置段在 `manager_settings.qwen` 下（与前端 hxrParseQwen / hxrSaveJson 对齐）；
     为兼容早期写在顶层的写法，两处都读，qwen 优先。
     ⚠️ `extra_settings`（追加设定）的**面板入口已按用户要求删除**，这里保留读取只为兼容
        旧工作流里已经填过的值（新节点永远是空串，等于不追加【额外要求】）。
@@ -895,7 +895,7 @@ def get_clip(clip_name, clip_type, device):
         return _CLIP_CACHE["clip"]
     if not key[0]:
         raise ValueError(
-            "[XB-Qwen提示词预设] 未找到文本编码器模型\n"
+            "[HX-Qwen提示词预设] 未找到文本编码器模型\n"
             "请把文本编码器（例如 Qwen-Image 的 text encoder）放进 ComfyUI/models/text_encoders，\n"
             "再点节点上的「🤖 LLM设置」→ 模型选择 里选它。"
         )
@@ -917,7 +917,7 @@ def get_clip(clip_name, clip_type, device):
 #  节点
 # ═══════════════════════════════════════════════════════════════
 
-class XB_QwenPromptPreset:
+class HX_QwenPromptPreset:
     """Qwen2.1提示词预设：生图预设（提示词拼装 + 空latent）+ 官方 Load CLIP + 官方 Generate Text。"""
 
     @classmethod
@@ -953,7 +953,7 @@ class XB_QwenPromptPreset:
                 }),
                 "skill_name": (skill_list(), {
                     "default": SKILL_NONE,
-                    "tooltip": "SKILL选择：xb_skill/skills 里的 txt，整段作为模型自带的系统提示词（官方 Generate Text 的 system_prompt）；"
+                    "tooltip": "SKILL选择：hx_skill/skills 里的 txt，整段作为模型自带的系统提示词（官方 Generate Text 的 system_prompt）；"
                                "仅在「SKILL 模式 = 手动」时生效；「使用内置模板」关闭时也不生效",
                 }),
                 "aspect_ratio": (list(ASPECT_RATIO_OPTIONS), {
@@ -985,7 +985,7 @@ class XB_QwenPromptPreset:
                 # ══ ③ 官方 Load CLIP（模型选择）══
                 #   用 STRING 而不是 COMBO：模型文件被删/改名、或「关闭 LLM 增强」时，
                 #   COMBO 的「值必须在列表里」校验会直接卡住队列（value_not_in_list）。
-                #   下拉列表由前端从官方 CLIPLoader 的 object_info 注入（js/xb_qwen_prompt_preset.js）。
+                #   下拉列表由前端从官方 CLIPLoader 的 object_info 注入（js/hx_qwen_prompt_preset.js）。
                 "clip_name": ("STRING", {
                     "default": _first_text_encoder(),
                     "tooltip": "文本编码器（models/text_encoders）。与官方 Load CLIP 同一个列表。",
@@ -1166,7 +1166,7 @@ class XB_QwenPromptPreset:
         except Exception:
             img_count = 0
         if mode_needs_image(preset_mode) and img_count == 0:
-            safe_print(f"[XB-Qwen提示词预设] ⚠️ 当前档位「{preset_mode}」属于图生图，但没有接参考图"
+            safe_print(f"[HX-Qwen提示词预设] ⚠️ 当前档位「{preset_mode}」属于图生图，但没有接参考图"
                   f"（🖼️ 图像，多张按批接即可）→ 本次按「文生图」设定词纯文字生成")
 
         # ⛔「关闭 LLM 增强」（默认启用）：整段跳过 —— 不加载文本编码器、不生成文本
@@ -1174,7 +1174,7 @@ class XB_QwenPromptPreset:
         if llm_enable:
             clip = get_clip(clip_name, clip_type, device)
             try:                                          # 日志留痕：看得见“到底送了什么给文本编码器”
-                print(f"[XB-Qwen提示词预设] 送模型 prompt（{len(model_prompt)} 字）："
+                print(f"[HX-Qwen提示词预设] 送模型 prompt（{len(model_prompt)} 字）："
                       f"{model_prompt[:120].replace(chr(10), ' / ')}" + ("…" if len(model_prompt) > 120 else ""))
             except Exception:
                 pass
@@ -1209,7 +1209,7 @@ class XB_QwenPromptPreset:
                 gen_text = raw
             gen_text = gen_text.strip()
         else:
-            safe_print("[XB-Qwen提示词预设] ⛔ 已关闭 LLM 增强 → 只输出拼装好的提示词"
+            safe_print("[HX-Qwen提示词预设] ⛔ 已关闭 LLM 增强 → 只输出拼装好的提示词"
                        "（不加载文本编码器、不生成文本）")
 
         # ④ 设定词原封不动置顶（与未生成时的成句规则一致；t2i/i2i 模版条款同样进最终提示词）
@@ -1226,7 +1226,7 @@ class XB_QwenPromptPreset:
                      f"丨Text 最大长度 {max_length}·采样 {sampling_mode}·思考 {'开' if thinking else '关'}"
                      f"丨SKILL {skill_used}（{len(skill_text)} 字·{skill_mode_of(skill_mode)}）"
                      ) if llm_enable else "丨LLM 增强 关闭（不加载 CLIP、不生成文本）"
-        print(f"[XB-Qwen提示词预设] {spec['label']} 丨 {w}x{h}（{aspect_ratio}·步长 {spec['step']}）"
+        print(f"[HX-Qwen提示词预设] {spec['label']} 丨 {w}x{h}（{aspect_ratio}·步长 {spec['step']}）"
               f"丨数量 {shape[0] if shape else batch_size}丨空latent {shape}"
               f"{llm_state}"
               f"丨模式 {preset_mode}丨模版 {io_eff}"
@@ -1245,9 +1245,9 @@ class XB_QwenPromptPreset:
 
 
 NODE_CLASS_MAPPINGS = {
-    "XB_QwenPromptPreset": XB_QwenPromptPreset,
+    "HX_QwenPromptPreset": HX_QwenPromptPreset,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "XB_QwenPromptPreset": "HX-BOX - 🖼️ 文生图提示词预设（CLIP）",
+    "HX_QwenPromptPreset": "HX-BOX - 🖼️ 文生图提示词预设（CLIP）",
 }

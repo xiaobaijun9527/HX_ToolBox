@@ -7,7 +7,7 @@
   —— 画幅比例 + 步长锁定 + 比例联动 100% 复刻本包「HX-BOX - 🖼️ 图片参数大全」
      （去掉强度(小数)/强度(整数)/缩放尺寸三项）
   —— 预设句不再是表面参数（节点上没有文本显示框）：选哪个预设模式，就用该模式预设 txt 的内容
-· 表面 6 个按钮（UI 在 js/xb_image_prompt_preset.js）：
+· 表面 6 个按钮（UI 在 js/hx_image_prompt_preset.js）：
      🏷️ 风格 ｜ 🎥 视角 ｜ 👤 主体 ｜ 🎬 姿态 ｜ 👚 装扮 ｜ 🎒 道具 ｜ 💡 光影 ｜ 🏞️ 背景
      每个按钮打开**该分类**的独立面板；面板顶部「分类签」切换子类
      （例：风格 → 真人/动画/3D/绘画插画/特殊风格），选项行 = ➕ ➖ 选项名 添加详细描述
@@ -35,8 +35,8 @@
 · `internal_prompt`（内部字段，同上前端隐藏）存提示词正文；
 · latent类型 / 输出语言 / 预设模式 / 预设句 都是**节点表面参数**（随工作流保存）。
 
-预设模式 = 预设 txt 文件（见 xb_presets.py）：
-· 目录 `xb_skill/XB_ImagePromptPreset/ZH` 与 `.../EN`，**一个 txt = 一个选项**；
+预设模式 = 预设 txt 文件（见 hx_presets.py）：
+· 目录 `hx_skill/HX_ImagePromptPreset/ZH` 与 `.../EN`，**一个 txt = 一个选项**；
 · 文件名（去掉 `01-` 这类排序前缀）= 选项名，文件内容 = 该选项的设定词；
 · 按 ComfyUI 系统语言自动选目录：中文 → ZH，其他语言 → EN；
 · 目录缺失或没有 txt 时回退到下面内置的 PRESET_TEXT（老部署/老工作流行为不变）。
@@ -49,10 +49,10 @@ import torch
 import comfy.model_management
 import nodes
 
-from ...libs.xb_skills import SKILL_NONE, skill_text
-from ...libs import xb_presets
+from ...libs.hx_skills import SKILL_NONE, skill_text
+from ...libs import hx_presets
 
-# ── 画幅比例（与本包 XB_ImageParamsMaster 完全一致的选项顺序） ──────────────
+# ── 画幅比例（与本包 HX_ImageParamsMaster 完全一致的选项顺序） ──────────────
 ASPECT_RATIO_OPTIONS = ["Free", "1:1", "16:9", "9:16", "4:3", "3:4", "21:9", "2:3", "3:2"]
 ASPECT_RATIO_MAP = {"1:1": 1.0, "16:9": 16 / 9, "9:16": 9 / 16,
                     "4:3": 4 / 3, "3:4": 3 / 4, "21:9": 21 / 9, "2:3": 2 / 3, "3:2": 3 / 2}
@@ -66,7 +66,7 @@ OUTPUT_LANGS = ["中文 [ZH]", "英文 [EN]"]
 LANG_ZH = OUTPUT_LANGS[0]
 LANG_EN = OUTPUT_LANGS[1]
 
-# 预设模式：改由 xb_skill 预设文件提供（一个 txt = 一个选项），这里只保留**内置兜底**清单
+# 预设模式：改由 hx_skill 预设文件提供（一个 txt = 一个选项），这里只保留**内置兜底**清单
 # （老部署没有预设文件夹 / 文件被删光时用；也是老工作流里的历史档位名，改名必须同步 MODE_ALIASES）
 MODE_TEXT2IMG = "无预设"
 MODE_THREE_VIEW = "人物三视图"
@@ -89,17 +89,17 @@ _BUILTIN_PRESET_MODES = [
     MODE_KEEP_SUBJECT, MODE_LOCAL_EDIT, MODE_RESTORE, MODE_STYLIZE, MODE_PANO360, MODE_MULTI_REF,
 ]
 
-PRESET_NODE_NAME = "XB_ImagePromptPreset"
+PRESET_NODE_NAME = "HX_ImagePromptPreset"
 
 
 def preset_lang_folder(output_lang=None):
     """「输出语言」下拉值 → 预设文件语言目录（中文 [ZH] → ZH，其余 → EN）"""
-    return xb_presets.ZH if output_lang == LANG_ZH else xb_presets.EN
+    return hx_presets.ZH if output_lang == LANG_ZH else hx_presets.EN
 
 
 def preset_modes():
     """「预设模式」下拉选项：无预设 + 预设文件（按系统语言选目录），没有文件则用内置兜底"""
-    labels = xb_presets.preset_labels(PRESET_NODE_NAME)
+    labels = hx_presets.preset_labels(PRESET_NODE_NAME)
     return [MODE_TEXT2IMG] + (labels if labels else _BUILTIN_PRESET_MODES[1:])
 
 
@@ -121,7 +121,7 @@ def mode_needs_image(preset_mode):
 
 
 def mode_skill_hint(preset_mode):
-    """该预设模式推荐搭配的 SKILL 文件（xb_skill/skills；仅供面板展示，不自动改用户设置）"""
+    """该预设模式推荐搭配的 SKILL 文件（hx_skill/skills；仅供面板展示，不自动改用户设置）"""
     return "system_prompt_edit.txt" if mode_needs_image(preset_mode) else "system_prompt_t2i.txt"
 
 # ── SKILL 三态：不用 / 手动 / 自动（默认自动）────────────────────────────
@@ -157,7 +157,7 @@ def effective_skill_text(skill_mode, skill_name, preset_mode, use_default_templa
     name = effective_skill_name(skill_mode, skill_name, preset_mode)
     if not name or name == SKILL_NONE:
         return ""
-    return skill_text(name, "[XB-SKILL]")
+    return skill_text(name, "[HX-SKILL]")
 
 
 def with_io_clause(preset_text, preset_mode, has_image, output_lang=None):
@@ -234,12 +234,12 @@ def _register_latent_kind_route():
     except Exception:
         return
     inst = PromptServer.instance
-    if getattr(inst, "_xb_latent_kinds_route", False):
+    if getattr(inst, "_hx_latent_kinds_route", False):
         return
-    inst._xb_latent_kinds_route = True
+    inst._hx_latent_kinds_route = True
 
-    @inst.routes.get("/xb_toolbox/latent_kinds")
-    async def xb_latent_kinds(request):  # noqa: ANN001
+    @inst.routes.get("/hx_toolbox/latent_kinds")
+    async def hx_latent_kinds(request):  # noqa: ANN001
         return web.json_response({
             "ok": True,
             "default": DEFAULT_LATENT_KIND,
@@ -336,14 +336,14 @@ THREE_VIEW_TEXT = PRESET_TEXT[MODE_THREE_VIEW]
 
 def three_view_default(output_lang=LANG_ZH):
     """「预设句」框的默认值：优先 人物三视图 预设文件，没有则用内置文案"""
-    txt = xb_presets.preset_text(PRESET_NODE_NAME, MODE_THREE_VIEW,
+    txt = hx_presets.preset_text(PRESET_NODE_NAME, MODE_THREE_VIEW,
                                  preset_lang_folder(output_lang))
     return txt or PRESET_TEXT[MODE_THREE_VIEW][output_lang]
 
-# 元素分类白名单（必须与 js/xb_image_prompt_preset.js 的 CATEGORIES 顺序逐字一致；
+# 元素分类白名单（必须与 js/hx_image_prompt_preset.js 的 CATEGORIES 顺序逐字一致；
 # 自测会断言两者相等）。这里只用来过滤配置里的脏数据。
 # 顺序 = 节点上 8 个按钮的顺序：风格 / 视角 / 主体 / 姿态 / 装扮 / 道具 / 光影 / 背景
-# （必须与 js/xb_image_prompt_preset.js 的 CAT_ORDER 完全一致，自测会断言）
+# （必须与 js/hx_image_prompt_preset.js 的 CAT_ORDER 完全一致，自测会断言）
 ELEMENT_CATEGORIES = ("prefix", "angle", "subject", "action", "clothes", "props", "environment", "background")
 
 
@@ -351,7 +351,7 @@ ELEMENT_CATEGORIES = ("prefix", "angle", "subject", "action", "clothes", "props"
 # 配置读写（None / 缺字段 / 非法值一律安全兜底）
 # ============================================================================
 def _default_settings():
-    """节点默认配置（与前端 js/xb_image_prompt_preset.js 的 defaultSettings() 一一对应）。
+    """节点默认配置（与前端 js/hx_image_prompt_preset.js 的 defaultSettings() 一一对应）。
 
     ⚠️ 自 0.9.x 起：输出语言 / 预设模式 / 预设句 / latent类型 已上提为**节点表面参数**，
     不再存在这份 JSON 里（JSON 只留元素面板配置 + 自动保存开关）。
@@ -469,7 +469,7 @@ def _parse_settings(raw):
 
 
 # ============================================================================
-# 画幅比例 + 步长联动（与 XB_ImageParamsMaster.process 逐行等价）
+# 画幅比例 + 步长联动（与 HX_ImageParamsMaster.process 逐行等价）
 # ============================================================================
 def _round_step(value, step=SIZE_STEP, min_size=SIZE_MIN, max_size=MAX_RESOLUTION):
     """按 step 四舍五入并钳制上下限。
@@ -516,7 +516,7 @@ def normalize_size(aspect_ratio, width, height, step=SIZE_STEP,
                    min_size=SIZE_MIN, max_size=MAX_RESOLUTION):
     """按画幅比例归一宽高：Free 只做步长锁定；固定比例以「输入中较大的一边」为基准反算另一边。
 
-    与前端 js/xb_image_prompt_preset.js 的 snapFromWidth/snapFromHeight 结果一致（幂等）：
+    与前端 js/hx_image_prompt_preset.js 的 snapFromWidth/snapFromHeight 结果一致（幂等）：
     前端负责「按你正在改的那一边为基准」即时联动，后端只做无方向归一，两者对已联动过的
     数值不产生二次改动。step/min/max 由当前空 latent 类型决定（官方各节点步长并不相同）。
     """
@@ -733,7 +733,7 @@ PRESET_TEXT_T2I = {
 def preset_text_for(preset_mode, output_lang=None, io_mode=None):
     """某预设模式的**默认**设定词（无预设 → 永远 ""）。
 
-    取法：① 先读 xb_skill 预设文件（一个 txt = 一个选项，按输出语言选 ZH / EN 目录）；
+    取法：① 先读 hx_skill 预设文件（一个 txt = 一个选项，按输出语言选 ZH / EN 目录）；
           ② 文件缺失时回退到内置 PRESET_TEXT / PRESET_TEXT_T2I（老部署行为不变）。
     """
     mode = normalize_mode(preset_mode)
@@ -741,7 +741,7 @@ def preset_text_for(preset_mode, output_lang=None, io_mode=None):
     if not mode or mode == MODE_TEXT2IMG:
         return ""
     # ① 预设文件（用户可直接编辑 txt 改文案）
-    from_file = xb_presets.preset_text(PRESET_NODE_NAME, mode, preset_lang_folder(lg))
+    from_file = hx_presets.preset_text(PRESET_NODE_NAME, mode, preset_lang_folder(lg))
     if from_file:
         return from_file
     # ② 内置兜底
@@ -790,14 +790,14 @@ def all_default_texts(preset_mode):
     mode = normalize_mode(preset_mode)
     if mode == MODE_TEXT2IMG:
         tables = (PRESET_TEXT, PRESET_TEXT_T2I)
-        extra = xb_presets.all_preset_texts(PRESET_NODE_NAME)
+        extra = hx_presets.all_preset_texts(PRESET_NODE_NAME)
         for texts in list(extra.values()) + [t2 for table in tables for t2 in table.values()]:
             for t in (texts or {}).values():
                 t = _as_str(t).strip()
                 if t and t not in out:
                     out.append(t)
     else:
-        for t in (xb_presets.all_preset_texts(PRESET_NODE_NAME).get(mode) or {}).values():
+        for t in (hx_presets.all_preset_texts(PRESET_NODE_NAME).get(mode) or {}).values():
             t = _as_str(t).strip()
             if t and t not in out:
                 out.append(t)
@@ -870,7 +870,7 @@ def build_prompt(lang, preset_mode, three_view_text, body, has_image=None, io_mo
 # ============================================================================
 # 节点
 # ============================================================================
-class XB_ImagePromptPreset:
+class HX_ImagePromptPreset:
     """HX-BOX - 🖼️ 生图提示词预设：画幅参数 + 提示词拼装 + 官方空 latent 一体化。
 
     · 表面参数顺序 = latent类型 / 输出语言 / 预设句（带「添加预设 / 编辑预设 / 复制文本」三个小按钮）
@@ -929,7 +929,7 @@ class XB_ImagePromptPreset:
                     "default": 1, "min": 1, "max": BATCH_MAX,
                     "tooltip": "一次生成的图片数量（空 latent 的 batch 维度）",
                 }),
-                # ↓ 两个内部字段：节点表面由前端面板（js/xb_image_prompt_preset.js 的 hideInternal）隐藏。
+                # ↓ 两个内部字段：节点表面由前端面板（js/hx_image_prompt_preset.js 的 hideInternal）隐藏。
                 #   不再用 advanced=True —— 它会让前端在节点底部挂一个「显示高级输入」开关，
                 #   而那里面只有这两个已被隐藏的字段，点了没有任何可见变化（用户反馈纯碍眼）。
                 "internal_prompt": ("STRING", {
@@ -952,7 +952,7 @@ class XB_ImagePromptPreset:
     DESCRIPTION = ("生图提示词预设：latent类型（主流模型一键适配 Z-image/Flux2/Flux3/Moss-image/Qwen-image/Krea2/"
                    "Anima/Boogu/SDXL/SD3/Hunyuan）+ 输出语言/预设模式 + 画幅比例/宽度/高度/生成数量"
                    "（步长按各模型官方最小步长 8/16/32 + 比例联动）＋ 提示词拼装（8 大类：风格/视角/主体/姿态/穿搭/道具/光影/背景）。"
-                   "预设模式的选项与设定词来自 xb_skill/XB_ImagePromptPreset 下的 ZH / EN 预设 txt（按系统语言自动选择）。"
+                   "预设模式的选项与设定词来自 hx_skill/HX_ImagePromptPreset 下的 ZH / EN 预设 txt（按系统语言自动选择）。"
                    "输出：①提示词 ②空latent。")
 
     @classmethod
@@ -1002,18 +1002,18 @@ class XB_ImagePromptPreset:
             shape = tuple(latent.get("samples").shape)
         except Exception:
             shape = ()
-        print(f"[XB-生图提示词预设] {spec['label']} 丨 {w}x{h}（{aspect_ratio}·步长 {spec['step']}）"
+        print(f"[HX-生图提示词预设] {spec['label']} 丨 {w}x{h}（{aspect_ratio}·步长 {spec['step']}）"
               f"丨数量 {shape[0] if shape else batch_size}丨空latent {shape}"
               f"丨模式 {preset_mode}丨语言 {output_lang}丨提示词 {len(prompt)} 字")
         if prompt:
-            print(f"[XB-生图提示词预设] 提示词：{prompt[:200]}{'…' if len(prompt) > 200 else ''}")
+            print(f"[HX-生图提示词预设] 提示词：{prompt[:200]}{'…' if len(prompt) > 200 else ''}")
 
         return (prompt, latent)
 
 
 # 供自测脚本直接调用（避免依赖私有名）
 __all__ = [
-    "XB_ImagePromptPreset",
+    "HX_ImagePromptPreset",
     "ASPECT_RATIO_OPTIONS", "ASPECT_RATIO_MAP", "SIZE_STEP", "SIZE_MIN", "MAX_RESOLUTION",
     "BATCH_MAX", "MODE_FIVE_VIEW", "OUTPUT_LANGS", "PRESET_MODES", "PRESET_TEXT", "THREE_VIEW_TEXT",
     "LATENT_KINDS", "LATENT_KIND_SPEC", "DEFAULT_LATENT_KIND", "ELEMENT_CATEGORIES",

@@ -111,9 +111,9 @@ def is_unsupported_model(diffusion_model):
 
 
 # ============================================================
-# XB_UNetBlockSwap — UNet 分块交换 (显存优化)
+# HX_UNetBlockSwap — UNet 分块交换 (显存优化)
 # ============================================================
-class XB_UNetBlockSwap:
+class HX_UNetBlockSwap:
     @classmethod
     def INPUT_TYPES(s):
         return {
@@ -140,18 +140,18 @@ class XB_UNetBlockSwap:
 
         # ── 0 = 关闭分块功能：直接穿透，不做任何检测、不输出动态显存休眠警告 ──
         if blocks_to_swap == 0:
-            print("\033[96m[XB UNet Block Swap]\033[0m: 分块数量 = 0，分块功能已关闭（节点穿透）")
+            print("\033[96m[HX UNet Block Swap]\033[0m: 分块数量 = 0，分块功能已关闭（节点穿透）")
             return (unet_model,)
 
         if is_dynamic_vram_active(unet_model):
-            print("\033[93m[XB UNet Block Swap]\033[0m: ⚠️ 检测到 DynamicVRAM（comfy-aimdo）已启用，分块功能已休眠。\n"
+            print("\033[93m[HX UNet Block Swap]\033[0m: ⚠️ 检测到 DynamicVRAM（comfy-aimdo）已启用，分块功能已休眠。\n"
                   "   动态显存下权重本来就在系统内存里、按块流式加载，再把 block 搬到内存是无操作、省不到显存。\n"
                   "   需要降显存：降低分辨率/帧数，或使用降低激活峰值的节点。")
             return (unet_model,)
 
         def swap_blocks(model_patcher: ModelPatcher, device_to, lowvram_model_memory, force_patch_weights, full_load):
             if is_dynamic_vram_active(model_patcher):
-                print("\033[93m[XB UNet Block Swap]\033[0m: 加载时检测到动态显存，跳过分块。")
+                print("\033[93m[HX UNet Block Swap]\033[0m: 加载时检测到动态显存，跳过分块。")
                 return
 
             diffusion_model = getattr(model_patcher.model, 'diffusion_model', None)
@@ -165,18 +165,18 @@ class XB_UNetBlockSwap:
 
             all_blocks = _collect_blocks(diffusion_model)
             if not all_blocks:
-                print("\033[93m[XB UNet Block Swap]\033[0m: 未找到可卸载的 block 容器，已跳过。")
+                print("\033[93m[HX UNet Block Swap]\033[0m: 未找到可卸载的 block 容器，已跳过。")
                 return
 
             total_blocks = len(all_blocks)
             effective = min(blocks_to_swap, total_blocks)
             tag = "匹配最大可分块参数" if blocks_to_swap > total_blocks else "匹配用户设置的参数"
-            print(f"\033[96m[XB UNet Block Swap]\033[0m: 静态物理分块交换已激活！"
+            print(f"\033[96m[HX UNet Block Swap]\033[0m: 静态物理分块交换已激活！"
                   f"已找到 {total_blocks} 个引擎模块，分割 {effective} 个分块（{tag}）。")
 
             effective, freed = _offload_blocks(model_patcher, all_blocks, blocks_to_swap,
-                                               lowvram_model_memory, "XB UNet Block Swap")
-            print(f"\033[96m[XB UNet Block Swap]\033[0m: 已卸载 {effective} 个分块，"
+                                               lowvram_model_memory, "HX UNet Block Swap")
+            print(f"\033[96m[HX UNet Block Swap]\033[0m: 已卸载 {effective} 个分块，"
                   f"释放显存 {_fmt_gb(freed)}。")
         
         unet_model = unet_model.clone()
@@ -185,9 +185,9 @@ class XB_UNetBlockSwap:
         return (unet_model, )
 
 # ============================================================
-# XB_CheckpointBlockSwap — Checkpoint 分块交换 (显存优化)
+# HX_CheckpointBlockSwap — Checkpoint 分块交换 (显存优化)
 # ============================================================
-class XB_CheckpointBlockSwap:
+class HX_CheckpointBlockSwap:
     @classmethod
     def INPUT_TYPES(s):
         return {
@@ -215,18 +215,18 @@ class XB_CheckpointBlockSwap:
 
         # ── 0 = 关闭分块功能：直接穿透，不做任何检测、不输出动态显存休眠警告 ──
         if blocks_to_swap == 0:
-            print("\033[96m[XB Checkpoint Block Swap]\033[0m: 分块数量 = 0，分块功能已关闭（节点穿透）")
+            print("\033[96m[HX Checkpoint Block Swap]\033[0m: 分块数量 = 0，分块功能已关闭（节点穿透）")
             return (checkpoint_model,)
 
         if is_dynamic_vram_active(checkpoint_model):
-            print("\033[93m[XB Checkpoint Block Swap]\033[0m: ⚠️ 检测到 DynamicVRAM（comfy-aimdo）已启用，分块功能已休眠。\n"
+            print("\033[93m[HX Checkpoint Block Swap]\033[0m: ⚠️ 检测到 DynamicVRAM（comfy-aimdo）已启用，分块功能已休眠。\n"
                   "   动态显存下权重本来就在系统内存里、按块流式加载，再把 block 搬到内存是无操作、省不到显存。\n"
                   "   需要降显存：降低分辨率/帧数，或使用降低激活峰值的节点。")
             return (checkpoint_model,)
 
         def swap_blocks(model_patcher: ModelPatcher, device_to, lowvram_model_memory, force_patch_weights, full_load):
             if is_dynamic_vram_active(model_patcher):
-                print("\033[93m[XB Checkpoint Block Swap]\033[0m: 加载时检测到动态显存，跳过分块。")
+                print("\033[93m[HX Checkpoint Block Swap]\033[0m: 加载时检测到动态显存，跳过分块。")
                 return
 
             diffusion_model = getattr(model_patcher.model, 'diffusion_model', None)
@@ -244,13 +244,13 @@ class XB_CheckpointBlockSwap:
                 total_blocks = len(all_blocks)
                 effective = min(blocks_to_swap, total_blocks)
                 tag = "匹配最大可分块参数" if blocks_to_swap > total_blocks else "匹配用户设置的参数"
-                print(f"\033[96m[XB Checkpoint Block Swap]\033[0m: 静态物理分块交换已激活！"
+                print(f"\033[96m[HX Checkpoint Block Swap]\033[0m: 静态物理分块交换已激活！"
                       f"已找到 {total_blocks} 个引擎模块，分割 {effective} 个分块（{tag}）。")
                 effective, freed = _offload_blocks(model_patcher, all_blocks, blocks_to_swap,
-                                                   lowvram_model_memory, "XB Checkpoint Block Swap",
+                                                   lowvram_model_memory, "HX Checkpoint Block Swap",
                                                    non_blocking=use_non_blocking)
             else:
-                print("\033[93m[XB Checkpoint Block Swap]\033[0m: 未找到可卸载的 block 容器，仅处理嵌入层。")
+                print("\033[93m[HX Checkpoint Block Swap]\033[0m: 未找到可卸载的 block 容器，仅处理嵌入层。")
 
             if offload_txt_emb:
                 for path in ['text_embedding', 'caption_encoder', 'text_encoder']:
@@ -266,7 +266,7 @@ class XB_CheckpointBlockSwap:
 
             mm.soft_empty_cache()
             if all_blocks:
-                print(f"\033[96m[XB Checkpoint Block Swap]\033[0m: 已卸载 {effective} 个分块"
+                print(f"\033[96m[HX Checkpoint Block Swap]\033[0m: 已卸载 {effective} 个分块"
                       f"{' + 嵌入层' if (offload_txt_emb or offload_img_emb) else ''}，释放显存 {_fmt_gb(freed)}。")
 
         checkpoint_model = checkpoint_model.clone()

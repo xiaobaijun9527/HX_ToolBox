@@ -1,5 +1,5 @@
 """
-XB-ToolBox 音频切片节点
+HX-ToolBox 音频切片节点
 ======================
 完全独立的音频加载/切片节点，支持可视化波形截取。
 使用 av (PyAV) 解码，兼容所有格式（同 VHS 用 ffmpeg 的效果）
@@ -13,7 +13,7 @@ import av
 from aiohttp import web
 import server
 
-from ...libs.xb_av import open_av
+from ...libs.hx_av import open_av
 
 def _load_audio_file(filepath: str):
     """用 av 解码音频，返回 (waveform_2d, sample_rate)。加载失败返回 None"""
@@ -52,8 +52,8 @@ def _make_audio(waveform, sample_rate):
         waveform = waveform.unsqueeze(0)
     return {"waveform": waveform, "sample_rate": sample_rate}
 
-@server.PromptServer.instance.routes.post("/xb_audio_waveform")
-@server.PromptServer.instance.routes.post("/xb_toolbox/audio_waveform")
+@server.PromptServer.instance.routes.post("/hx_audio_waveform")
+@server.PromptServer.instance.routes.post("/hx_toolbox/audio_waveform")
 async def handle_audio_waveform(request):
     """返回音频文件的波形峰值数据，支持按时间范围切片重算"""
     try:
@@ -114,9 +114,9 @@ def _snap_4n1(frames):
 
 
 # ============================================================
-# XB_AudioSlicer — 音频切片（基础版）
+# HX_AudioSlicer — 音频切片（基础版）
 # ============================================================
-class XB_AudioSlicer:
+class HX_AudioSlicer:
     """音频加载与切片节点 — 支持频谱可视化 + 拖拽分割线截取
     输出帧数（非秒数），可直接对接 InfiniteTalk 接力点的 segment_length。
     额外输出 fps，方便连接到总线统一帧率。"""
@@ -190,9 +190,9 @@ class XB_AudioSlicer:
 
 
 # ============================================================
-# XB_AudioSlicerV1 — 可视化音频切片（波形+拖拽分割线）
+# HX_AudioSlicerV1 — 可视化音频切片（波形+拖拽分割线）
 # ============================================================
-class XB_AudioSlicerV1:
+class HX_AudioSlicerV1:
     """音频切片节点 V1 — 可视化波形窗口 + 拖拽分割线截取
     输出帧数（非秒数），可直接对接 InfiniteTalk 接力点的 segment_length。
     额外输出 fps，方便连接到总线统一帧率。"""
@@ -257,9 +257,9 @@ class XB_AudioSlicerV1:
 
 
 # ============================================================
-# XB_AudioSlicerV2 — 双人音频切片
+# HX_AudioSlicerV2 — 双人音频切片
 # ============================================================
-class XB_AudioSlicerV2:
+class HX_AudioSlicerV2:
     """双人音频切片 — 音频1 + 间隔(帧) + 音频2，独立可视化
     输出帧数（非秒数），可直接对接 InfiniteTalk 接力点的 segment_length。"""
 
@@ -351,9 +351,9 @@ class XB_AudioSlicerV2:
 
 
 # ============================================================
-# XB_AudioSlicerV3 — 高级双轨混音与静音切片 (视窗缩放版)
+# HX_AudioSlicerV3 — 高级双轨混音与静音切片 (视窗缩放版)
 # ============================================================
-class XB_AudioSlicerV3:
+class HX_AudioSlicerV3:
     @classmethod
     def INPUT_TYPES(cls):
         input_dir = folder_paths.get_input_directory()
